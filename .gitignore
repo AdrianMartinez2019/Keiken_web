@@ -1,0 +1,23 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+*.tsbuildinfo
+Website references and scope.zip
+test-results/
+playwright-report/
+
+# Source media masters (large); optimised versions live in public/video
+media/
+
+# Content fetched from Sanity at build time (scripts/cms/fetch.mjs)
+.cms/
+
+# Secrets (SMTP password, tokens) — set them in Vercel, or in a local .env that never leaves this machine
+.env
+.env.*
+!.env.example
+
+# Vercel CLI project link
+.vercel

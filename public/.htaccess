@@ -1,0 +1,78 @@
+# Keiken — Apache / LiteSpeed config for the static build in dist/.
+# Requires mod_rewrite and mod_headers (enabled on virtually all shared hosts).
+#
+# URL scheme: no trailing slash. /work is served from work.html, /work/crew from
+# work/crew.html (both written by scripts/prerender.mjs). Unknown paths get a real
+# 404 status with the app's 404 page.
+
+Options -Indexes -MultiViews
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+AddType font/woff2 .woff2
+AddType image/avif .avif
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Canonical host: the www / non-www twin of SITE_URL goes straight to https://<SITE_URL host>
+  # in one hop (before the HTTPS rule, so there is no redirect chain). Generated at build by
+  # scripts/prerender.mjs from SITE_URL; this placeholder is replaced in dist/.htaccess.
+  # @@CANONICAL_HOST@@
+
+  # HTTPS (skipped for local testing). Also drops a trailing slash in the same hop.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$
+  RewriteRule ^(.*?)/*$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # /index.html and /anything.html → clean URL (one canonical address per page).
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+  RewriteCond %1 !^404$
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Strip trailing slash (except the root).
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Clean URL → prerendered file.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Never serve dotfiles or source maps.
+<FilesMatch "(^\.|\.map$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Inline styles are needed (React style props, GSAP). frame-src allows Vimeo/YouTube embeds.
+  # Add your media CDN to img-src/media-src if images or video are hosted elsewhere.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.sanity.io; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://player.vimeo.com https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+
+  # Caching: hashed build assets forever; HTML always revalidated; the rest for a week.
+  Header set Cache-Control "public, max-age=604800"
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <If "%{REQUEST_URI} =~ m#(^/$|\.html$|^/[^.]*$)# || %{REQUEST_URI} =~ m#^/(sitemap\.xml|robots\.txt)$#">
+    Header set Cache-Control "no-cache"
+  </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml application/manifest+json
+</IfModule>

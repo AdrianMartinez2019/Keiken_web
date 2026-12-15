@@ -1,0 +1,31 @@
+{
+  "projects": [
+    {
+      "title": "Fixture Film", "slug": "fixture-film", "client": "Fixture Co", "category": "Video",
+      "context": "A fixture project from the CMS.", "meta": "1 film",
+      "challenge": "Fixture challenge.", "made": "Fixture made.", "video": "https://vimeo.com/123456789",
+      "results": [{ "value": "3 days", "label": "Shoot to delivery" }],
+      "cover": { "alt": "Fixture cover", "hotspot": { "x": 0.3, "y": 0.4 }, "crop": { "top": 0, "bottom": 0.1, "left": 0, "right": 0 },
+        "asset": { "url": "https://cdn.sanity.io/images/abc123/production/cover-2000x1500.jpg", "w": 2000, "h": 1500 } },
+      "gallery": [{ "alt": "Fixture gallery", "asset": { "url": "https://cdn.sanity.io/images/abc123/production/g-1200x1600.jpg", "w": 1200, "h": 1600 } }]
+    },
+    { "title": "Broken", "slug": "broken", "client": null, "category": "Video" }
+  ],
+  "clients": [
+    { "name": "Fixture Co", "showInLogos": true, "scale": 1,
+      "logo": { "url": "https://cdn.sanity.io/images/abc123/production/logo-200x100.svg", "w": 200, "h": 100 },
+      "color": { "url": "https://cdn.sanity.io/images/abc123/production/logo-color-200x100.svg" } },
+    { "name": "Hidden Co", "showInLogos": false }
+  ],
+  "testimonials": [{ "quote": "“Fast and great.”", "name": "Ann Example", "role": "Head of Brand", "company": "Fixture Co", "project": "fixture-film" }],
+  "posts": [
+    { "title": "Fixture Post", "slug": "fixture-post", "category": "Process", "date": "2026-09-01", "excerpt": "Fixture excerpt.",
+      "cover": null,
+      "body": [
+        { "_type": "block", "style": "normal", "children": [{ "text": "Hello " }, { "text": "world." }] },
+        { "_type": "block", "style": "h2", "children": [{ "text": "A subhead" }] },
+        { "_type": "block", "style": "blockquote", "children": [{ "text": "A pull quote" }] },
+        { "_type": "image", "alt": "Inline", "caption": "Cap", "asset": { "url": "https://cdn.sanity.io/images/abc123/production/i-800x600.jpg", "w": 800, "h": 600 } }
+      ] }
+  ]
+}

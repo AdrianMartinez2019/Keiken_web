@@ -1,0 +1,28 @@
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+// Latin + Latin Extended only (covers EN and PL).
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-500.css';
+import './styles/tokens.css';
+import './styles/global.css';
+import { I18nProvider } from './i18n/I18nProvider';
+import { App } from './App';
+
+const container = document.getElementById('root')!;
+const app = (
+  <StrictMode>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <I18nProvider>
+        <App />
+      </I18nProvider>
+    </BrowserRouter>
+  </StrictMode>
+);
+
+// Production pages are prerendered (scripts/prerender.mjs): hydrate them. The dev server
+// serves an empty #root, so render from scratch there.
+if (container.firstElementChild) hydrateRoot(container, app);
+else createRoot(container).render(app);

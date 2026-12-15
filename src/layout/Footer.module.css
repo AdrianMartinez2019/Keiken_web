@@ -1,0 +1,122 @@
+.footer {
+  overflow-x: clip;
+  border-top: 1px solid var(--line);
+  padding: clamp(40px, 6vw, 80px) var(--gutter) 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.claimCol {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mark {
+  width: 48px;
+  height: 48px;
+}
+
+.claim {
+  font-size: clamp(24px, 3.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(32px, 5vw, 72px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.col a,
+.col span {
+  color: var(--ink);
+}
+
+.col a:hover {
+  color: var(--accent-hover);
+}
+
+.col .email {
+  color: var(--accent-text);
+}
+
+.colHead {
+  color: var(--ink);
+}
+
+.col .muted {
+  color: var(--ink-muted);
+}
+
+.wordmarkWrap {
+  position: relative;
+  user-select: none;
+}
+
+.wordmark {
+  width: 100%;
+  height: auto;
+}
+
+.blade {
+  position: absolute;
+  right: -2%;
+  bottom: 6%;
+  width: clamp(90px, 14vw, 240px);
+  height: auto;
+  aspect-ratio: 200 / 210;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.legal a {
+  color: var(--ink-muted);
+}
+
+.legal a:hover {
+  color: var(--accent-hover);
+}

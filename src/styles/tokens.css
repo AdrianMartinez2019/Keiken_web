@@ -1,0 +1,104 @@
+@font-face {
+  font-family: 'Archivo';
+  /* Subset of brand/fonts/archivo-var.woff2 (OFL, no Reserved Font Name): width axis pinned
+     to 100, weight axis 400–900, Latin + Latin Extended-A (Polish) + punctuation/arrows.
+     99.7 KB → 35 KB. Regenerate with fontTools if the source font changes. */
+  src: url('/fonts/archivo-var.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Colour themes ──────────────────────────────────────────────────────────────
+   Light is the default (client feedback: brighter page, brand colours as accents).
+   Any element with data-theme="dark" — the hero, logo bar, media cards, Let's-talk band,
+   footer, dock, and <html> on the contact page — switches to the dark set.
+   Base tokens differ per theme; derived tokens are recomputed inside each themed element
+   (custom properties resolve var() where they are declared). */
+/* Brand palette (Keiken brand identity). Keiken Violet is the primary; the additional
+   colours are accents. Amber, pink, orange and lavender are under 3:1 on the light base, so
+   on light they're used as fills, swatches and rules — never as text. */
+:root {
+  --keiken-violet: #5331fe;
+  --keiken-grey: #313131;
+  --amber: #f8a01b;
+  --pink: #f38590;
+  --orange: #f27c25;
+  --lavender: #ab8dbf;
+  --red: #ec4130;
+  --violet: #6963ab;
+  --graphite: #231f20;
+}
+
+:root {
+  --bg: #f2f2f0;
+  --bg-rgb: 242 242 240;
+  --ink: #231f20; /* graphite */
+  --ink-rgb: 35 31 32;
+  --surface: #e3e3df;
+  --accent-text: #5331fe; /* Keiken Violet, 5.8:1 on the light base */
+  --accent-hover: #6963ab; /* brand violet, 5.0:1 */
+}
+
+[data-theme='dark'] {
+  --bg: #231f20; /* graphite */
+  --bg-rgb: 35 31 32;
+  --ink: #f2f2f0;
+  --ink-rgb: 242 242 240;
+  --surface: #313131; /* brand grey */
+  --accent-text: #ab8dbf; /* lavender, 5.7:1 on graphite; never small #5331fe text on dark */
+  --accent-hover: #f8a01b; /* amber, 7.6:1 */
+  --error: #f38590; /* pink, 6.6:1 */
+}
+
+:root,
+[data-theme] {
+  --ink-muted: rgb(var(--ink-rgb) / 0.7); /* ≥5.4:1 on both themes (graphite ink is lighter than black) */
+  --ink-body: rgb(var(--ink-rgb) / 0.8);
+  --ink-soft: rgb(var(--ink-rgb) / 0.72);
+  --line: rgb(var(--ink-rgb) / 0.12);
+  --line-strong: rgb(var(--ink-rgb) / 0.16);
+  --line-input: rgb(var(--ink-rgb) / 0.24);
+}
+
+[data-theme='dark'] {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+:root {
+  /* Theme-independent colour */
+  --bg-deep: #050505;
+  --accent: #5331fe;
+  --on-accent: #ffffff;
+  --dock-lane: #16161a;
+  --dock-lane-active: #221a55;
+  --dock-lane-passed: #2a2a30;
+  --dock-line: #232327;
+  --dock-dur: #a5a5a5;
+
+  /* Type */
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Spacing */
+  /* Side gutter. Past ~2500px it grows so content caps at --content-max and centres,
+     while full-bleed backgrounds and media still run edge to edge. */
+  --content-max: 2400px;
+  --gutter: max(clamp(20px, 4vw, 56px), calc((100vw - var(--content-max)) / 2));
+  /* 0 below the cap; lets elements with their own inset padding line up with the column. */
+  --gutter-extra: calc(var(--gutter) - clamp(20px, 4vw, 56px));
+  --section-y: clamp(48px, 7vw, 104px);
+  --section-y-lg: clamp(64px, 10vw, 160px);
+  --grid-gap: clamp(16px, 2.4vw, 32px);
+
+  /* Chrome — header height is measured at runtime and written here */
+  --header-h: 65px;
+  --dock-h: 46px;
+  --chrome-h: calc(var(--header-h) + var(--dock-h));
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.2, 1);
+}

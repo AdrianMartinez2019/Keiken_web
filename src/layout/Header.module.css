@@ -1,0 +1,218 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px var(--gutter);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgb(var(--bg-rgb) / 0.72);
+  border-bottom: 1px solid rgb(var(--ink-rgb) / 0.1);
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.onDark {
+  display: none;
+}
+
+:global(:root[data-theme='dark']) .onDark {
+  display: block;
+}
+
+:global(:root[data-theme='dark']) .onLight {
+  display: none;
+}
+
+.wordmark {
+  height: 20px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 34px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.link {
+  color: var(--ink);
+}
+
+.link:hover {
+  color: var(--accent-hover);
+}
+
+.active,
+.active:hover {
+  color: var(--accent-text);
+}
+
+.langGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: clamp(6px, 1.4vw, 18px);
+  border-left: 1px solid var(--line-strong);
+}
+
+.lang {
+  min-width: 28px;
+  min-height: 28px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.lang:hover {
+  color: var(--accent-hover);
+}
+
+.lang[aria-pressed='true'] {
+  color: var(--accent-text);
+}
+
+.slash {
+  color: rgb(var(--ink-rgb) / 0.3);
+}
+
+.menuBtn {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 6px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.menu {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .nav {
+    display: none;
+  }
+
+  /* 44×44 tap target; the negative margin keeps the header's height unchanged. */
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 44px;
+    min-height: 44px;
+    margin-block: -7px;
+  }
+
+  /* Closed: invisible and inert (visibility), fading out; open: fade in, mark turns into
+     place, links mask-reveal with a 60ms stagger (same language as the headings). */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--header-h) + 24px) var(--gutter) calc(var(--dock-h) + 28px);
+    background: var(--bg);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+
+  .menu[data-open='true'] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.35s var(--ease-out);
+  }
+
+  .menuMark {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    transform: rotate(-60deg) scale(0.8);
+    transition: transform 0.8s var(--ease-brand) 0.05s;
+  }
+
+  .menu[data-open='true'] .menuMark {
+    transform: none;
+  }
+
+  .menuLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .menuLink {
+    display: block;
+    overflow: hidden; /* mask */
+    padding-top: 0.08em; /* room for Polish capital diacritics inside the mask */
+    color: var(--ink);
+    font-size: clamp(44px, 14vw, 72px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  .menuLink:focus-visible {
+    outline-offset: -3px; /* the mask would clip an outside outline */
+  }
+
+  .menuLinkInner {
+    display: inline-block;
+    transform: translateY(110%);
+  }
+
+  .menu[data-open='true'] .menuLinkInner {
+    transform: none;
+    transition: transform 0.7s var(--ease-out) calc(80ms + var(--i) * 60ms);
+  }
+
+  .menuLang {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .menu[data-open='true'] .menuLang {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s var(--ease-out) 0.35s,
+      transform 0.5s var(--ease-out) 0.35s;
+  }
+
+  .menuLang .lang {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+}

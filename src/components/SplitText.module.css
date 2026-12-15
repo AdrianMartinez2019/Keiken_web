@@ -1,0 +1,26 @@
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-right: 0.22em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.inner {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  transform: translateY(110%);
+  transition: transform 1s var(--ease-out);
+}
+
+.split[data-in='true'] .inner {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transform: none;
+  }
+}

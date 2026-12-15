@@ -1,0 +1,19 @@
+# Keep client sources, editor tools, local secrets and tests out of CLI uploads.
+.git
+.github
+.env
+.env.*
+.vercel
+.cms
+design_handoff_keiken_site
+media
+studio
+deploy
+tests
+test-results
+playwright-report
+dist
+dist-ssr
+node_modules
+*.tsbuildinfo
+*.zip

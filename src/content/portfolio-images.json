@@ -1,0 +1,338 @@
+{
+  "burger-king-crew-friends": {
+    "label": "Project image",
+    "alt": "Crew members crowd around the camera with a Burger King cup",
+    "src": "/work-images/burger-king-crew-friends.webp",
+    "srcSet": "/work-images/burger-king-crew-friends-720.webp 720w, /work-images/burger-king-crew-friends.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "burger-king-playful-portrait": {
+    "label": "Project image",
+    "alt": "A crew member makes a pair of glasses with her hands",
+    "src": "/work-images/burger-king-playful-portrait.webp",
+    "srcSet": "/work-images/burger-king-playful-portrait-720.webp 720w, /work-images/burger-king-playful-portrait.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "burger-king-crew-close-up": {
+    "label": "Project image",
+    "alt": "Wide-angle close-up of a smiling Burger King crew member",
+    "src": "/work-images/burger-king-crew-close-up.webp",
+    "srcSet": "/work-images/burger-king-crew-close-up-720.webp 720w, /work-images/burger-king-crew-close-up.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "burger-king-orange-shades": {
+    "label": "Project image",
+    "alt": "Crew portrait in orange sunglasses",
+    "src": "/work-images/burger-king-orange-shades.webp",
+    "srcSet": "/work-images/burger-king-orange-shades-720.webp 720w, /work-images/burger-king-orange-shades.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "burger-king-group-selfie": {
+    "label": "Project image",
+    "alt": "The crew poses for a group selfie by the restaurant windows",
+    "src": "/work-images/burger-king-group-selfie.webp",
+    "srcSet": "/work-images/burger-king-group-selfie-720.webp 720w, /work-images/burger-king-group-selfie.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "burger-king-counter-team": {
+    "label": "Project image",
+    "alt": "The team gathered in front of the counter",
+    "src": "/work-images/burger-king-counter-team.webp",
+    "srcSet": "/work-images/burger-king-counter-team-720.webp 720w, /work-images/burger-king-counter-team.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "burger-king-dining-room": {
+    "label": "Project image",
+    "alt": "Crew portrait in the Burger King dining room",
+    "src": "/work-images/burger-king-dining-room.webp",
+    "srcSet": "/work-images/burger-king-dining-room-720.webp 720w, /work-images/burger-king-dining-room.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "porsche-creative-talks-night": {
+    "label": "Project image",
+    "alt": "Porsche arriving on a cobbled street at night",
+    "src": "/work-images/porsche-creative-talks-night.webp",
+    "srcSet": "/work-images/porsche-creative-talks-night-720.webp 720w, /work-images/porsche-creative-talks-night.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "porsche-creative-talks-speaker": {
+    "label": "Project image",
+    "alt": "A Creative Talks speaker in conversation",
+    "src": "/work-images/porsche-creative-talks-speaker.webp",
+    "srcSet": "/work-images/porsche-creative-talks-speaker-720.webp 720w, /work-images/porsche-creative-talks-speaker.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "porsche-creative-talks-dj": {
+    "label": "Project image",
+    "alt": "DJ playing beneath the glass roof at Creative Talks",
+    "src": "/work-images/porsche-creative-talks-dj.webp",
+    "srcSet": "/work-images/porsche-creative-talks-dj-720.webp 720w, /work-images/porsche-creative-talks-dj.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "porsche-creative-talks-reception": {
+    "label": "Project image",
+    "alt": "Guests gathering in the exhibition space",
+    "src": "/work-images/porsche-creative-talks-reception.webp",
+    "srcSet": "/work-images/porsche-creative-talks-reception-720.webp 720w, /work-images/porsche-creative-talks-reception.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "kfc-crew-reel": {
+    "label": "Project image",
+    "alt": "A woman holding a takeaway cup in a KFC recruitment reel",
+    "src": "/work-images/kfc-crew-reel.webp",
+    "srcSet": "/work-images/kfc-crew-reel-720.webp 720w, /work-images/kfc-crew-reel.webp 1080w",
+    "ratio": "1080/1920"
+  },
+  "kfc-crew-reel-guitar": {
+    "label": "Project image",
+    "alt": "A guitar performance on a stairway in a KFC recruitment reel",
+    "src": "/work-images/kfc-crew-reel-guitar.webp",
+    "srcSet": "/work-images/kfc-crew-reel-guitar-720.webp 720w, /work-images/kfc-crew-reel-guitar.webp 1080w",
+    "ratio": "1080/1920"
+  },
+  "kfc-crew-reel-basketball": {
+    "label": "Project image",
+    "alt": "A basketball player on a red court in a KFC recruitment reel",
+    "src": "/work-images/kfc-crew-reel-basketball.webp",
+    "srcSet": "/work-images/kfc-crew-reel-basketball-720.webp 720w, /work-images/kfc-crew-reel-basketball.webp 1080w",
+    "ratio": "1080/1920"
+  },
+  "kfc-team-kitchen": {
+    "label": "Project image",
+    "alt": "The KFC team with a bucket in the restaurant kitchen",
+    "src": "/work-images/kfc-team-kitchen.webp",
+    "srcSet": "/work-images/kfc-team-kitchen-720.webp 720w, /work-images/kfc-team-kitchen.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "grupa-zywiec-brewery-portrait": {
+    "label": "Project image",
+    "alt": "A smiling employee beside a copper brewing vessel",
+    "src": "/work-images/grupa-zywiec-brewery-portrait.webp",
+    "srcSet": "/work-images/grupa-zywiec-brewery-portrait-720.webp 720w, /work-images/grupa-zywiec-brewery-portrait.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "grupa-zywiec-office": {
+    "label": "Project image",
+    "alt": "Two colleagues working at a desk",
+    "src": "/work-images/grupa-zywiec-office.webp",
+    "srcSet": "/work-images/grupa-zywiec-office-720.webp 720w, /work-images/grupa-zywiec-office.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "grupa-zywiec-kegs": {
+    "label": "Project image",
+    "alt": "Three employees by a stack of kegs at the brewery",
+    "src": "/work-images/grupa-zywiec-kegs.webp",
+    "srcSet": "/work-images/grupa-zywiec-kegs-720.webp 720w, /work-images/grupa-zywiec-kegs.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "grupa-zywiec-yard": {
+    "label": "Project image",
+    "alt": "Colleagues crossing the brewery yard",
+    "src": "/work-images/grupa-zywiec-yard.webp",
+    "srcSet": "/work-images/grupa-zywiec-yard-720.webp 720w, /work-images/grupa-zywiec-yard.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "grupa-zywiec-lab": {
+    "label": "Project image",
+    "alt": "Two employees inspecting a sample in the lab",
+    "src": "/work-images/grupa-zywiec-lab.webp",
+    "srcSet": "/work-images/grupa-zywiec-lab-720.webp 720w, /work-images/grupa-zywiec-lab.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "grupa-zywiec-vessel": {
+    "label": "Project image",
+    "alt": "Employee standing on the platform of a large brewing tank",
+    "src": "/work-images/grupa-zywiec-vessel.webp",
+    "srcSet": "/work-images/grupa-zywiec-vessel-720.webp 720w, /work-images/grupa-zywiec-vessel.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "grupa-zywiec-control-room": {
+    "label": "Project image",
+    "alt": "Colleagues looking at production monitors",
+    "src": "/work-images/grupa-zywiec-control-room.webp",
+    "srcSet": "/work-images/grupa-zywiec-control-room-720.webp 720w, /work-images/grupa-zywiec-control-room.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "lincoln-electric-speedtec": {
+    "label": "Project image",
+    "alt": "Close-up of the Lincoln Electric casing and display",
+    "src": "/work-images/lincoln-electric-speedtec.webp",
+    "srcSet": "/work-images/lincoln-electric-speedtec-720.webp 720w, /work-images/lincoln-electric-speedtec.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "lincoln-electric-hangar": {
+    "label": "Project image",
+    "alt": "Overhead view of the hangar in the Speedtec film",
+    "src": "/work-images/lincoln-electric-hangar.webp",
+    "srcSet": "/work-images/lincoln-electric-hangar-720.webp 720w, /work-images/lincoln-electric-hangar.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "lincoln-electric-product-features": {
+    "label": "Project image",
+    "alt": "Welding footage alongside product features",
+    "src": "/work-images/lincoln-electric-product-features.webp",
+    "srcSet": "/work-images/lincoln-electric-product-features-720.webp 720w, /work-images/lincoln-electric-product-features.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "lincoln-electric-mountain-landscape": {
+    "label": "Project image",
+    "alt": "Lincoln Electric title over a mountain landscape",
+    "src": "/work-images/lincoln-electric-mountain-landscape.webp",
+    "srcSet": "/work-images/lincoln-electric-mountain-landscape-720.webp 720w, /work-images/lincoln-electric-mountain-landscape.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "amrest-studio-portrait": {
+    "label": "Project image",
+    "alt": "Studio portrait on a pink and orange backdrop",
+    "src": "/work-images/amrest-studio-portrait.webp",
+    "srcSet": "/work-images/amrest-studio-portrait-720.webp 720w, /work-images/amrest-studio-portrait.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "amrest-recruitment-spread-your-wings": {
+    "label": "Project image",
+    "alt": "Finished AmRest ad with the headline Spread your wings with our iconic brands",
+    "src": "/work-images/amrest-recruitment-spread-your-wings.webp",
+    "srcSet": "/work-images/amrest-recruitment-spread-your-wings-720.webp 720w, /work-images/amrest-recruitment-spread-your-wings.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "amrest-recruitment-join-us": {
+    "label": "Project image",
+    "alt": "AmRest recruitment artwork with the line This is your sign to join AmRest",
+    "src": "/work-images/amrest-recruitment-join-us.webp",
+    "srcSet": "/work-images/amrest-recruitment-join-us-720.webp 720w, /work-images/amrest-recruitment-join-us.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "amrest-recruitment-team": {
+    "label": "Project image",
+    "alt": "Three people pose together in the Spice up your career artwork",
+    "src": "/work-images/amrest-recruitment-team.webp",
+    "srcSet": "/work-images/amrest-recruitment-team-720.webp 720w, /work-images/amrest-recruitment-team.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "amrest-recruitment-success": {
+    "label": "Project image",
+    "alt": "Portrait of an employee in the Success is in your hands campaign",
+    "src": "/work-images/amrest-recruitment-success.webp",
+    "srcSet": "/work-images/amrest-recruitment-success-720.webp 720w, /work-images/amrest-recruitment-success.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "amrest-recruitment-green": {
+    "label": "Project image",
+    "alt": "Portrait with a coffee cup against a green background",
+    "src": "/work-images/amrest-recruitment-green.webp",
+    "srcSet": "/work-images/amrest-recruitment-green-720.webp 720w, /work-images/amrest-recruitment-green.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "amrest-recruitment-red": {
+    "label": "Project image",
+    "alt": "Portrait in a white shirt for the Spread your wings campaign",
+    "src": "/work-images/amrest-recruitment-red.webp",
+    "srcSet": "/work-images/amrest-recruitment-red-720.webp 720w, /work-images/amrest-recruitment-red.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "starbucks-barista": {
+    "label": "Project image",
+    "alt": "A smiling barista at the counter in a Starbucks café",
+    "src": "/work-images/starbucks-barista.webp",
+    "srcSet": "/work-images/starbucks-barista-720.webp 720w, /work-images/starbucks-barista.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "westfield-gift": {
+    "label": "Project image",
+    "alt": "Red gift box and miniature trees in a pink display",
+    "src": "/work-images/westfield-gift.webp",
+    "srcSet": "/work-images/westfield-gift-720.webp 720w, /work-images/westfield-gift.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "stock-spirits-portraits": {
+    "label": "Project image",
+    "alt": "An employee in a yellow scarf framed by a circular cutout",
+    "src": "/work-images/stock-spirits-portraits.webp",
+    "srcSet": "/work-images/stock-spirits-portraits-720.webp 720w, /work-images/stock-spirits-portraits.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "stock-spirits-camera": {
+    "label": "Project image",
+    "alt": "An employee points at the camera",
+    "src": "/work-images/stock-spirits-camera.webp",
+    "srcSet": "/work-images/stock-spirits-camera-720.webp 720w, /work-images/stock-spirits-camera.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "stock-spirits-red": {
+    "label": "Project image",
+    "alt": "Portrait taken against red lighting",
+    "src": "/work-images/stock-spirits-red.webp",
+    "srcSet": "/work-images/stock-spirits-red-720.webp 720w, /work-images/stock-spirits-red.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "stock-spirits-hand": {
+    "label": "Project image",
+    "alt": "A gesture towards the camera against a yellow backdrop",
+    "src": "/work-images/stock-spirits-hand.webp",
+    "srcSet": "/work-images/stock-spirits-hand-720.webp 720w, /work-images/stock-spirits-hand.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "stock-spirits-team": {
+    "label": "Project image",
+    "alt": "Two colleagues dressed in green and yellow",
+    "src": "/work-images/stock-spirits-team.webp",
+    "srcSet": "/work-images/stock-spirits-team-720.webp 720w, /work-images/stock-spirits-team.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "stock-spirits-yellow": {
+    "label": "Project image",
+    "alt": "Portrait with a yellow backdrop and a blue scarf",
+    "src": "/work-images/stock-spirits-yellow.webp",
+    "srcSet": "/work-images/stock-spirits-yellow-720.webp 720w, /work-images/stock-spirits-yellow.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "stock-spirits-orange": {
+    "label": "Project image",
+    "alt": "An employee in an orange sweater with arms outstretched",
+    "src": "/work-images/stock-spirits-orange.webp",
+    "srcSet": "/work-images/stock-spirits-orange-720.webp 720w, /work-images/stock-spirits-orange.webp 1920w",
+    "ratio": "1920/1280"
+  },
+  "mpwik-wroclaw-operators": {
+    "label": "Project image",
+    "alt": "Operators working at a bank of monitors",
+    "src": "/work-images/mpwik-wroclaw-operators.webp",
+    "srcSet": "/work-images/mpwik-wroclaw-operators-720.webp 720w, /work-images/mpwik-wroclaw-operators.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "rodl-partner-accounting": {
+    "label": "Project image",
+    "alt": "Rödl and Partner employee introducing financial accounting",
+    "src": "/work-images/rodl-partner-accounting.webp",
+    "srcSet": "/work-images/rodl-partner-accounting-720.webp 720w, /work-images/rodl-partner-accounting.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "nie-kupuj-adoptuj-campaign": {
+    "label": "Project image",
+    "alt": "A woman in a red dress surrounded by houseplants in the adoption commercial",
+    "src": "/work-images/nie-kupuj-adoptuj-campaign.webp",
+    "srcSet": "/work-images/nie-kupuj-adoptuj-campaign-720.webp 720w, /work-images/nie-kupuj-adoptuj-campaign.webp 1920w",
+    "ratio": "1920/1080"
+  },
+  "eurobank-our-people": {
+    "label": "Project image",
+    "alt": "A footballer striking the ball during training",
+    "src": "/work-images/eurobank-our-people.webp",
+    "srcSet": "/work-images/eurobank-our-people-720.webp 720w, /work-images/eurobank-our-people.webp 1920w",
+    "ratio": "1920/816"
+  },
+  "jazz-nad-odra-festival": {
+    "label": "Project image",
+    "alt": "A musician in a narrow beam of light in the festival introduction",
+    "src": "/work-images/jazz-nad-odra-festival.webp",
+    "srcSet": "/work-images/jazz-nad-odra-festival-720.webp 720w, /work-images/jazz-nad-odra-festival.webp 1280w",
+    "ratio": "1280/720"
+  },
+  "qubic-system-qs-v20": {
+    "label": "Project image",
+    "alt": "Detail of the QS-V20 mechanism lit in red",
+    "src": "/work-images/qubic-system-qs-v20.webp",
+    "srcSet": "/work-images/qubic-system-qs-v20-720.webp 720w, /work-images/qubic-system-qs-v20.webp 1920w",
+    "ratio": "1920/1080"
+  }
+}

@@ -1,0 +1,192 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* The page colour lives on <html> only (it paints the whole canvas), so fixed backdrops at
+   z-index -1 (the inner pages' shutter) sit between it and the content. */
+html {
+  background: var(--bg);
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: var(--dock-h);
+  min-height: 100vh;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Zero-specificity so any module class can override link colours. */
+:where(a) {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+:where(a:hover) {
+  color: var(--accent-hover);
+}
+
+/* No grey/blue tap flash on mobile; keyboard focus is still shown via :focus-visible. */
+a,
+button,
+select,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 400;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+  color: var(--on-accent);
+}
+
+/* Keyframes used by CSS Modules must be defined in that module: CSS Modules rename
+   keyframe references (km-marquee → _km-marquee_hash), so a global @keyframes here would
+   never match them. Only global selectors in this file may use these global keyframes. */
+
+/* Content rise — the prototype's km-rise: page enter (main[data-enter], set by App as the
+   aperture opens). `backwards` fill leaves no transform behind once finished. */
+@keyframes km-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main[data-enter='true'] {
+  animation: km-rise 0.8s var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom cursor ring (see CustomCursor.tsx) */
+.km-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid var(--cursor-c, var(--accent));
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition:
+    width 0.2s,
+    height 0.2s,
+    margin 0.2s,
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.km-cursor[data-hot='true'] {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background: color-mix(in srgb, var(--cursor-c, var(--accent)) 24%, transparent);
+}
+
+main {
+  /* Keeps the footer below the fold while a lazy route loads (no layout shift). */
+  min-height: 100vh;
+}
+
+main:focus {
+  outline: none;
+}

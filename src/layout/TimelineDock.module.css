@@ -1,0 +1,112 @@
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  height: var(--dock-h);
+  background: var(--bg-deep);
+  border-top: 1px solid var(--dock-line);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 0 clamp(16px, 4vw, 56px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc {
+  color: var(--ink);
+  min-width: 96px;
+}
+
+.dur {
+  color: var(--dock-dur);
+  min-width: 96px;
+  text-align: right;
+}
+
+.lanes {
+  position: relative;
+  height: 18px;
+  display: flex;
+  gap: 2px;
+}
+
+/* Hit area is 24px tall (WCAG 2.2 target size); the visible lane stays 18px. */
+.lane {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 24px;
+  height: 24px;
+  margin-top: -3px;
+}
+
+.lane::before {
+  content: '';
+  position: absolute;
+  inset: 3px 0;
+  background: var(--dock-lane);
+  transition: background 0.25s;
+}
+
+.lane[data-state='passed']::before {
+  background: var(--dock-lane-passed);
+}
+
+.lane[data-state='active']::before {
+  /* Each section lights up in its own palette colour (--lane-c), toned down for the dark dock. */
+  background: color-mix(in srgb, var(--lane-c, var(--accent)) 70%, var(--dock-lane));
+}
+
+.lane:hover::before {
+  background: #2f2670;
+}
+
+/* Phones: decorative segments that shrink to fit every section (see TimelineDock.tsx). */
+.laneStatic {
+  min-width: 0;
+  pointer-events: none;
+}
+
+.lane:focus-visible {
+  outline-offset: 2px;
+}
+
+.head {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.headIcon {
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(90deg);
+}
+
+@media (max-width: 767px) {
+  .dock {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .dur {
+    display: none;
+  }
+
+  .tc {
+    min-width: 0;
+  }
+}

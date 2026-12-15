@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F2F2F0" />
+    <!--seo:start-->
+    <title>Keiken — Video &amp; photo production</title>
+    <meta name="description" content="We create videos and photos on the level of the big production studios for a fraction of the cost, and deliver it in days not weeks or months." />
+    <!--seo:end-->
+    <meta property="og:site_name" content="Keiken" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Critical: first-load aperture intro (markup below). Blades assemble over 900ms from
+         80 + i×60ms; the mark opens at 1300ms (ease-io); the overlay fades from 1500ms. */
+      html { background: #f2f2f0; }
+      html[data-theme='dark'] { background: #231f20; }
+      #km-intro { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #050505; pointer-events: none; animation: km-intro-fade 700ms ease-in 1500ms both; }
+      .km-intro-box { width: clamp(120px, 16vmin, 200px); aspect-ratio: 1; animation: km-intro-open 900ms cubic-bezier(.65,0,.2,1) 1300ms both; }
+      .km-intro-box svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .km-intro-box path { fill: #5331fe; transform-box: view-box; transform-origin: 0 0; transform: rotate(var(--r)); animation: km-intro-blade 900ms cubic-bezier(.2,.7,.1,1) both, km-intro-tint 350ms ease-in-out both; }
+      /* Blades fly in wearing the brand palette, then settle into Keiken Violet before opening. */
+      @keyframes km-intro-tint { from { fill: var(--c); } to { fill: #5331fe; } }
+      @keyframes km-intro-blade { from { transform: rotate(calc(var(--r) - 60deg)) translate(-22%, 0) scale(.55); opacity: 0; } to { transform: rotate(var(--r)); opacity: 1; } }
+      @keyframes km-intro-open { from { transform: rotate(0deg) scale(1); } to { transform: rotate(180deg) scale(14); } }
+      @keyframes km-intro-fade { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #km-intro { display: none; } }
+    </style>
+  </head>
+  <body>
+    <!-- First-load aperture: pure CSS (global.css), plays from first paint; removed by startIntro(). -->
+    <div id="km-intro" aria-hidden="true">
+      <div class="km-intro-box">
+        <svg viewBox="-1045 -1045 2090 2090">
+          <path style="--r: 0deg; --c: #5331fe; animation-delay: 80ms, 950ms" d="M-351.7 -182.0A80.0 80.0 0 0 0 -331.8 -323.4L-713.6 -589.1A80.0 80.0 0 0 0 -835.1 -549.1L-986.1 -101.6A80.0 80.0 0 0 0 -884.5 -0.3Z" />
+          <path style="--r: 60deg; --c: #f8a01b; animation-delay: 140ms, 950ms" d="M-351.7 -182.0A80.0 80.0 0 0 0 -331.8 -323.4L-713.6 -589.1A80.0 80.0 0 0 0 -835.1 -549.1L-986.1 -101.6A80.0 80.0 0 0 0 -884.5 -0.3Z" />
+          <path style="--r: 120deg; --c: #f38590; animation-delay: 200ms, 950ms" d="M-351.7 -182.0A80.0 80.0 0 0 0 -331.8 -323.4L-713.6 -589.1A80.0 80.0 0 0 0 -835.1 -549.1L-986.1 -101.6A80.0 80.0 0 0 0 -884.5 -0.3Z" />
+          <path style="--r: 180deg; --c: #f27c25; animation-delay: 260ms, 950ms" d="M-351.7 -182.0A80.0 80.0 0 0 0 -331.8 -323.4L-713.6 -589.1A80.0 80.0 0 0 0 -835.1 -549.1L-986.1 -101.6A80.0 80.0 0 0 0 -884.5 -0.3Z" />
+          <path style="--r: 240deg; --c: #ab8dbf; animation-delay: 320ms, 950ms" d="M-351.7 -182.0A80.0 80.0 0 0 0 -331.8 -323.4L-713.6 -589.1A80.0 80.0 0 0 0 -835.1 -549.1L-986.1 -101.6A80.0 80.0 0 0 0 -884.5 -0.3Z" />
+          <path style="--r: 300deg; --c: #ec4130; animation-delay: 380ms, 950ms" d="M-351.7 -182.0A80.0 80.0 0 0 0 -331.8 -323.4L-713.6 -589.1A80.0 80.0 0 0 0 -835.1 -549.1L-986.1 -101.6A80.0 80.0 0 0 0 -884.5 -0.3Z" />
+        </svg>
+      </div>
+    </div>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
