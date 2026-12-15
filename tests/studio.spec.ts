@@ -57,8 +57,10 @@ test('Studio edits both languages, previews drafts and saves an ordered portfoli
     await button('Edit selection').click();
     const slots = page.getByRole('combobox');
     await expect(slots).toHaveCount(6);
-    await slots.first().selectOption('porsche-creative-talks');
-    await expect(slots.nth(1)).toHaveValue('burger-king-real-fame');
+    const lead = await slots.first().inputValue();
+    const second = await slots.nth(1).inputValue();
+    await slots.first().selectOption(second);
+    await expect(slots.nth(1)).toHaveValue(lead);
     await checkWidth(page, 'Featured work');
 
     const visit = async (section: string, title: string) => {
@@ -103,7 +105,7 @@ test('Studio edits both languages, previews drafts and saves an ordered portfoli
     expect(content.copy.EN.hero.title[0]).toBe('Studio draft');
     expect(content.copy.PL.hero.title[0]).toBe('Próba studia');
     expect(new Set(content.featured).size).toBe(6);
-    expect(content.featured.slice(0, 2)).toEqual(['porsche-creative-talks', 'burger-king-real-fame']);
+    expect(content.featured.slice(0, 2)).toEqual([second, lead]);
     const campaign = content.projects.find(p => p.slug === 'burger-king-real-fame')!;
     expect(campaign.title).toBe('Real Fame');
     expect(campaign.pl.title).toBe('Polski projekt');

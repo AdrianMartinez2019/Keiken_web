@@ -106,11 +106,13 @@ export function assetUrl(url: string, mode: string) {
 export function ImageField({
   label,
   value,
+  srcSet,
   onChange,
   optional = false,
 }: {
   label: string;
   value: string;
+  srcSet?: string;
   onChange: (url: string) => void;
   optional?: boolean;
 }) {
@@ -157,7 +159,16 @@ export function ImageField({
         <span>{label}</span>
       </div>
       <div className="ed-image-row">
-        {value && <img loading="lazy" alt={clean(value)} src={assetUrl(value, mode)} />}
+        {value && (
+          <img
+            loading="lazy"
+            decoding="async"
+            alt={clean(value)}
+            src={assetUrl(value, mode)}
+            srcSet={srcSet}
+            sizes={srcSet ? '64px' : undefined}
+          />
+        )}
         <div className="ed-actions">
           <button
             className="ed-btn"

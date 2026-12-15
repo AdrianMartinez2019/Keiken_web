@@ -29,6 +29,6 @@ test('native player starts on request and changes films with project navigation'
   await film.evaluate(async (element: HTMLVideoElement) => { element.muted = true; await element.play(); });
   await expect.poll(() => film.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.1);
   await page.locator('a[rel=next]').click();
-  await expect(film).toHaveAttribute('src', '/video/projects/grupa-zywiec-careers.mp4');
+  await expect(film).toHaveAttribute('src', '/video/projects/eurobank-our-people.mp4');
   await expect(film).toHaveJSProperty('paused', true);
 });

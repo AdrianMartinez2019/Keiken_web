@@ -2,7 +2,7 @@
 
 **Production domain** is [www.keiken.pl](https://www.keiken.pl/) in the **keiken** Vercel team’s **keiken-placeholder** project. Keep `keiken.pl` redirecting to `www.keiken.pl` and preserve Google Workspace DNS records.
 
-**Pushing to `origin/main` does not deploy the client site.** Vercel is connected to a different repository. GitHub Actions runs checks here. Deploy the reviewed source to the existing client project and verify its preview before promotion.
+**Production deploys automatically from `AdrianMartinez2019/Keiken_web` on `main`.** GitHub Actions checks each change independently. Check the current deployment in the existing Keiken project and verify the live pages after a save.
 
 ## Development
 
@@ -22,15 +22,15 @@ npm run serve     # Inspect dist/ at http://localhost:4174
 
 [Work](https://www.keiken.pl/work) lists **15 bilingual projects**. Use the editor at `/admin` to update the English and Polish content together. English is prerendered. Switching to Polish keeps the same URL and saves the choice in browser storage under `keiken.lang`.
 
-The Featured work screen selects six projects. The original selection is below.
+The Featured work screen selects six projects. The launch selection is below. The public gallery initially shows nine images for sets with more than twelve. The viewer opens the full set with swipe, arrow keys and bilingual captions.
 
 | Position | Client | Project |
 | --- | --- | --- |
-| Lead | Burger King | Real Fame |
-| Tile 1 | Porsche | Creative Talks |
+| Lead | AmRest | House of Iconic Brands |
+| Tile 1 | Burger King | Real Fame |
 | Tile 2 | Grupa Żywiec | Inside the Breweries |
 | Tile 3 | Lincoln Electric | Product Films |
-| More projects 1 | AmRest | House of Iconic Brands |
+| More projects 1 | Porsche | Creative Talks |
 | More projects 2 | Stock Spirits Group | Team Portraits |
 
 Stock Spirits Group is the photo-only gallery. The other 14 projects use native video players with optimized MP4s in `public/video/projects/`, served at `/video/projects/<slug>.mp4`. The homepage showreel is separate. The film paths, posters and project photos are managed in the editor.
@@ -60,7 +60,7 @@ The Vercel editor stays locked until both secrets below have been added as sensi
 
 The editor uses an eight-hour session. Changing either secret invalidates existing sessions on the next deployment. Image uploads create public files under `public/uploads/` immediately. The Save to GitHub confirmation commits only the bilingual website document to `main`. Hosted editors can select existing films or use paths to MP4s already added to the site. Never upload confidential material.
 
-For automatic publication, the existing client Vercel project must build from `AdrianMartinez2019/Keiken_web` on `main`. While it points to the previous repository, saving changes to GitHub and deploying them are separate steps. Review a staged deployment before assigning the live domain. The test suite includes checks for the initial editorial selection and copy. Update those expectations as approved campaigns change.
+The existing Vercel project builds from `AdrianMartinez2019/Keiken_web` on `main`. A successful save or image upload starts a deployment. Monitor it in Vercel and verify the live result. The test suite includes checks for the initial editorial selection and copy. Update those expectations as approved campaigns change.
 
 ## Contact email
 

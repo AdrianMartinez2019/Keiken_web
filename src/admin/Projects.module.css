@@ -220,6 +220,74 @@
   color: #696672;
   font-size: 16px;
 }
+.photoPager {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 220px) 44px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  position: sticky;
+  top: 76px;
+  z-index: 1;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+.photoPager button {
+  width: 44px;
+  height: 44px;
+  font-size: 19px;
+}
+.photoPager select {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.photoCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+  gap: 16px;
+}
+.photoCards:empty {
+  display: none;
+}
+.photoCards,
+.photoCards > section {
+  scroll-margin-top: 156px;
+}
+.photoCards > section {
+  gap: 14px;
+  padding: 18px;
+}
+.photoCards > section:focus-within {
+  border-color: #b5a9fc;
+}
+.photoCards :global(.ed-grid) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.photoCards :global(.ed-field) textarea {
+  field-sizing: content;
+  min-height: 64px;
+  max-height: 180px;
+  padding-block: 8px;
+}
+@media (max-width: 960px) {
+  .photoPager {
+    top: 66px;
+  }
+}
+@media (max-width: 420px) {
+  .photoCards > section {
+    padding: 14px;
+    gap: 10px;
+  }
+  .photoCards :global(.ed-field) textarea {
+    min-height: 90px;
+  }
+  .photoPager select {
+    padding-inline: 6px;
+  }
+}
 .tabs {
   display: flex;
   flex-wrap: wrap;

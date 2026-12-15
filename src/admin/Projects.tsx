@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react';
+import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import type { Website } from '../editorial';
 import type { Ratio } from '../content/types';
 import { assetUrl, FilmUpload, ImageField, Source, Text, type EditorProps as Props } from './Fields';
@@ -422,8 +422,34 @@ const crops: Record<Ratio, string> = {
   '4/5': 'Portrait · 4:5',
   '9/16': 'Vertical · 9:16',
 };
+const photosPerPage = 12;
+
 function Photos({ item, patch, polish }: EditorProps) {
   const photos = item.gallery;
+  const [page, setPage] = useState(0);
+  // Discarding a draft or undoing an addition can remove the current page.
+  const pages = Math.max(1, Math.ceil(photos.length / photosPerPage));
+  const current = Math.min(page, pages - 1);
+  const offset = current * photosPerPage;
+  const visible = photos.slice(offset, offset + photosPerPage).map((photo, slot) => ({ photo, i: offset + slot }));
+  const cards = useRef<HTMLDivElement>(null);
+  const follow = useRef<number | null>(null);
+  function jump(to: number) {
+    setPage(to);
+    cards.current?.scrollIntoView({ block: 'start' });
+  }
+  function followPhoto(i: number) {
+    if (i < 0) return;
+    follow.current = i;
+    setPage(Math.floor(i / photosPerPage));
+  }
+  useLayoutEffect(() => {
+    if (follow.current === null) return;
+    const row = cards.current?.children[follow.current - offset] as HTMLElement | undefined;
+    follow.current = null;
+    row?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: 'nearest' });
+  }, [photos, offset]);
   const translations: Photo[] = photos.map(
     (p, i) => item.pl.gallery?.[i] ?? { label: 'Zdjęcie z projektu', alt: '', ratio: p.ratio },
   );
@@ -438,6 +464,7 @@ function Photos({ item, patch, polish }: EditorProps) {
         <ImageField
           label="Project cover"
           value={item.cover.src || ''}
+          srcSet={item.cover.srcSet}
           onChange={(src) => patch({ cover: { src, label: item.cover.label, alt: item.cover.alt } })}
         />
         <label className="ed-field">
@@ -455,91 +482,119 @@ function Photos({ item, patch, polish }: EditorProps) {
           />
         </label>
       </section>
-      <div className={s.bar}>
-        <h3>Gallery · {photos.length}</h3>
-        <span className="ed-hint">Photo order is shared across languages.</span>
-      </div>
-      {photos.map((photo, i) => (
-        <section key={i} className={`ed-panel ${s.stack}`}>
-          <div className={s.bar}>
-            <Order
-              label={`photo ${i + 1}`}
-              index={i}
-              count={photos.length}
-              onMove={(to) => setGallery(move(photos, i, to), move(translations, i, to))}
-            />
-            <button
-              type="button"
-              className={s.text}
-              onClick={() => {
-                if (window.confirm(`Remove photo ${i + 1} from both galleries? The file stays in the library.`)) {
-                  setGallery(without(photos, i), without(translations, i));
-                }
-              }}
-            >
-              Remove photo
-            </button>
-          </div>
-          <ImageField
-            label={`Gallery photo ${i + 1}`}
-            value={photo.src ?? ''}
-            onChange={(src) =>
-              setGallery(
-                replace(photos, i, { src, alt: photo.alt, label: photo.label, ratio: photo.ratio }),
-                translations,
-              )
-            }
-          />
-          <div className="ed-grid">
-            <label className="ed-field">
-              Photo description · {lang}
-              <input
-                value={polish ? translations[i].alt : photo.alt}
-                placeholder={polish ? photo.alt : 'Describe the photo'}
-                onChange={(e) => {
-                  const alt = e.target.value;
-                  if (polish) setGallery(photos, replace(translations, i, { ...translations[i], alt }));
-                  else setGallery(replace(photos, i, { ...photo, alt }), translations);
-                }}
-              />
-            </label>
-            <label className="ed-field">
-              Image shape
-              <select
-                value={photo.ratio}
-                onChange={(e) => {
-                  const ratio = e.target.value as Ratio;
-                  setGallery(
-                    replace(photos, i, { ...photo, ratio }),
-                    replace(translations, i, { ...translations[i], ratio }),
-                  );
-                }}
-              >
-                {!crops[photo.ratio] && (
-                  <option value={photo.ratio}>Current · {photo.ratio.replace('/', ' × ')}</option>
-                )}
-                {Object.entries(crops).map(([ratio, label]) => (
-                  <option key={ratio} value={ratio}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </section>
-      ))}
-      <div className="ed-panel">
+      <div className={`ed-panel ${s.bar}`}>
+        <div className={s.heading}>
+          <h3>Gallery · {photos.length}</h3>
+          <span className="ed-hint">Photo order is shared across languages.</span>
+        </div>
         <ImageField
           label="Add gallery photo"
           value=""
           onChange={(src) => {
             if (!src) return;
+            followPhoto(photos.length);
             setGallery(
               [...photos, { src, alt: '', label: 'Project image', ratio: '3/2' }],
               [...translations, { ...nextTranslation, ratio: '3/2' }],
             );
           }}
         />
+      </div>
+      {pages > 1 && (
+        <div className={s.photoPager} role="group" aria-label="Gallery pages">
+          <button type="button" className="ed-btn" aria-label="Previous gallery page" disabled={!current} onClick={() => jump(current - 1)}>
+            ←
+          </button>
+          <div className="ed-field">
+            <select aria-label="Jump to photos" value={current} onChange={(event) => jump(Number(event.target.value))}>
+              {Array.from({ length: pages }, (_, n) => (
+                <option key={n} value={n}>
+                  Photos {n * photosPerPage + 1}–{Math.min(photos.length, (n + 1) * photosPerPage)} of {photos.length}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button type="button" className="ed-btn" aria-label="Next gallery page" disabled={current === pages - 1} onClick={() => jump(current + 1)}>
+            →
+          </button>
+        </div>
+      )}
+      <div className={s.photoCards} ref={cards}>
+        {visible.map(({ photo, i }) => (
+          <section key={i} className={`ed-panel ${s.stack}`} aria-label={`Gallery photo ${i + 1}`} tabIndex={-1}>
+            <div className={s.bar}>
+              <Order
+                label={`photo ${i + 1}`}
+                index={i}
+                count={photos.length}
+                onMove={(to) => {
+                  followPhoto(to);
+                  setGallery(move(photos, i, to), move(translations, i, to));
+                }}
+              />
+              <button
+                type="button"
+                className={s.text}
+                onClick={() => {
+                  if (window.confirm(`Remove photo ${i + 1} from both galleries? The file stays in the library.`)) {
+                    followPhoto(Math.min(i, photos.length - 2));
+                    setGallery(without(photos, i), without(translations, i));
+                  }
+                }}
+              >
+                Remove photo
+              </button>
+            </div>
+            <ImageField
+              label={`Gallery photo ${i + 1}`}
+              value={photo.src ?? ''}
+              srcSet={photo.srcSet}
+              onChange={(src) =>
+                setGallery(
+                  replace(photos, i, { src, alt: photo.alt, label: photo.label, ratio: photo.ratio }),
+                  translations,
+                )
+              }
+            />
+            <div className="ed-grid">
+              <label className="ed-field">
+                Photo description · {lang}
+                <textarea
+                  rows={2}
+                  value={polish ? translations[i].alt : photo.alt}
+                  placeholder={polish ? photo.alt : 'Describe the photo'}
+                  onChange={(e) => {
+                    const alt = e.target.value;
+                    if (polish) setGallery(photos, replace(translations, i, { ...translations[i], alt }));
+                    else setGallery(replace(photos, i, { ...photo, alt }), translations);
+                  }}
+                />
+              </label>
+              <label className="ed-field">
+                Image shape
+                <select
+                  value={photo.ratio}
+                  onChange={(e) => {
+                    const ratio = e.target.value as Ratio;
+                    setGallery(
+                      replace(photos, i, { ...photo, ratio }),
+                      replace(translations, i, { ...translations[i], ratio }),
+                    );
+                  }}
+                >
+                  {!crops[photo.ratio] && (
+                    <option value={photo.ratio}>Current · {photo.ratio.replace('/', ' × ')}</option>
+                  )}
+                  {Object.entries(crops).map(([ratio, label]) => (
+                    <option key={ratio} value={ratio}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

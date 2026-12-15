@@ -1,15 +1,148 @@
-import type { CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Media } from '../components/Media';
-import { categoryColor, getProject, projects } from '../content/projects';
+import { categoryColor, getProject, projects, type Project as ProjectData } from '../content/projects';
 import { localizedProject } from '../content/projects.pl';
 import { testimonialsFor } from '../content/testimonials';
 import { useI18n } from '../i18n/I18nProvider';
+import { lockScroll } from '../motion/smoothScroll';
 import { useReveals } from '../motion/useReveals';
+import { useIsomorphicLayoutEffect } from '../useHydrated';
 import ui from '../styles/ui.module.css';
 import s from './Pages.module.css';
+import g from './ProjectGallery.module.css';
 import NotFound from './NotFound';
 import { Testimonials } from './home/Testimonials';
+
+const thumbnailSizes = '(min-width: 900px) 31vw, (min-width: 680px) 46vw, 100vw';
+const initialCount = 9;
+
+function Gallery({ project }: { project: ProjectData }) {
+  const { t, lang } = useI18n();
+  const photos = project.gallery.filter(photo => photo.src);
+  const [expanded, setExpanded] = useState(false);
+  const more = photos.length > 12 && !expanded;
+  const firstAdded = useRef<HTMLButtonElement>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const start = useRef<{ clientX: number; clientY: number } | null>(null);
+  const photo = index === null ? null : photos[index];
+  const open = !!photo;
+  const labels = lang === 'PL'
+    ? { open: 'Powiększ zdjęcie', previous: 'Poprzednie zdjęcie', next: 'Następne zdjęcie' }
+    : { open: 'Enlarge photo', previous: 'Previous photo', next: 'Next photo' };
+
+  useIsomorphicLayoutEffect(() => {
+    if (!open) return;
+    dialog.current?.showModal();
+    lockScroll(true);
+    return () => lockScroll(false);
+  }, [open]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (expanded) firstAdded.current?.focus({ preventScroll: true });
+  }, [expanded]);
+
+  function step(direction: number) {
+    setIndex(i => i === null ? null : (i + photos.length + direction) % photos.length);
+  }
+
+  if (!photos.length) return null;
+  return (
+    <>
+      <ul
+        className={s.gallery} data-section={t.project.galleryPlaceholder} aria-label={t.project.galleryPlaceholder}
+        style={more ? { paddingBottom: 'var(--grid-gap)' } : undefined}
+      >
+        {(more ? photos.slice(0, initialCount) : photos).map((image, i) => (
+          <li key={i} data-reveal>
+            <button
+              ref={i === initialCount ? firstAdded : undefined}
+              type="button"
+              className={g.tile}
+              aria-haspopup="dialog"
+              aria-label={`${labels.open} ${i + 1} — ${image.alt || project.client}`}
+              onClick={event => { opener.current = event.currentTarget; setIndex(i); }}
+            >
+              <picture>
+                {image.sources?.map(source => (
+                  <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={thumbnailSizes} />
+                ))}
+                <img
+                  src={image.src} alt={image.alt} srcSet={image.srcSet} sizes={image.srcSet ? thumbnailSizes : undefined}
+                  style={{ aspectRatio: image.ratio }} loading="lazy" decoding="async"
+                />
+              </picture>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7" /></svg>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {more && (
+        <div className={g.more}>
+          <button type="button" className={ui.btnOutline} onClick={() => setExpanded(true)}>
+            {lang === 'PL' ? `Pokaż wszystkie zdjęcia (${photos.length})` : `Show all ${photos.length} photos`}
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      )}
+      {photo && index !== null && (
+        <dialog
+          ref={dialog} className={g.viewer} data-theme="dark" data-lenis-prevent=""
+          aria-label={`${project.client} — ${t.project.galleryPlaceholder}`}
+          onClose={() => {
+            setIndex(null);
+            opener.current?.focus({ preventScroll: true });
+          }}
+          onKeyDown={event => {
+            if (event.altKey || event.metaKey || event.ctrlKey) return;
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            step(event.key === 'ArrowRight' ? 1 : -1);
+          }}
+        >
+          <div className={g.top}>
+            <span className={ui.mono}>{project.client}</span>
+            <button type="button" aria-label={t.nav.close} onClick={() => dialog.current?.close()}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+            </button>
+          </div>
+          <div
+            className={g.stage}
+            onTouchStart={event => { start.current = event.touches.length === 1 ? event.touches[0] : null; }}
+            onTouchCancel={() => { start.current = null; }}
+            onTouchEnd={event => {
+              const origin = start.current;
+              start.current = null;
+              if (!origin || event.touches.length) return;
+              const end = event.changedTouches[0];
+              const dx = end.clientX - origin.clientX;
+              if (Math.abs(dx) > Math.max(44, Math.abs(end.clientY - origin.clientY) * 1.5)) step(dx < 0 ? 1 : -1);
+            }}
+          >
+            <img key={photo.src} src={photo.src} alt={photo.alt} draggable={false} />
+          </div>
+          <div className={g.bottom}>
+            <div className={g.caption} role="status" aria-atomic="true">
+              <span className={ui.mono}>{index + 1} / {photos.length}</span>
+              {photo.alt && <p>{photo.alt}</p>}
+            </div>
+            {photos.length > 1 && (
+              <>
+                <button type="button" aria-label={labels.previous} onClick={() => step(-1)}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg>
+                </button>
+                <button type="button" aria-label={labels.next} onClick={() => step(1)}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></svg>
+                </button>
+              </>
+            )}
+          </div>
+        </dialog>
+      )}
+    </>
+  );
+}
 
 export default function Project() {
   const { lang, t } = useI18n();
@@ -88,15 +221,7 @@ export default function Project() {
 
       <Testimonials items={testimonialsFor(project.slug)} />
 
-      {project.gallery.length > 0 && (
-        <ul className={s.gallery} data-section={t.project.galleryPlaceholder}>
-          {project.gallery.map((g, gi) => (
-            <li key={gi} data-reveal>
-              <Media {...g} label={t.project.galleryPlaceholder} sizes="(min-width: 700px) 33vw, 100vw" />
-            </li>
-          ))}
-        </ul>
-      )}
+      <Gallery project={project} />
 
       {/* Closing call to action: every case study ends with a way to start one. */}
       <section className={s.projectCta} aria-label={t.project.cta}>

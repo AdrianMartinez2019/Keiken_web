@@ -20,7 +20,7 @@ if (import.meta.hot) {
 const container = document.getElementById('root')!;
 const app = (
   <StrictMode>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <I18nProvider>
         <App />
       </I18nProvider>

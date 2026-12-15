@@ -443,6 +443,24 @@
   transform: scale(1.05);
 }
 
+/* The sitter in the AmRest photograph is high and right of centre. */
+.leadZoom img[src$="/amrest-studio-portrait.webp"] {
+  object-position: 75% top;
+}
+
+.leadZoom:has(img[src$="/amrest-studio-portrait.webp"]) {
+  transform-origin: 68% top;
+}
+
+@media (max-width: 600px) {
+  .lead:has(img[src$="/amrest-studio-portrait.webp"]) .chips {
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
 .leadScrim {
   position: absolute;
   inset: 0;
@@ -1455,6 +1473,30 @@
 
   .marqueeTrack [aria-hidden='true'] {
     display: none;
+  }
+
+  .talkTrack {
+    width: auto;
+    justify-content: center;
+  }
+
+  .talkItem:not(:first-child) {
+    display: none;
+  }
+
+  .talkItem {
+    padding-right: 0;
+    gap: 2vw;
+    font-size: min(14vw, 260px);
+  }
+
+  .talkItem:lang(pl) {
+    font-size: min(9vw, 180px);
+  }
+
+  .talkDot {
+    width: min(4vw, 80px);
+    height: min(4vw, 80px);
   }
 }
 

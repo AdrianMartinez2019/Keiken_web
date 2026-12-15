@@ -75,13 +75,16 @@ test('work filters use ?type= and filter the grid', async ({ page }) => {
 });
 
 test('project pager links wrap around', async ({ page }) => {
-  await page.goto('/work/burger-king-real-fame');
-  await page.getByRole('link', { name: 'Previous project: QS-V20' }).click();
-  await expect(page).toHaveURL('/work/qubic-system-qs-v20');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Qubic System QS-V20');
-  await page.getByRole('link', { name: 'Next project: Real Fame' }).click();
-  await expect(page).toHaveURL('/work/burger-king-real-fame');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Burger King Real Fame');
+  const projects = await readWorkIndex(page);
+  const first = projects[0].href!;
+  const last = projects.at(-1)!.href!;
+  await page.goto(first);
+  await page.getByRole('link', { name: /^Previous project:/ }).click();
+  await expect(page).toHaveURL(last);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: /^Next project:/ }).click();
+  await expect(page).toHaveURL(first);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
 test('contact form validates and submits', async ({ page }) => {

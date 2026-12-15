@@ -190,6 +190,10 @@
   object-fit: cover;
 }
 
+.projectStill video[poster$="/amrest-studio-portrait.webp"] {
+  object-position: center top;
+}
+
 .embed {
   position: relative;
   width: 100%;
