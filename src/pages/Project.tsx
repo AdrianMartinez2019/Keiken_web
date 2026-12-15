@@ -45,13 +45,13 @@ export default function Project() {
         ) : null}
       </section>
 
-      {project.filmRatio ? (
+      {project.film ? (
         <div className={s.projectStill} data-section={project.title}>
           <video
             key={project.slug}
-            src={`/video/projects/${project.slug}.mp4`}
-            poster={project.filmPoster ?? project.cover.src}
-            style={{ '--film-ratio': project.filmRatio } as CSSProperties}
+            src={project.film}
+            poster={project.filmPoster || project.cover.src}
+            style={{ '--film-ratio': project.filmRatio || '16 / 9' } as CSSProperties}
             aria-label={`${project.client} — ${project.title}`}
             preload="none"
             controls

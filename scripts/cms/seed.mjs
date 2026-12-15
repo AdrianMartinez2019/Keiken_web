@@ -18,7 +18,7 @@ await vite.close();
 
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const rank = (i) => `0|${String((i + 1) * 10000).padStart(6, '0')}:`; // orderable-document-list format
-const asset = (url) => ({ _type: 'image', _sanityAsset: `image@${pathToFileURL(resolve(`.${url.split('?')[0]}`)).href}` });
+const asset = (url) => ({ _type: 'image', _sanityAsset: `image@${pathToFileURL(resolve(`${url.startsWith('/logos/') ? './public' : '.'}${url.split('?')[0]}`)).href}` });
 let k = 0;
 const key = () => `k${(k++).toString(36)}`;
 

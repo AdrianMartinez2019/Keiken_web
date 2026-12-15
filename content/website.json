@@ -1,0 +1,1815 @@
+{
+  "copy": {
+    "EN": {
+      "meta": {
+        "siteName": "Keiken",
+        "home": "Keiken — Video & photo production",
+        "work": "Work",
+        "team": "Team",
+        "blog": "Blog",
+        "contact": "Contact",
+        "privacy": "Privacy policy",
+        "notFound": "Not found"
+      },
+      "nav": {
+        "work": "Work",
+        "team": "Team",
+        "blog": "Blog",
+        "contact": "Contact",
+        "home": "Keiken home",
+        "homeLink": "Home",
+        "main": "Main",
+        "menu": "Menu",
+        "close": "Close",
+        "skip": "Skip to content",
+        "language": "Language"
+      },
+      "hero": {
+        "reel": "Showreel 2026",
+        "strip": "Video & photo production · Poland / Europe",
+        "title": [
+          "Video and photo",
+          "production"
+        ],
+        "sub": "Delivered in days, not weeks.",
+        "ctaWork": "See the work →",
+        "ctaTalk": "Let's talk",
+        "reelPlaceholder": "Showreel frame / muted autoplay reel"
+      },
+      "clients": {
+        "label": "Clients"
+      },
+      "categories": {
+        "Employer branding": "Employer branding",
+        "Event coverage": "Event coverage",
+        "Video": "Video",
+        "Marketing": "Marketing"
+      },
+      "statsLabel": "In numbers",
+      "featured": {
+        "eyebrow": "Selected projects",
+        "title": "Featured work",
+        "all": "All {count} projects →",
+        "view": "View project →"
+      },
+      "diffs": [
+        {
+          "index": "01",
+          "title": "Speed",
+          "body": "Days, not months. Shoot on Tuesday, files on Friday."
+        },
+        {
+          "index": "02",
+          "title": "Cost",
+          "body": "A fraction of a studio budget, with the same finish."
+        },
+        {
+          "index": "03",
+          "title": "Frequency",
+          "body": "Content several times a year, not one big production."
+        }
+      ],
+      "rail": {
+        "title": "More projects",
+        "index": "Index",
+        "all": [
+          "All",
+          "projects →"
+        ],
+        "prev": "Previous projects",
+        "next": "Next projects"
+      },
+      "services": {
+        "eyebrow": "What we do",
+        "title": [
+          "Our",
+          "services"
+        ],
+        "ask": "Talk to us about this →",
+        "lead": "We create videos and photos on the level of the big production studios for a fraction of the cost, and deliver it in days not weeks or months."
+      },
+      "how": {
+        "eyebrow": "How it works",
+        "title": [
+          "One call",
+          "to delivery"
+        ],
+        "line": "A shoot day is planned around your schedule, not ours. Files land while the campaign is still relevant.",
+        "steps": [
+          {
+            "day": "Day 0",
+            "title": "One call",
+            "body": "Thirty minutes to agree the goal, the locations and the deliverables list."
+          },
+          {
+            "day": "Day 1–3",
+            "title": "Pre-production",
+            "body": "Shot list, schedule and permissions. No agency layer, no deck theatre."
+          },
+          {
+            "day": "Day 4",
+            "title": "The shoot",
+            "body": "Two of us on site. Photo and video captured in the same pass."
+          },
+          {
+            "day": "Day 5–8",
+            "title": "Delivery",
+            "body": "Graded film, verticals and retouched stills in your drive, ready to publish."
+          }
+        ]
+      },
+      "stats": [
+        {
+          "value": 120,
+          "suffix": "+",
+          "label": "Productions delivered"
+        },
+        {
+          "value": 8,
+          "suffix": "",
+          "label": "Day average turnaround"
+        },
+        {
+          "value": 40,
+          "suffix": "+",
+          "label": "Brands worked with"
+        },
+        {
+          "value": 2,
+          "suffix": "",
+          "label": "People on set"
+        }
+      ],
+      "band": {
+        "lines": [
+          "Shot on Tuesday.",
+          "Delivered Friday."
+        ],
+        "placeholder": "Wide on-set still"
+      },
+      "about": {
+        "eyebrow": "Who we are / About us",
+        "statement": "We believe that today you need high quality video and photo content in days not weeks or months.",
+        "body": "We work with some of the most well known brands in Europe as well as medium size companies. Delivering what big production companies do in weeks and months for hundreds of thousands of dollars, but we do it fast while keeping the quality on point.",
+        "kicker": "In the era of social media you need content fast and natural. You have us."
+      },
+      "talk": {
+        "word": "Let's talk",
+        "start": "Start a project →"
+      },
+      "footer": {
+        "claim": "Video and photo production delivered in days, not weeks.",
+        "site": "Site",
+        "social": "Social",
+        "contact": "Contact",
+        "region": "Poland & Europe",
+        "copyright": "© {year} Keiken",
+        "tagline": "Video & photo production",
+        "privacy": "Privacy",
+        "cookies": "Cookies"
+      },
+      "work": {
+        "title": "Work",
+        "all": "All",
+        "filters": "Filter by type",
+        "clearClient": "Showing work for this client — remove filter",
+        "intro": "Films and photos for brands across Poland and Europe. Each one planned, shot, edited and delivered by the same small team."
+      },
+      "project": {
+        "challenge": "Challenge",
+        "made": "What we made",
+        "videoPlaceholder": "Film",
+        "galleryPlaceholder": "Gallery",
+        "previous": "Previous project",
+        "next": "Next project",
+        "results": "Results",
+        "cta": "Want something like this?",
+        "ctaLink": "Let's talk →"
+      },
+      "team": {
+        "title": "Team",
+        "intro": "Passionate, organized and experienced. Our team guarantees the highest quality results. Creating video and photo content for some of the biggest brands in Europe has taught us one thing: creativity and passion for what we do are our two biggest assets. We use them in every project and… have fun!"
+      },
+      "blog": {
+        "title": "Blog",
+        "coverPlaceholder": "Post cover",
+        "intro": "Notes from the Keiken team on process, employer branding and the kit we shoot with.",
+        "latest": "Latest",
+        "read": "Read →"
+      },
+      "post": {
+        "coverPlaceholder": "Post cover image",
+        "share": "Share",
+        "linkedin": "LinkedIn",
+        "copy": "Copy link",
+        "copied": "Link copied"
+      },
+      "contact": {
+        "title": "Let's talk",
+        "based": "Based in Poland · shooting across Europe",
+        "name": "Name",
+        "namePlaceholder": "Your name",
+        "company": "Company",
+        "companyPlaceholder": "Company",
+        "email": "Email",
+        "emailPlaceholder": "you@company.com",
+        "type": "Project type",
+        "typeChoose": "Choose…",
+        "typeOther": "Other / not sure",
+        "message": "Message",
+        "messagePlaceholder": "What are we making?",
+        "send": "Send →",
+        "required": "Required",
+        "tooLong": "Use {count} characters or fewer.",
+        "invalidEmail": "Enter a valid email address",
+        "sent": "Thanks. We'll be in touch.",
+        "sending": "Sending…",
+        "mailSubject": "Website enquiry",
+        "mailto": "Your email app should now open with your message ready. Just press send.",
+        "manualEmail": "If no draft opens, copy your message above and email it to",
+        "failed": "Your message couldn't be sent. Please try again, or email us at",
+        "book": "Prefer to talk? Book a 30-minute call →",
+        "privacyNote": "We use your details only to reply to your enquiry.",
+        "privacyLink": "Privacy policy"
+      },
+      "testimonials": {
+        "eyebrow": "What clients say"
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "updated": "Last updated"
+      },
+      "dock": {
+        "label": "Page timeline",
+        "jump": "Jump to",
+        "footer": "Footer"
+      },
+      "notFound": {
+        "title": "Not found",
+        "back": "Back home →"
+      },
+      "seo": {
+        "work": "Selected video and photo work for Burger King, Starbucks, KFC, AmRest, Porsche and more. Employer branding, event coverage, video and marketing.",
+        "blog": "Notes from the Keiken team on process, employer branding and the kit we shoot with.",
+        "contact": "Start a project with Keiken. hello@keiken.pl · +48 603 771 374. Based in Poland, shooting across Europe.",
+        "team": "Meet the Keiken team: the producers, filmmakers and marketers behind our video and photo work for brands across Poland and Europe.",
+        "privacy": "How Keiken handles the personal data you send through this website: what we collect, why, who processes it and your rights.",
+        "notFound": "This page does not exist."
+      }
+    },
+    "PL": {
+      "meta": {
+        "siteName": "Keiken",
+        "home": "Keiken — Produkcja filmowa i fotografia",
+        "work": "Projekty",
+        "team": "Zespół",
+        "blog": "Blog",
+        "contact": "Kontakt",
+        "privacy": "Polityka prywatności",
+        "notFound": "Nie znaleziono strony"
+      },
+      "nav": {
+        "work": "Projekty",
+        "team": "Zespół",
+        "blog": "Blog",
+        "contact": "Kontakt",
+        "home": "Keiken — strona główna",
+        "homeLink": "Start",
+        "main": "Menu główne",
+        "menu": "Menu",
+        "close": "Zamknij",
+        "skip": "Przejdź do treści",
+        "language": "Język"
+      },
+      "hero": {
+        "reel": "Showreel 2026",
+        "strip": "Film i fotografia · Polska / Europa",
+        "title": [
+          "Filmy i zdjęcia",
+          "dla marek"
+        ],
+        "sub": "Gotowe w kilka dni.",
+        "ctaWork": "Projekty →",
+        "ctaTalk": "Kontakt",
+        "reelPlaceholder": "Kadr z filmu prezentującego nasze prace"
+      },
+      "clients": {
+        "label": "Klienci"
+      },
+      "categories": {
+        "Employer branding": "Marka pracodawcy",
+        "Event coverage": "Relacje z wydarzeń",
+        "Video": "Wideo",
+        "Marketing": "Marketing"
+      },
+      "statsLabel": "W liczbach",
+      "featured": {
+        "eyebrow": "Z naszego portfolio",
+        "title": "Wybrane projekty",
+        "all": "Wszystkie projekty ({count}) →",
+        "view": "Zobacz projekt →"
+      },
+      "diffs": [
+        {
+          "index": "01",
+          "title": "Tempo",
+          "body": "We wtorek jesteśmy na planie. W piątek masz gotowe pliki."
+        },
+        {
+          "index": "02",
+          "title": "Budżet",
+          "body": "Jakość dużego studia za ułamek jego budżetu."
+        },
+        {
+          "index": "03",
+          "title": "Regularność",
+          "body": "Kilka sesji w roku pozwala na bieżąco uzupełniać bibliotekę materiałów."
+        }
+      ],
+      "rail": {
+        "title": "Więcej projektów",
+        "index": "Portfolio",
+        "all": [
+          "Wszystkie",
+          "projekty →"
+        ],
+        "prev": "Poprzednie projekty",
+        "next": "Następne projekty"
+      },
+      "services": {
+        "eyebrow": "Czym się zajmujemy",
+        "title": [
+          "Nasze",
+          "usługi"
+        ],
+        "ask": "Porozmawiajmy →",
+        "lead": "Tworzymy filmy i zdjęcia na poziomie dużych studiów produkcyjnych za ułamek ich budżetu. Gotowe materiały dostajesz w kilka dni."
+      },
+      "how": {
+        "eyebrow": "Jak pracujemy",
+        "title": [
+          "Od rozmowy",
+          "do publikacji"
+        ],
+        "line": "Termin zdjęć dopasowujemy do Twojego kalendarza. Dostajesz pliki, gdy temat kampanii jest jeszcze aktualny.",
+        "steps": [
+          {
+            "day": "Dzień 0",
+            "title": "Rozmowa",
+            "body": "W pół godziny ustalamy cel, miejsca zdjęć i listę materiałów, których potrzebujesz."
+          },
+          {
+            "day": "Dni 1–3",
+            "title": "Przygotowania",
+            "body": "Układamy listę ujęć i harmonogram, zbieramy potrzebne zgody. Wszystko ustalasz bezpośrednio z ekipą."
+          },
+          {
+            "day": "Dzień 4",
+            "title": "Na planie",
+            "body": "Przyjeżdżamy we dwoje. Podczas jednej sesji nagrywamy film i robimy zdjęcia."
+          },
+          {
+            "day": "Dni 5–8",
+            "title": "Oddajemy materiały",
+            "body": "Na dysku czekają film po korekcji barwnej, pionowe klipy i zdjęcia po retuszu. Możesz od razu je opublikować."
+          }
+        ]
+      },
+      "stats": [
+        {
+          "value": 120,
+          "suffix": "+",
+          "label": "Zrealizowanych produkcji"
+        },
+        {
+          "value": 8,
+          "suffix": "",
+          "label": "Dni średnio na realizację"
+        },
+        {
+          "value": 40,
+          "suffix": "+",
+          "label": "Marek, z którymi pracowaliśmy"
+        },
+        {
+          "value": 2,
+          "suffix": "",
+          "label": "Osoby na planie"
+        }
+      ],
+      "band": {
+        "lines": [
+          "Zdjęcia we wtorek.",
+          "Gotowe w piątek."
+        ],
+        "placeholder": "Szeroki kadr z planu"
+      },
+      "about": {
+        "eyebrow": "O nas",
+        "statement": "Wiemy, że na dobre filmy i zdjęcia masz dziś często tylko kilka dni.",
+        "body": "Pracujemy zarówno z najbardziej rozpoznawalnymi markami w Europie, jak i ze średnimi firmami. Duże studia poświęcają na podobne produkcje wiele tygodni i setki tysięcy dolarów. My działamy w małym zespole, dzięki czemu od pomysłu do ostatniego cięcia możemy pracować szybko i dbać o każdy detal.",
+        "kicker": "W mediach społecznościowych liczą się naturalność i wyczucie chwili. W tym możemy Ci pomóc."
+      },
+      "talk": {
+        "word": "Porozmawiajmy",
+        "start": "Zacznijmy projekt →"
+      },
+      "footer": {
+        "claim": "Filmy i zdjęcia gotowe w kilka dni.",
+        "site": "Na stronie",
+        "social": "Znajdź nas",
+        "contact": "Kontakt",
+        "region": "Polska i Europa",
+        "copyright": "© {year} Keiken",
+        "tagline": "Film i fotografia",
+        "privacy": "Polityka prywatności",
+        "cookies": "Pliki cookies"
+      },
+      "work": {
+        "title": "Projekty",
+        "all": "Wszystkie",
+        "filters": "Filtruj według rodzaju projektu",
+        "clearClient": "Usuń filtr klienta",
+        "intro": "Filmy i zdjęcia dla marek z Polski i całej Europy. Ten sam mały zespół planuje każdą realizację, pracuje na planie i przygotowuje gotowe materiały."
+      },
+      "project": {
+        "challenge": "Wyzwanie",
+        "made": "Co zrobiliśmy",
+        "videoPlaceholder": "Film",
+        "galleryPlaceholder": "Galeria",
+        "previous": "Poprzedni projekt",
+        "next": "Następny projekt",
+        "results": "Efekty",
+        "cta": "Masz podobny pomysł?",
+        "ctaLink": "Porozmawiajmy →"
+      },
+      "team": {
+        "title": "Zespół",
+        "intro": "Łączą nas pasja, doświadczenie i dobra organizacja. Dbamy o jakość na każdym etapie pracy. Realizacje dla największych europejskich marek nauczyły nas, że nasze największe atuty to kreatywność i zamiłowanie do tego, co robimy. Wkładamy je w każdy projekt i… dobrze się przy tym bawimy!"
+      },
+      "blog": {
+        "title": "Blog",
+        "coverPlaceholder": "Okładka artykułu",
+        "intro": "Zespół Keiken o kulisach produkcji, budowaniu marki pracodawcy i sprzęcie, z którego korzystamy na planie.",
+        "latest": "Najnowszy wpis",
+        "read": "Czytaj →"
+      },
+      "post": {
+        "coverPlaceholder": "Zdjęcie na okładce artykułu",
+        "share": "Udostępnij",
+        "linkedin": "LinkedIn",
+        "copy": "Kopiuj link",
+        "copied": "Link skopiowany"
+      },
+      "contact": {
+        "title": "Napisz do nas",
+        "based": "Działamy w Polsce · pracujemy w całej Europie",
+        "name": "Imię",
+        "namePlaceholder": "Twoje imię",
+        "company": "Firma",
+        "companyPlaceholder": "Nazwa firmy",
+        "email": "E-mail",
+        "emailPlaceholder": "ty@firma.pl",
+        "type": "Rodzaj projektu",
+        "typeChoose": "Wybierz…",
+        "typeOther": "Inny / jeszcze nie wiem",
+        "message": "Wiadomość",
+        "messagePlaceholder": "Co chcesz z nami stworzyć?",
+        "send": "Wyślij →",
+        "required": "Pole wymagane",
+        "tooLong": "Maksymalna liczba znaków to {count}.",
+        "invalidEmail": "Wpisz poprawny adres e-mail",
+        "sent": "Dziękujemy! Odezwiemy się do Ciebie.",
+        "sending": "Wysyłanie…",
+        "mailSubject": "Zapytanie ze strony internetowej",
+        "mailto": "W programie pocztowym powinna się otworzyć gotowa wiadomość. Kliknij „Wyślij”.",
+        "manualEmail": "Jeśli wiadomość się nie otworzy, skopiuj treść z formularza i wyślij ją na adres",
+        "failed": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do nas na adres",
+        "book": "Wolisz porozmawiać? Umów się na 30 minut →",
+        "privacyNote": "Twoje dane wykorzystamy tylko po to, żeby odpowiedzieć na wiadomość.",
+        "privacyLink": "Polityka prywatności"
+      },
+      "testimonials": {
+        "eyebrow": "Co mówią klienci"
+      },
+      "privacy": {
+        "title": "Polityka prywatności",
+        "updated": "Ostatnia aktualizacja"
+      },
+      "dock": {
+        "label": "Oś czasu strony",
+        "jump": "Przejdź do",
+        "footer": "Stopka"
+      },
+      "notFound": {
+        "title": "Nie znaleziono strony",
+        "back": "Wróć na stronę główną →"
+      },
+      "seo": {
+        "work": "Zobacz filmy i zdjęcia dla Burger King, Starbucks, KFC, AmRest i Porsche. Kampanie wizerunkowe, relacje z wydarzeń i materiały reklamowe.",
+        "blog": "Zespół Keiken o kulisach produkcji, budowaniu marki pracodawcy i sprzęcie, z którego korzystamy na planie.",
+        "contact": "Porozmawiaj z Keiken o swoim projekcie. hello@keiken.pl · +48 603 771 374. Pracujemy w Polsce i całej Europie.",
+        "team": "Poznaj zespół Keiken. To my odpowiadamy za produkcję, film, fotografię i marketing dla marek w Polsce i całej Europie.",
+        "privacy": "Dowiedz się, jakie dane otrzymuje Keiken, w jakim celu je przetwarza, kto ma do nich dostęp i jakie masz prawa.",
+        "notFound": "Ta strona nie istnieje."
+      }
+    }
+  },
+  "projects": [
+    {
+      "filmRatio": "16 / 9",
+      "slug": "burger-king-real-fame",
+      "client": "Burger King",
+      "title": "Real Fame",
+      "category": "Employer branding",
+      "context": "A recruitment film and photo shoot for Gen Z job seekers.",
+      "meta": "Film and photography",
+      "challenge": "What does a first job at Burger King feel like? For a campaign aimed at Gen Z, the people on the other side of the counter had the best answer.",
+      "made": "We rolled out a red carpet across the restaurant floor. The crew took it from there, playing to a wide-angle lens in the film and in a series of close-up portraits.",
+      "cover": {
+        "src": "/work-images/burger-king-crew-friends.webp",
+        "srcSet": "/work-images/burger-king-crew-friends-720.webp 720w, /work-images/burger-king-crew-friends.webp 1920w",
+        "alt": "Crew members crowd around the camera with a Burger King cup",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "A crew member makes a pair of glasses with her hands",
+          "src": "/work-images/burger-king-playful-portrait.webp",
+          "srcSet": "/work-images/burger-king-playful-portrait-720.webp 720w, /work-images/burger-king-playful-portrait.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "The team gathered in front of the counter",
+          "src": "/work-images/burger-king-counter-team.webp",
+          "srcSet": "/work-images/burger-king-counter-team-720.webp 720w, /work-images/burger-king-counter-team.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Wide-angle close-up of a smiling Burger King crew member",
+          "src": "/work-images/burger-king-crew-close-up.webp",
+          "srcSet": "/work-images/burger-king-crew-close-up-720.webp 720w, /work-images/burger-king-crew-close-up.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "The crew poses for a group selfie by the restaurant windows",
+          "src": "/work-images/burger-king-group-selfie.webp",
+          "srcSet": "/work-images/burger-king-group-selfie-720.webp 720w, /work-images/burger-king-group-selfie.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Crew portrait in orange sunglasses",
+          "src": "/work-images/burger-king-orange-shades.webp",
+          "srcSet": "/work-images/burger-king-orange-shades-720.webp 720w, /work-images/burger-king-orange-shades.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Crew portrait in the Burger King dining room",
+          "src": "/work-images/burger-king-dining-room.webp",
+          "srcSet": "/work-images/burger-king-dining-room-720.webp 720w, /work-images/burger-king-dining-room.webp 1920w",
+          "ratio": "1920/1280"
+        }
+      ],
+      "film": "/video/projects/burger-king-real-fame.mp4",
+      "pl": {
+        "title": "Real Fame",
+        "context": "Film i sesja zdjęciowa do kampanii rekrutacyjnej dla pokolenia Z.",
+        "meta": "Film i zdjęcia",
+        "challenge": "Jak wygląda pierwsza praca w Burger King? W kampanii skierowanej do pokolenia Z oddaliśmy głos ekipie po drugiej stronie lady.",
+        "made": "Przez środek restauracji rozwinęliśmy czerwony dywan. Resztę zostawiliśmy ekipie. Przed szerokokątnym obiektywem pozowali do filmu i serii portretów z bliska.",
+        "cover": {
+          "alt": "Ekipa Burger King z kubkiem w dłoni pozuje tuż przed obiektywem",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Pracownica restauracji robi z dłoni okulary",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Zespół przed ladą restauracji",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Uśmiechnięta twarz z ekipy Burger King w szerokokątnym zbliżeniu",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Ekipa pozuje do wspólnego selfie przy oknach restauracji",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Portret w pomarańczowych okularach przeciwsłonecznych",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Portret ekipy na sali w restauracji Burger King",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "porsche-creative-talks",
+      "client": "Porsche",
+      "title": "Creative Talks",
+      "category": "Event coverage",
+      "context": "A night with Porsche, the Creative Talks speakers and their audience.",
+      "meta": "Event film",
+      "challenge": "The talks were one part of the evening. The film also needed room for the arrivals, the music and the conversations that carried on after the speakers finished.",
+      "made": "The opening follows a Porsche through the city at night. Inside, the edit moves between the speakers, the audience and a DJ set beneath a glass roof.",
+      "cover": {
+        "src": "/work-images/porsche-creative-talks-night.webp",
+        "srcSet": "/work-images/porsche-creative-talks-night-720.webp 720w, /work-images/porsche-creative-talks-night.webp 1920w",
+        "alt": "Porsche arriving on a cobbled street at night",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "A Creative Talks speaker in conversation",
+          "src": "/work-images/porsche-creative-talks-speaker.webp",
+          "srcSet": "/work-images/porsche-creative-talks-speaker-720.webp 720w, /work-images/porsche-creative-talks-speaker.webp 1920w",
+          "ratio": "1920/1080"
+        },
+        {
+          "label": "Project image",
+          "alt": "DJ playing beneath the glass roof at Creative Talks",
+          "src": "/work-images/porsche-creative-talks-dj.webp",
+          "srcSet": "/work-images/porsche-creative-talks-dj-720.webp 720w, /work-images/porsche-creative-talks-dj.webp 1920w",
+          "ratio": "1920/1080"
+        },
+        {
+          "label": "Project image",
+          "alt": "Guests gathering in the exhibition space",
+          "src": "/work-images/porsche-creative-talks-reception.webp",
+          "srcSet": "/work-images/porsche-creative-talks-reception-720.webp 720w, /work-images/porsche-creative-talks-reception.webp 1920w",
+          "ratio": "1920/1080"
+        }
+      ],
+      "film": "/video/projects/porsche-creative-talks.mp4",
+      "pl": {
+        "title": "Creative Talks",
+        "context": "Wieczór z Porsche, prelegentami i publicznością Creative Talks.",
+        "meta": "Relacja filmowa",
+        "challenge": "Wystąpienia były tylko częścią wieczoru. W filmie musiało się też znaleźć miejsce na przyjazd gości, muzykę i rozmowy, które trwały jeszcze długo po zejściu prelegentów ze sceny.",
+        "made": "Na otwarcie jedziemy za Porsche przez nocne miasto. W środku przeplatamy ujęcia prelegentów i publiczności z występem DJ-a pod szklanym dachem.",
+        "cover": {
+          "alt": "Porsche wjeżdża nocą na brukowaną ulicę",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Rozmowa z prelegentem Creative Talks",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          },
+          {
+            "alt": "DJ gra pod szklanym dachem podczas Creative Talks",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          },
+          {
+            "alt": "Goście spotykają się w przestrzeni wystawowej",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "9 / 16",
+      "filmPoster": "/work-images/kfc-crew-film-poster.webp",
+      "slug": "kfc-crew-reels",
+      "client": "KFC",
+      "title": "Meet the Crew",
+      "category": "Employer branding",
+      "context": "Short vertical portraits of the people who wear the KFC uniform.",
+      "meta": "Social reels",
+      "challenge": "Give each person in a recruitment series a few seconds to introduce a side of themselves that customers rarely see.",
+      "made": "We built each reel around a different person. A guitar, a basketball court and a takeaway cup give the films three different starting points.",
+      "cover": {
+        "src": "/work-images/kfc-team-kitchen.webp",
+        "srcSet": "/work-images/kfc-team-kitchen-720.webp 720w, /work-images/kfc-team-kitchen.webp 1920w",
+        "alt": "The KFC team with a bucket in the restaurant kitchen",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "A guitar performance on a stairway in a KFC recruitment reel",
+          "src": "/work-images/kfc-crew-reel-guitar.webp",
+          "srcSet": "/work-images/kfc-crew-reel-guitar-720.webp 720w, /work-images/kfc-crew-reel-guitar.webp 1080w",
+          "ratio": "1080/1920"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman holding a takeaway cup in a KFC recruitment reel",
+          "src": "/work-images/kfc-crew-reel.webp",
+          "srcSet": "/work-images/kfc-crew-reel-720.webp 720w, /work-images/kfc-crew-reel.webp 1080w",
+          "ratio": "1080/1920"
+        },
+        {
+          "label": "Project image",
+          "alt": "A basketball player on a red court in a KFC recruitment reel",
+          "src": "/work-images/kfc-crew-reel-basketball.webp",
+          "srcSet": "/work-images/kfc-crew-reel-basketball-720.webp 720w, /work-images/kfc-crew-reel-basketball.webp 1080w",
+          "ratio": "1080/1920"
+        }
+      ],
+      "film": "/video/projects/kfc-crew-reels.mp4",
+      "pl": {
+        "title": "Poznaj ekipę",
+        "context": "Krótkie, pionowe portrety osób, które na co dzień noszą uniform KFC.",
+        "meta": "Rolki do mediów społecznościowych",
+        "challenge": "Każda osoba w serii rekrutacyjnej miała kilka sekund, żeby pokazać się od strony, której klienci zwykle nie znają.",
+        "made": "Każdą rolkę poświęciliśmy innej osobie. Gitara, boisko do koszykówki i kubek na wynos dały nam trzy różne pomysły na otwarcie.",
+        "cover": {
+          "alt": "Ekipa KFC z kubełkiem w kuchni restauracji",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Gra na gitarze na schodach w rolce rekrutacyjnej KFC",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1080/1920"
+          },
+          {
+            "alt": "Kobieta z kubkiem na wynos w rolce rekrutacyjnej KFC",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1080/1920"
+          },
+          {
+            "alt": "Koszykarz na czerwonym boisku w rolce rekrutacyjnej KFC",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1080/1920"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "grupa-zywiec-careers",
+      "client": "Grupa Żywiec",
+      "title": "Inside the Breweries",
+      "category": "Employer branding",
+      "context": "A visit to three breweries and one office for Grupa Żywiec’s careers site.",
+      "meta": "Photography and animation",
+      "challenge": "A candidate looking at Grupa Żywiec could be headed for an office, a laboratory or a brewery floor. The careers site needed to show how different those working days can be.",
+      "made": "We photographed employees across all four locations, from the production monitors to the copper brewing vessels. An animated film brings the workplaces together on the careers page.",
+      "cover": {
+        "src": "/work-images/grupa-zywiec-brewery-portrait.webp",
+        "srcSet": "/work-images/grupa-zywiec-brewery-portrait-720.webp 720w, /work-images/grupa-zywiec-brewery-portrait.webp 1920w",
+        "alt": "A smiling employee beside a copper brewing vessel",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "Two colleagues working at a desk",
+          "src": "/work-images/grupa-zywiec-office.webp",
+          "srcSet": "/work-images/grupa-zywiec-office-720.webp 720w, /work-images/grupa-zywiec-office.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Three employees by a stack of kegs at the brewery",
+          "src": "/work-images/grupa-zywiec-kegs.webp",
+          "srcSet": "/work-images/grupa-zywiec-kegs-720.webp 720w, /work-images/grupa-zywiec-kegs.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Colleagues crossing the brewery yard",
+          "src": "/work-images/grupa-zywiec-yard.webp",
+          "srcSet": "/work-images/grupa-zywiec-yard-720.webp 720w, /work-images/grupa-zywiec-yard.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two employees inspecting a sample in the lab",
+          "src": "/work-images/grupa-zywiec-lab.webp",
+          "srcSet": "/work-images/grupa-zywiec-lab-720.webp 720w, /work-images/grupa-zywiec-lab.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Employee standing on the platform of a large brewing tank",
+          "src": "/work-images/grupa-zywiec-vessel.webp",
+          "srcSet": "/work-images/grupa-zywiec-vessel-720.webp 720w, /work-images/grupa-zywiec-vessel.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Colleagues looking at production monitors",
+          "src": "/work-images/grupa-zywiec-control-room.webp",
+          "srcSet": "/work-images/grupa-zywiec-control-room-720.webp 720w, /work-images/grupa-zywiec-control-room.webp 1920w",
+          "ratio": "1920/1280"
+        }
+      ],
+      "film": "/video/projects/grupa-zywiec-careers.mp4",
+      "pl": {
+        "title": "Browary od środka",
+        "context": "Trzy browary i jedno biuro na stronie kariery Grupy Żywiec.",
+        "meta": "Zdjęcia i animacja",
+        "challenge": "W Grupie Żywiec można trafić do biura, laboratorium albo na halę produkcyjną. Kandydatom chcieliśmy pokazać, jak różnie wygląda dzień pracy w każdym z tych miejsc.",
+        "made": "Odwiedziliśmy wszystkie cztery lokalizacje. Fotografowaliśmy pracowników przy monitorach linii produkcyjnej i miedzianych kadziach warzelnych. Na stronie kariery te miejsca łączy film animowany.",
+        "cover": {
+          "alt": "Uśmiechnięty pracownik przy miedzianej kadzi warzelnej",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Dwie osoby pracują przy jednym biurku",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Troje pracowników przy stosie beczek w browarze",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Pracownicy przechodzą przez dziedziniec browaru",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwie osoby sprawdzają próbkę w laboratorium",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Pracownik na podeście przy dużym zbiorniku w browarze",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Pracownicy śledzą przebieg produkcji na monitorach",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "lincoln-electric-product-films",
+      "client": "Lincoln Electric",
+      "title": "Product Films",
+      "category": "Video",
+      "context": "Three product films for Lincoln Electric combine camera footage with AI-generated scenes.",
+      "meta": "Live action and AI",
+      "challenge": "A welding system has details that matter up close, from the layout of its controls to the information on its display. How do you show them in a film built around industrial scale?",
+      "made": "For the Speedtec film, a wide view of an aircraft hangar gives way to close-ups of the machine. Graphics beside the welding footage pick out individual features.",
+      "cover": {
+        "src": "/work-images/lincoln-electric-speedtec.webp",
+        "srcSet": "/work-images/lincoln-electric-speedtec-720.webp 720w, /work-images/lincoln-electric-speedtec.webp 1920w",
+        "alt": "Close-up of the Lincoln Electric casing and display",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "Lincoln Electric title over a mountain landscape",
+          "src": "/work-images/lincoln-electric-mountain-landscape.webp",
+          "srcSet": "/work-images/lincoln-electric-mountain-landscape-720.webp 720w, /work-images/lincoln-electric-mountain-landscape.webp 1920w",
+          "ratio": "1920/1080"
+        },
+        {
+          "label": "Project image",
+          "alt": "Overhead view of the hangar in the Speedtec film",
+          "src": "/work-images/lincoln-electric-hangar.webp",
+          "srcSet": "/work-images/lincoln-electric-hangar-720.webp 720w, /work-images/lincoln-electric-hangar.webp 1920w",
+          "ratio": "1920/1080"
+        },
+        {
+          "label": "Project image",
+          "alt": "Welding footage alongside product features",
+          "src": "/work-images/lincoln-electric-product-features.webp",
+          "srcSet": "/work-images/lincoln-electric-product-features-720.webp 720w, /work-images/lincoln-electric-product-features.webp 1920w",
+          "ratio": "1920/1080"
+        }
+      ],
+      "film": "/video/projects/lincoln-electric-product-films.mp4",
+      "pl": {
+        "title": "Filmy produktowe",
+        "context": "W trzech filmach produktowych dla Lincoln Electric połączyliśmy materiał z planu ze scenami wygenerowanymi przez AI.",
+        "meta": "Zdjęcia filmowe i AI",
+        "challenge": "Przy wyborze sprzętu spawalniczego liczą się detale, takie jak układ przycisków i informacje na wyświetlaczu. Jak pokazać je z bliska, zachowując w filmie skalę przemysłowej hali?",
+        "made": "W filmie o Speedtec od szerokiego planu hangaru lotniczego przechodzimy do zbliżeń na urządzenie. Obok ujęć ze spawania pojawiają się grafiki objaśniające poszczególne funkcje.",
+        "cover": {
+          "alt": "Zbliżenie na obudowę i wyświetlacz urządzenia Lincoln Electric",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Napis Lincoln Electric na tle gór",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          },
+          {
+            "alt": "Hangar widziany z góry w filmie o Speedtec",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          },
+          {
+            "alt": "Ujęcie spawania obok opisu funkcji urządzenia",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "amrest-house-of-iconic-brands",
+      "client": "AmRest",
+      "title": "House of Iconic Brands",
+      "category": "Employer branding",
+      "context": "A recruitment campaign for the company behind a family of restaurant brands.",
+      "meta": "Film and photography",
+      "challenge": "Each restaurant brand has a familiar identity of its own. The recruitment campaign needed to make AmRest visible as the employer behind them.",
+      "made": "We made the House of Iconic Brands film and photographed the team against vivid studio backdrops. The finished ads pair each portrait with a short invitation to join AmRest.",
+      "cover": {
+        "src": "/work-images/amrest-studio-portrait.webp",
+        "srcSet": "/work-images/amrest-studio-portrait-720.webp 720w, /work-images/amrest-studio-portrait.webp 1920w",
+        "alt": "Studio portrait on a pink and orange backdrop",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "Finished AmRest ad with the headline Spread your wings with our iconic brands",
+          "src": "/work-images/amrest-recruitment-spread-your-wings.webp",
+          "srcSet": "/work-images/amrest-recruitment-spread-your-wings-720.webp 720w, /work-images/amrest-recruitment-spread-your-wings.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "AmRest recruitment artwork with the line This is your sign to join AmRest",
+          "src": "/work-images/amrest-recruitment-join-us.webp",
+          "srcSet": "/work-images/amrest-recruitment-join-us-720.webp 720w, /work-images/amrest-recruitment-join-us.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Three people pose together in the Spice up your career artwork",
+          "src": "/work-images/amrest-recruitment-team.webp",
+          "srcSet": "/work-images/amrest-recruitment-team-720.webp 720w, /work-images/amrest-recruitment-team.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Portrait of an employee in the Success is in your hands campaign",
+          "src": "/work-images/amrest-recruitment-success.webp",
+          "srcSet": "/work-images/amrest-recruitment-success-720.webp 720w, /work-images/amrest-recruitment-success.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Portrait with a coffee cup against a green background",
+          "src": "/work-images/amrest-recruitment-green.webp",
+          "srcSet": "/work-images/amrest-recruitment-green-720.webp 720w, /work-images/amrest-recruitment-green.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Portrait in a white shirt for the Spread your wings campaign",
+          "src": "/work-images/amrest-recruitment-red.webp",
+          "srcSet": "/work-images/amrest-recruitment-red-720.webp 720w, /work-images/amrest-recruitment-red.webp 1920w",
+          "ratio": "1920/1280"
+        }
+      ],
+      "film": "/video/projects/amrest-house-of-iconic-brands.mp4",
+      "pl": {
+        "title": "House of Iconic Brands",
+        "context": "Kampania rekrutacyjna dla firmy, która łączy pod jednym dachem kilka marek restauracyjnych.",
+        "meta": "Film i zdjęcia",
+        "challenge": "Goście dobrze znają marki poszczególnych restauracji. Naszym zadaniem było pokazać kandydatom, że za nimi wszystkimi stoi jeden pracodawca, AmRest.",
+        "made": "Nakręciliśmy film „House of Iconic Brands”, a w studiu sfotografowaliśmy zespół na tłach w intensywnych kolorach. W gotowych reklamach każdemu portretowi towarzyszy krótkie zaproszenie do pracy w AmRest.",
+        "cover": {
+          "alt": "Portret studyjny na różowo-pomarańczowym tle",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Reklama AmRest z hasłem „Spread your wings with our iconic brands”",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Grafika rekrutacyjna z hasłem „This is your sign to join AmRest”",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Trzy osoby pozują do reklamy „Spice up your career”",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Portret pracownika w kampanii „Success is in your hands”",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Portret z kubkiem kawy na zielonym tle",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Portret w białej koszuli do kampanii „Spread your wings”",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "starbucks-baristas",
+      "client": "Starbucks",
+      "title": "Behind the Bar",
+      "category": "Employer branding",
+      "context": "Three recruitment videos and a series of reels filmed with Starbucks baristas.",
+      "challenge": "A customer sees the last few seconds of an order. What would someone thinking about working here want to see behind the counter?",
+      "made": "We put the camera on the baristas’ side of the café. Portraits, coffee preparation and exchanges between colleagues form the material for the films and vertical edits.",
+      "cover": {
+        "src": "/work-images/starbucks-barista.webp",
+        "srcSet": "/work-images/starbucks-barista-720.webp 720w, /work-images/starbucks-barista.webp 1920w",
+        "alt": "A smiling barista at the counter in a Starbucks café",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/starbucks-baristas.mp4",
+      "pl": {
+        "title": "Za ladą",
+        "context": "Trzy filmy rekrutacyjne i seria rolek z baristami Starbucks.",
+        "challenge": "Klient widzi ostatnie sekundy przygotowania zamówienia. Co za ladą chciałby zobaczyć ktoś, kto myśli o pracy w kawiarni?",
+        "made": "Z kamerą stanęliśmy po stronie baristów. Z portretów, ujęć parzenia kawy i rozmów między pracownikami zmontowaliśmy filmy oraz krótkie materiały w pionie.",
+        "cover": {
+          "alt": "Uśmiechnięty barista przy ladzie w kawiarni Starbucks",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "westfield-rebrand",
+      "client": "Westfield",
+      "title": "A New Look",
+      "category": "Marketing",
+      "context": "Short films for Westfield’s rebrand, created with AI.",
+      "challenge": "How do you make a shopping centre feel surprising to someone who walks past its windows every day?",
+      "made": "We played with scale across a series of short scenes. In one, a red parcel sits among miniature trees inside a pink display case.",
+      "cover": {
+        "src": "/work-images/westfield-gift.webp",
+        "srcSet": "/work-images/westfield-gift-720.webp 720w, /work-images/westfield-gift.webp 1920w",
+        "alt": "Red gift box and miniature trees in a pink display",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/westfield-rebrand.mp4",
+      "pl": {
+        "title": "Nowa odsłona",
+        "context": "Krótkie filmy na premierę nowego wizerunku Westfield, stworzone z pomocą AI.",
+        "challenge": "Czym zaskoczyć kogoś, kto codziennie przechodzi obok tych samych witryn w centrum handlowym?",
+        "made": "W serii krótkich scen bawiliśmy się skalą. W jednej z nich w różowej gablocie wśród miniaturowych drzewek stoi czerwone pudełko z prezentem.",
+        "cover": {
+          "alt": "Czerwone pudełko z prezentem i miniaturowe drzewka w różowej gablocie",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    },
+    {
+      "slug": "stock-spirits-portraits",
+      "client": "Stock Spirits Group",
+      "title": "Team Portraits",
+      "category": "Employer branding",
+      "context": "An employer branding photo shoot and finished recruitment artwork for Stock Spirits Group.",
+      "meta": "Photography and recruitment ads",
+      "challenge": "Give each employee space to show their personality while making the portraits work together as one campaign.",
+      "made": "A white circle frames every photograph against the same deep blue. Inside it, the colour changes with each person, along with the pose and the distance to the lens.",
+      "cover": {
+        "src": "/work-images/stock-spirits-portraits.webp",
+        "srcSet": "/work-images/stock-spirits-portraits-720.webp 720w, /work-images/stock-spirits-portraits.webp 1920w",
+        "alt": "An employee in a yellow scarf framed by a circular cutout",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "An employee points at the camera",
+          "src": "/work-images/stock-spirits-camera.webp",
+          "srcSet": "/work-images/stock-spirits-camera-720.webp 720w, /work-images/stock-spirits-camera.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Portrait taken against red lighting",
+          "src": "/work-images/stock-spirits-red.webp",
+          "srcSet": "/work-images/stock-spirits-red-720.webp 720w, /work-images/stock-spirits-red.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A gesture towards the camera against a yellow backdrop",
+          "src": "/work-images/stock-spirits-hand.webp",
+          "srcSet": "/work-images/stock-spirits-hand-720.webp 720w, /work-images/stock-spirits-hand.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two colleagues dressed in green and yellow",
+          "src": "/work-images/stock-spirits-team.webp",
+          "srcSet": "/work-images/stock-spirits-team-720.webp 720w, /work-images/stock-spirits-team.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Portrait with a yellow backdrop and a blue scarf",
+          "src": "/work-images/stock-spirits-yellow.webp",
+          "srcSet": "/work-images/stock-spirits-yellow-720.webp 720w, /work-images/stock-spirits-yellow.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "An employee in an orange sweater with arms outstretched",
+          "src": "/work-images/stock-spirits-orange.webp",
+          "srcSet": "/work-images/stock-spirits-orange-720.webp 720w, /work-images/stock-spirits-orange.webp 1920w",
+          "ratio": "1920/1280"
+        }
+      ],
+      "pl": {
+        "title": "Portrety zespołu",
+        "context": "Sesja wizerunkowa pracowników i projekty reklam rekrutacyjnych dla Stock Spirits Group.",
+        "meta": "Zdjęcia i reklamy rekrutacyjne",
+        "challenge": "Zależało nam, żeby na każdym zdjęciu było widać charakter portretowanej osoby, a cała seria od razu kojarzyła się z jedną kampanią.",
+        "made": "Każde zdjęcie otacza biały okrąg na granatowym tle. W środku wraz z kolejną osobą zmieniają się kolor, poza i odległość od obiektywu.",
+        "cover": {
+          "alt": "Portret w żółtym szaliku w okrągłej ramce",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Pracownik wskazuje palcem na obiektyw",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Portret w czerwonym świetle",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dłoń wyciągnięta w stronę obiektywu na żółtym tle",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwie osoby z zespołu w zielonych i żółtych ubraniach",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Portret z niebieskim szalikiem na żółtym tle",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Pracownik w pomarańczowym swetrze rozkłada ręce",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "mpwik-wroclaw",
+      "client": "MPWiK Wrocław",
+      "title": "Water for Wrocław",
+      "category": "Video",
+      "context": "A series of brand films about the city’s water supply.",
+      "challenge": "Most of the work that brings water to a city happens out of sight. Where do you start telling that story?",
+      "made": "The films move from views of the river to the people watching over the network. The series includes pieces marking the utility’s 150th and 155th anniversaries.",
+      "cover": {
+        "src": "/work-images/mpwik-wroclaw-operators.webp",
+        "srcSet": "/work-images/mpwik-wroclaw-operators-720.webp 720w, /work-images/mpwik-wroclaw-operators.webp 1920w",
+        "alt": "Operators working at a bank of monitors",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/mpwik-wroclaw.mp4",
+      "pl": {
+        "title": "Woda dla Wrocławia",
+        "context": "Seria filmów wizerunkowych o tym, jak woda trafia do mieszkańców miasta.",
+        "challenge": "Większość pracy, dzięki której woda płynie z naszych kranów, odbywa się poza zasięgiem wzroku. Od czego zacząć taką opowieść?",
+        "made": "Od ujęć rzeki przechodzimy do ludzi, którzy czuwają nad siecią wodociągową. W serii znalazły się też filmy na 150-lecie i 155-lecie MPWiK.",
+        "cover": {
+          "alt": "Operatorzy przy stanowisku z rzędem monitorów",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "rodl-and-partner",
+      "client": "Rödl & Partner",
+      "title": "Who We Are",
+      "category": "Video",
+      "context": "Meet the people behind the firm’s professional services.",
+      "challenge": "The firm works across several specialist fields. Each team needed a clear introduction for people encountering its work for the first time.",
+      "made": "In Who We Are, team members address the camera as their specialisms appear behind them. Our wider work for the firm includes a product animation, recruitment films and event coverage.",
+      "cover": {
+        "src": "/work-images/rodl-partner-accounting.webp",
+        "srcSet": "/work-images/rodl-partner-accounting-720.webp 720w, /work-images/rodl-partner-accounting.webp 1920w",
+        "alt": "Rödl and Partner employee introducing financial accounting",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/rodl-and-partner.mp4",
+      "pl": {
+        "title": "Kim jesteśmy",
+        "context": "Poznaj ludzi, którzy na co dzień doradzają klientom Rödl & Partner.",
+        "challenge": "Firma działa w kilku specjalistycznych dziedzinach. Każdy zespół miał w prosty sposób przedstawić się osobom, które po raz pierwszy stykają się z jego pracą.",
+        "made": "W filmie „Who We Are” pracownicy mówią prosto do kamery, a za nimi pojawiają się nazwy ich specjalizacji. Dla firmy przygotowaliśmy też animację produktową, filmy rekrutacyjne i relacje z wydarzeń.",
+        "cover": {
+          "alt": "Pracownik Rödl & Partner opowiada o rachunkowości finansowej",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "nie-kupuj-adoptuj",
+      "client": "Nie kupuj – adoptuj",
+      "title": "An Invitation to Adopt",
+      "category": "Marketing",
+      "context": "A Polish commercial encouraging people to adopt an animal from a shelter.",
+      "challenge": "Reach people who are considering bringing an animal home while they are still deciding where to look.",
+      "made": "We made a commercial around the campaign’s direct invitation to adopt. A presenter addresses the viewer from a living room filled with plants.",
+      "cover": {
+        "src": "/work-images/nie-kupuj-adoptuj-campaign.webp",
+        "srcSet": "/work-images/nie-kupuj-adoptuj-campaign-720.webp 720w, /work-images/nie-kupuj-adoptuj-campaign.webp 1920w",
+        "alt": "A woman in a red dress surrounded by houseplants in the adoption commercial",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/nie-kupuj-adoptuj.mp4",
+      "pl": {
+        "title": "Zaproszenie do adopcji",
+        "context": "Polski spot zachęcający do adopcji zwierzęcia ze schroniska.",
+        "challenge": "Chcieliśmy dotrzeć do osób, które myślą o przyjęciu zwierzęcia pod swój dach i jeszcze się zastanawiają, gdzie go szukać.",
+        "made": "Osią spotu jest proste zaproszenie do adopcji. W salonie pełnym roślin prowadząca zwraca się wprost do widza.",
+        "cover": {
+          "alt": "Kobieta w czerwonej sukience wśród roślin doniczkowych w spocie o adopcji",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    },
+    {
+      "filmRatio": "40 / 17",
+      "slug": "eurobank-our-people",
+      "client": "Eurobank",
+      "title": "Our People",
+      "category": "Employer branding",
+      "context": "An employer branding film that opens on a football pitch.",
+      "challenge": "Introduce prospective colleagues to the people behind the Eurobank name, starting with the interests they bring to work.",
+      "made": "The first sequence follows a footballer through training. A boot on the ball, a run between cones and a shot at goal introduce the person before their job title.",
+      "cover": {
+        "src": "/work-images/eurobank-our-people.webp",
+        "srcSet": "/work-images/eurobank-our-people-720.webp 720w, /work-images/eurobank-our-people.webp 1920w",
+        "alt": "A footballer striking the ball during training",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/eurobank-our-people.mp4",
+      "pl": {
+        "title": "Nasi ludzie",
+        "context": "Film o pracy w Eurobanku, który zaczyna się na boisku piłkarskim.",
+        "challenge": "Jak przedstawić kandydatom ich przyszłych współpracowników? Zaczęliśmy od tego, czym ludzie z Eurobanku pasjonują się po godzinach.",
+        "made": "W pierwszej scenie towarzyszymy piłkarzowi na treningu. Stopa na piłce, slalom między pachołkami i strzał na bramkę. Dopiero potem poznajemy nazwę jego stanowiska.",
+        "cover": {
+          "alt": "Piłkarz uderza piłkę na treningu",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "jazz-nad-odra",
+      "client": "Jazz nad Odrą",
+      "title": "Festival Opener",
+      "category": "Event coverage",
+      "context": "An opening film for the 48th edition of Wrocław’s jazz festival.",
+      "challenge": "Introduce the artists on the programme and set the mood for the festival before the first performance.",
+      "made": "A single beam of light picks out a musician against a black stage. The festival name, dates and performers appear in the space around the silhouette.",
+      "cover": {
+        "src": "/work-images/jazz-nad-odra-festival.webp",
+        "srcSet": "/work-images/jazz-nad-odra-festival-720.webp 720w, /work-images/jazz-nad-odra-festival.webp 1280w",
+        "alt": "A musician in a narrow beam of light in the festival introduction",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/jazz-nad-odra.mp4",
+      "pl": {
+        "title": "Otwarcie festiwalu",
+        "context": "Film otwierający 48. edycję wrocławskiego festiwalu Jazz nad Odrą.",
+        "challenge": "Jeszcze przed pierwszym koncertem chcieliśmy przedstawić artystów z programu i wprowadzić publiczność w nastrój festiwalu.",
+        "made": "Pojedynczy snop światła wydobywa sylwetkę muzyka z ciemności sceny. Wokół niej pojawiają się nazwa festiwalu, daty i nazwiska wykonawców.",
+        "cover": {
+          "alt": "Muzyk w wąskim snopie światła w filmie otwierającym festiwal",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "qubic-system-qs-v20",
+      "client": "Qubic System",
+      "title": "QS-V20",
+      "category": "Video",
+      "context": "A product film that takes viewers inside a motion simulator.",
+      "challenge": "The person in the seat can feel the movement. For a viewer watching on a screen, the mechanism underneath is the more revealing angle.",
+      "made": "We followed the QS-V20 down to its moving parts, cutting between a presenter and close views of the equipment under red and violet lighting.",
+      "cover": {
+        "src": "/work-images/qubic-system-qs-v20.webp",
+        "srcSet": "/work-images/qubic-system-qs-v20-720.webp 720w, /work-images/qubic-system-qs-v20.webp 1920w",
+        "alt": "Detail of the QS-V20 mechanism lit in red",
+        "label": "Project image"
+      },
+      "gallery": [],
+      "film": "/video/projects/qubic-system-qs-v20.mp4",
+      "pl": {
+        "title": "QS-V20",
+        "context": "Film produktowy, w którym zaglądamy do wnętrza symulatora ruchu.",
+        "challenge": "Osoba w fotelu czuje każdy ruch symulatora. Widzowi przed ekranem najwięcej powie to, co dzieje się pod fotelem.",
+        "made": "Pokazaliśmy QS-V20 z bliska, aż po ruchome części mechanizmu. Ujęcia prowadzącego przeplataliśmy zbliżeniami sprzętu w czerwonym i fioletowym świetle.",
+        "cover": {
+          "alt": "Fragment mechanizmu QS-V20 w czerwonym świetle",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": []
+      }
+    }
+  ],
+  "featured": [
+    "burger-king-real-fame",
+    "porsche-creative-talks",
+    "grupa-zywiec-careers",
+    "lincoln-electric-product-films",
+    "amrest-house-of-iconic-brands",
+    "stock-spirits-portraits"
+  ],
+  "hero": {
+    "kind": "video",
+    "label": "Showreel frame / muted autoplay reel",
+    "alt": "Keiken showreel 2026",
+    "videoSources": [
+      {
+        "src": "/video/reel-2026-mobile.mp4",
+        "type": "video/mp4; codecs=\"avc1.4d401f\"",
+        "media": "(max-width: 767px)"
+      },
+      {
+        "src": "/video/reel-2026.av1.mp4",
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      }
+    ],
+    "src": "/video/reel-2026.h264.mp4",
+    "poster": "/video/keiken-showreel-2026-poster.webp",
+    "posterSources": [
+      {
+        "srcSet": "/video/keiken-showreel-2026-poster-mobile.webp",
+        "type": "image/webp",
+        "media": "(max-width: 767px)"
+      }
+    ]
+  },
+  "band": {
+    "label": "Wide on-set still",
+    "alt": "Keiken crew on set"
+  },
+  "site": {
+    "email": "hello@keiken.pl",
+    "phone": "+48 603 771 374",
+    "phoneHref": "tel:+48603771374",
+    "social": [
+      {
+        "name": "Vimeo",
+        "href": ""
+      },
+      {
+        "name": "Instagram",
+        "href": ""
+      },
+      {
+        "name": "LinkedIn",
+        "href": ""
+      }
+    ],
+    "bookingHref": "",
+    "legal": {
+      "name": "",
+      "address": "",
+      "registration": ""
+    },
+    "statsConfirmed": false
+  },
+  "clients": [
+    {
+      "name": "Burger King",
+      "logo": "/logos/burger-king.svg",
+      "color": "/logos/color/burger-king.svg",
+      "aspect": 0.909
+    },
+    {
+      "name": "Starbucks",
+      "logo": "/logos/starbucks.svg",
+      "color": "/logos/color/starbucks.svg",
+      "aspect": 1.007
+    },
+    {
+      "name": "KFC",
+      "logo": "/logos/kfc.svg",
+      "color": "/logos/color/kfc.svg",
+      "aspect": 3.052
+    },
+    {
+      "name": "AmRest",
+      "logo": "/logos/amrest.svg",
+      "color": "/logos/color/amrest.svg",
+      "aspect": 1.595,
+      "scale": 1.2
+    },
+    {
+      "name": "Porsche",
+      "logo": "/logos/porsche.svg",
+      "color": "/logos/color/porsche.webp",
+      "aspect": 0.784
+    },
+    {
+      "name": "Lincoln Electric",
+      "logo": "/logos/lincoln-electric.svg",
+      "color": "/logos/color/lincoln-electric.svg",
+      "aspect": 2.909
+    },
+    {
+      "name": "Pizza Hut",
+      "logo": "/logos/pizza-hut.svg",
+      "color": "/logos/color/pizza-hut.svg",
+      "aspect": 1.186
+    }
+  ],
+  "team": {
+    "EN": [
+      {
+        "id": "adrian",
+        "name": "Adrian Martinez",
+        "role": "Co-founder",
+        "bio": "Organizes the production chaos making sure every detail is on point and in time.",
+        "photo": {
+          "inner": "/team/adrian-inner",
+          "cut": "/team/adrian-cut"
+        },
+        "portrait": {
+          "label": "Portrait — Adrian",
+          "alt": "Portrait of Adrian Martinez"
+        },
+        "backdrop": "var(--keiken-violet)",
+        "backdropTone": "dark"
+      },
+      {
+        "id": "adam",
+        "name": "Adam Rudnicki",
+        "role": "Co-Founder",
+        "bio": "Visual mind of our projects. Delivers projects that bring real experiences to your audience.",
+        "photo": {
+          "inner": "/team/adam-inner",
+          "cut": "/team/adam-cut"
+        },
+        "portrait": {
+          "label": "Portrait — Adam",
+          "alt": "Portrait of Adam Rudnicki"
+        },
+        "backdrop": "var(--amber)",
+        "backdropTone": "light"
+      },
+      {
+        "id": "maciej",
+        "name": "Maciej Rudnicki",
+        "role": "Production Manager",
+        "bio": "Every set needs a Maciek.",
+        "photo": {
+          "inner": "/team/maciej-inner",
+          "cut": "/team/maciej-cut"
+        },
+        "portrait": {
+          "label": "Portrait — Maciej",
+          "alt": "Portrait of Maciej Rudnicki"
+        },
+        "backdrop": "var(--pink)",
+        "backdropTone": "light"
+      },
+      {
+        "id": "olga",
+        "name": "Olga Sochanek",
+        "role": "Marketing Manager",
+        "bio": "Reels, posts and content that clicks. She makes sure that what we deliver is appealing not only to you, but also your target audience.",
+        "photo": {
+          "inner": "/team/olga-inner",
+          "cut": "/team/olga-cut"
+        },
+        "portrait": {
+          "label": "Portrait — Olga",
+          "alt": "Portrait of Olga Sochanek"
+        },
+        "backdrop": "var(--lavender)",
+        "backdropTone": "light"
+      }
+    ],
+    "PL": [
+      {
+        "id": "adrian",
+        "name": "Adrian Martinez",
+        "role": "Współzałożyciel",
+        "bio": "Panuje nad produkcyjnym chaosem. Pilnuje terminów i dba o każdy szczegół.",
+        "photo": {
+          "inner": "/team/adrian-inner",
+          "cut": "/team/adrian-cut"
+        },
+        "portrait": {
+          "label": "Portret — Adrian Martinez",
+          "alt": "Portret — Adrian Martinez"
+        },
+        "backdrop": "var(--keiken-violet)",
+        "backdropTone": "dark"
+      },
+      {
+        "id": "adam",
+        "name": "Adam Rudnicki",
+        "role": "Współzałożyciel",
+        "bio": "Odpowiada za wizualną stronę naszych projektów. Wie, jak kadrem i światłem oddać atmosferę miejsca i emocje bohaterów.",
+        "photo": {
+          "inner": "/team/adam-inner",
+          "cut": "/team/adam-cut"
+        },
+        "portrait": {
+          "label": "Portret — Adam Rudnicki",
+          "alt": "Portret — Adam Rudnicki"
+        },
+        "backdrop": "var(--amber)",
+        "backdropTone": "light"
+      },
+      {
+        "id": "maciej",
+        "name": "Maciej Rudnicki",
+        "role": "Kierownik produkcji",
+        "bio": "Każdy plan potrzebuje Maćka.",
+        "photo": {
+          "inner": "/team/maciej-inner",
+          "cut": "/team/maciej-cut"
+        },
+        "portrait": {
+          "label": "Portret — Maciej Rudnicki",
+          "alt": "Portret — Maciej Rudnicki"
+        },
+        "backdrop": "var(--pink)",
+        "backdropTone": "light"
+      },
+      {
+        "id": "olga",
+        "name": "Olga Sochanek",
+        "role": "Menedżerka marketingu",
+        "bio": "Tworzy rolki i posty, które przyciągają uwagę. Dba o to, by nasze materiały trafiały w gust Twój i Twoich odbiorców.",
+        "photo": {
+          "inner": "/team/olga-inner",
+          "cut": "/team/olga-cut"
+        },
+        "portrait": {
+          "label": "Portret — Olga Sochanek",
+          "alt": "Portret — Olga Sochanek"
+        },
+        "backdrop": "var(--lavender)",
+        "backdropTone": "light"
+      }
+    ]
+  },
+  "services": {
+    "EN": [
+      {
+        "index": "01",
+        "title": "Video/film production",
+        "body": "Brand films, commercials, employer branding and social cuts, from the idea and script to the final grade. One small crew runs the whole shoot."
+      },
+      {
+        "index": "02",
+        "title": "Company photo shoots",
+        "body": "Portraits, team and office photos, products and behind the scenes. Consistent, on-brand images ready for your website, LinkedIn and press."
+      },
+      {
+        "index": "03",
+        "title": "Event photography",
+        "body": "Conferences, launches, galas and internal events. Discreet coverage and a quick turnaround, so you can post while the event is still news."
+      },
+      {
+        "index": "04",
+        "title": "Full postproduction",
+        "body": "Editing, colour grading, sound, motion graphics and retouching, for footage we shoot or material you already have."
+      },
+      {
+        "index": "05",
+        "title": "AI video production",
+        "body": "AI-assisted video: generated scenes, effects and versions for different markets and formats, made faster and for less."
+      }
+    ],
+    "PL": [
+      {
+        "index": "01",
+        "title": "Produkcja filmowa",
+        "body": "Tworzymy filmy wizerunkowe i rekrutacyjne, reklamy oraz krótkie wersje do mediów społecznościowych. Jedna ekipa prowadzi projekt od pomysłu i scenariusza po końcową korekcję barwną."
+      },
+      {
+        "index": "02",
+        "title": "Sesje firmowe",
+        "body": "Robimy portrety, zdjęcia zespołu, biura i produktów. Pokazujemy też kulisy pracy. Dostajesz spójną serię zdjęć na stronę, na LinkedIn i do publikacji prasowych."
+      },
+      {
+        "index": "03",
+        "title": "Zdjęcia z wydarzeń",
+        "body": "Fotografujemy konferencje, premiery, gale i spotkania firmowe. Pracujemy dyskretnie i szybko oddajemy zdjęcia, żeby relację można było opublikować na gorąco."
+      },
+      {
+        "index": "04",
+        "title": "Postprodukcja",
+        "body": "Zajmujemy się montażem, korekcją barwną, dźwiękiem, animacją i retuszem. Możemy pracować na własnych zdjęciach i nagraniach albo na materiałach od Ciebie."
+      },
+      {
+        "index": "05",
+        "title": "Filmy z użyciem AI",
+        "body": "Wykorzystujemy AI do tworzenia scen i efektów oraz przygotowywania różnych wersji filmu. Dzięki temu szybciej i taniej dopasujesz materiały do kolejnych rynków i formatów."
+      }
+    ]
+  },
+  "privacy": {
+    "EN": [
+      {
+        "id": "who",
+        "title": "Who we are",
+        "blocks": [
+          "This website (keiken.pl) is run by {controller} (\"Keiken\", \"we\"). We are the controller of the personal data described on this page. You can reach us at {email} or {phone}."
+        ]
+      },
+      {
+        "id": "what",
+        "title": "What we collect and why",
+        "blocks": [
+          "When you send us an enquiry through the contact form or by email, we receive the details you give us:",
+          [
+            "your name",
+            "your email address",
+            "your company and the type of project, if you add them",
+            "your message"
+          ],
+          "We use them only to reply to you and, if we go on to work together, to prepare and carry out the project. The legal basis is taking steps at your request before entering into a contract (art. 6(1)(b) GDPR) and our legitimate interest in answering business enquiries (art. 6(1)(f) GDPR).",
+          "Giving us these details is voluntary, but without an email address we cannot reply. We do not use them for marketing, we do not sell them, and we make no automated decisions about you.",
+          "When you visit the site, our hosting provider automatically processes technical data such as your IP address, browser type and the pages requested, to deliver the site and keep it secure (art. 6(1)(f) GDPR)."
+        ]
+      },
+      {
+        "id": "processors",
+        "title": "Who processes data for us",
+        "blocks": [
+          "We use a small number of providers who process data on our behalf, under data processing agreements:",
+          [
+            "Vercel Inc. hosts this website, serves the images and films and runs the contact form.",
+            "Google Workspace provides our email service and receives your enquiry."
+          ],
+          "Some of these providers may process data outside the European Economic Area, for example in the United States. Where they do, the transfer is covered by the safeguards the GDPR requires, such as the EU–US Data Privacy Framework or the European Commission’s standard contractual clauses."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "How long we keep it",
+        "blocks": [
+          "We keep enquiries for as long as we need them to reply and follow up, and delete them when they are no longer needed: at the latest three years after our last contact, the general limitation period for claims. If we work together, project correspondence is kept for as long as accounting and tax law require."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies",
+        "blocks": [
+          "This website does not use cookies for analytics or advertising, and it does not track you across sites.",
+          "We save your language choice (EN or PL) in your browser’s local storage. This preference stays on your device until you change it or clear the site data in your browser."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Your rights",
+        "blocks": [
+          "You have the right to access your data, have it corrected or deleted, restrict or object to its processing, and receive it in a portable format. To use any of these rights, write to us at {email}.",
+          "You can also lodge a complaint with the Polish data protection authority, the President of the Personal Data Protection Office (uodo.gov.pl)."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Changes",
+        "blocks": [
+          "If anything here changes, we will update this page. The date at the top shows the current version."
+        ]
+      }
+    ],
+    "PL": [
+      {
+        "id": "who",
+        "title": "Kto jest administratorem danych",
+        "blocks": [
+          "Stronę keiken.pl prowadzi {controller} (dalej „Keiken”). Jesteśmy administratorem danych osobowych opisanych w tej polityce. Możesz się z nami skontaktować pod adresem {email} lub numerem telefonu {phone}."
+        ]
+      },
+      {
+        "id": "what",
+        "title": "Jakie dane zbieramy i w jakim celu",
+        "blocks": [
+          "Gdy kontaktujesz się z nami przez formularz lub e-mail, otrzymujemy podane przez Ciebie dane.",
+          [
+            "imię",
+            "adres e-mail",
+            "nazwę firmy i rodzaj projektu, jeśli je podasz",
+            "treść wiadomości"
+          ],
+          "Korzystamy z tych danych, żeby odpowiedzieć na zapytanie, a jeśli nawiążemy współpracę, również po to, żeby przygotować i zrealizować projekt. Podstawą prawną jest podjęcie na Twoje żądanie działań przed zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz nasz prawnie uzasadniony interes polegający na odpowiadaniu na zapytania handlowe (art. 6 ust. 1 lit. f RODO).",
+          "Podanie danych jest dobrowolne, ale bez adresu e-mail nie będziemy mogli odpowiedzieć. Nie wykorzystujemy tych danych do celów marketingowych, nie sprzedajemy ich ani nie podejmujemy wobec Ciebie decyzji w sposób zautomatyzowany.",
+          "Podczas wizyty na stronie nasz dostawca hostingu automatycznie przetwarza dane techniczne, takie jak adres IP, rodzaj przeglądarki i adresy odwiedzanych podstron. Służy to prawidłowemu działaniu i bezpieczeństwu strony (art. 6 ust. 1 lit. f RODO)."
+        ]
+      },
+      {
+        "id": "processors",
+        "title": "Kto przetwarza dane w naszym imieniu",
+        "blocks": [
+          "Korzystamy z usług kilku dostawców, którzy przetwarzają dane w naszym imieniu na podstawie umów powierzenia przetwarzania danych.",
+          [
+            "Vercel Inc. zapewnia hosting strony, udostępnia zdjęcia i filmy oraz obsługuje formularz kontaktowy.",
+            "Google w ramach Google Workspace obsługuje naszą pocztę, na którą trafiają zapytania."
+          ],
+          "Niektórzy dostawcy mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, między innymi w Stanach Zjednoczonych. W takich przypadkach stosujemy zabezpieczenia wymagane przez RODO, takie jak ramy ochrony danych UE–USA lub standardowe klauzule umowne Komisji Europejskiej."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Jak długo przechowujemy dane",
+        "blocks": [
+          "Przechowujemy zapytania przez czas potrzebny na udzielenie odpowiedzi i dalszą korespondencję. Usuwamy je, gdy przestają być potrzebne, najpóźniej po upływie trzyletniego okresu przedawnienia roszczeń, licząc od ostatniego kontaktu. Jeśli nawiążemy współpracę, korespondencję dotyczącą projektu przechowujemy przez okres wymagany przez przepisy podatkowe i dotyczące rachunkowości."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Pliki cookies",
+        "blocks": [
+          "Nie używamy plików cookies do celów analitycznych ani reklamowych. Nie śledzimy Twojej aktywności na innych stronach.",
+          "Wybór języka (EN lub PL) zapisujemy w pamięci lokalnej przeglądarki. To ustawienie pozostaje na Twoim urządzeniu, dopóki nie zmienisz języka lub nie usuniesz danych tej strony w przeglądarce."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Twoje prawa",
+        "blocks": [
+          "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia i przenoszenia. Możesz też zażądać ograniczenia przetwarzania lub wnieść sprzeciw wobec przetwarzania. Aby skorzystać z tych praw, napisz do nas na adres {email}.",
+          "Możesz również złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl)."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Zmiany w polityce prywatności",
+        "blocks": [
+          "Każdą zmianę opublikujemy na tej stronie. Na górze znajdziesz datę ostatniej aktualizacji."
+        ]
+      }
+    ]
+  },
+  "privacyUpdated": "2026-12-15",
+  "posts": [],
+  "testimonials": []
+}

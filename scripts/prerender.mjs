@@ -86,9 +86,9 @@ function preloads(page) {
     page === 'Home' && heroReel.poster
       ? [
           ...(heroReel.posterSources ?? []).map(
-            (p) => `<link rel="preload" as="image" href="${p.srcSet}" type="${p.type}" media="${p.media}" fetchpriority="high" />`,
+            (p) => `<link rel="preload" as="image" href="${esc(p.srcSet)}" type="${esc(p.type)}" media="${esc(p.media)}" fetchpriority="high" />`,
           ),
-          `<link rel="preload" as="image" href="${heroReel.poster}" media="(min-width: 768px)" fetchpriority="high" />`,
+          `<link rel="preload" as="image" href="${esc(heroReel.poster)}"${heroReel.posterSources?.length ? ' media="(min-width: 768px)"' : ''} fetchpriority="high" />`,
         ]
       : [];
   return [

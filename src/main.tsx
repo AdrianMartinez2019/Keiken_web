@@ -24,5 +24,8 @@ const app = (
 
 // Production pages are prerendered (scripts/prerender.mjs): hydrate them. The dev server
 // serves an empty #root, so render from scratch there.
-if (container.firstElementChild) hydrateRoot(container, app);
+if (new URLSearchParams(location.search).get('keikenPreview') === '1') {
+  document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow');
+  createRoot(container).render(app);
+} else if (container.firstElementChild) hydrateRoot(container, app);
 else createRoot(container).render(app);

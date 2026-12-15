@@ -1,6 +1,7 @@
 import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { en, type Dict } from './en';
 import { pl } from './pl';
+import { isPreview, previewLang } from '../editorial';
 
 export type Lang = 'EN' | 'PL';
 
@@ -25,10 +26,10 @@ interface I18nValue {
 const I18nContext = createContext<I18nValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  // Always start in EN so the first render matches the prerendered HTML, then apply
-  // the stored preference after hydration.
-  const [lang, setLangState] = useState<Lang>('EN');
+  // Public pages hydrate in EN. A preview starts directly in the editor’s language.
+  const [lang, setLangState] = useState<Lang>(previewLang ?? 'EN');
   useEffect(() => {
+    if (isPreview) return;
     const stored = readStoredLang();
     // Transition: React defers it until hydration finishes instead of discarding the SSR HTML.
     if (stored !== 'EN') startTransition(() => setLangState(stored));
@@ -36,6 +37,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
+    if (isPreview) return;
     try {
       localStorage.setItem(STORAGE_KEY, l);
     } catch {

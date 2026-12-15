@@ -1,3 +1,4 @@
+import { website } from '../editorial';
 import cms from 'virtual:cms';
 import type { MediaAsset } from './types';
 
@@ -22,12 +23,12 @@ export interface Post {
 // This exact copy identifies unpublished blog seeds in the CMS.
 const PLACEHOLDER_TEXT =
   'Body copy comes from the CMS as rich text: paragraphs, subheads, pull quotes, inline images in WebP and the occasional Vimeo embed. This block shows the reading measure and rhythm the editor will produce.';
-export const localPosts: Post[] = [];
+export const localPosts: Post[] = website.posts;
 
 /** A CMS post still holding the seed's placeholder body (never written): not published. */
 const isUnwritten = (p: Post) => p.body.every((b) => b.type === 'p' && b.text === PLACEHOLDER_TEXT);
 
-// Show the blog only once the CMS contains real posts.
+// The editor controls reading order. Its first article is featured on the blog.
 export const posts: Post[] = cms ? cms.posts.filter((p) => !isUnwritten(p)) : localPosts;
 
 /** The blog (menu links, /blog, its sitemap entries) only exists once there is a post to read. */

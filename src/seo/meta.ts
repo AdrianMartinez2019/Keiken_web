@@ -123,8 +123,8 @@ export function getRouteMeta(pathname: string, t: Dict, lang: Lang = 'EN'): Rout
     const category = t.categories[project.category];
     const title = titled(`${project.client}: ${project.title}`); // client first (brand is the draw)
     const description = lang === 'PL'
-      ? `${project.context} ${category} — Keiken.`
-      : `${project.context} ${category} by Keiken.`;
+      ? `${project.context} ${category} — ${name}.`
+      : `${project.context} ${category} by ${name}.`;
     return {
       ...base,
       title,

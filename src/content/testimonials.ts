@@ -1,3 +1,4 @@
+import { website } from '../editorial';
 import cms from 'virtual:cms';
 
 /**
@@ -13,16 +14,7 @@ export interface Testimonial {
   project?: string;
 }
 
-export const localTestimonials: Testimonial[] = [
-  // {
-  //   quote: '…',
-  //   name: '…',
-  //   role: 'Head of Employer Branding',
-  //   company: 'AmRest',
-  //   project: 'amrest-academy',
-  // },
-];
-
+export const localTestimonials: Testimonial[] = website.testimonials;
 export const testimonials: Testimonial[] = cms?.testimonials ?? localTestimonials;
 
 export const testimonialsFor = (slug: string) => testimonials.filter((t) => t.project === slug);

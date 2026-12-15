@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import editorDev from './scripts/editor-dev.mjs';
 
 /**
  * `virtual:cms`: content fetched from Sanity by scripts/cms/fetch.mjs (.cms/content.json), or
@@ -27,9 +28,9 @@ function cms(): Plugin {
 if (process.env.VERCEL && !process.env.VITE_CONTACT_ENDPOINT) process.env.VITE_CONTACT_ENDPOINT = '/api/contact';
 
 export default defineConfig({
-  plugins: [react(), cms()],
+  plugins: [react(), cms(), editorDev()],
   // scripts/prerender.mjs reads the manifest to preload each route's chunk, then deletes it.
-  build: { manifest: true },
+  build: { manifest: true, rollupOptions: { input: { main: 'index.html', editor: 'admin.html' } } },
   define: {
     // Canonical origin for SEO tags; see src/seo/config.ts and .env.example.
     __SITE_URL__: JSON.stringify(process.env.SITE_URL ?? ''),

@@ -21,3 +21,7 @@ media/
 
 # Vercel CLI project link
 .vercel
+
+# Local atomic saves
+content/website.json.lock
+content/website.json.*.tmp
