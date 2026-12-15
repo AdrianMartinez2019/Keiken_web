@@ -1,4 +1,5 @@
-import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { startTransition, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { I18nContext } from './context';
 import { en, type Dict } from './en';
 import { pl } from './pl';
 import { isPreview, previewLang } from '../editorial';
@@ -16,14 +17,6 @@ function readStoredLang(): Lang {
     return 'EN';
   }
 }
-
-interface I18nValue {
-  lang: Lang;
-  setLang: (l: Lang) => void;
-  t: Dict;
-}
-
-const I18nContext = createContext<I18nValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   // Public pages hydrate in EN. A preview starts directly in the editor’s language.

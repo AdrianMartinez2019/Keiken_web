@@ -11,6 +11,12 @@ import './styles/global.css';
 import { I18nProvider } from './i18n/I18nProvider';
 import { App } from './App';
 
+if (import.meta.hot) {
+  import.meta.hot.on('keiken:website-saved', () => {
+    if (!new URLSearchParams(location.search).has('keikenPreview')) window.location.reload();
+  });
+}
+
 const container = document.getElementById('root')!;
 const app = (
   <StrictMode>

@@ -59,6 +59,20 @@ export default function editorDev() {
   return {
     name: 'keiken-local-editor',
     apply: 'serve',
+    // Uploads use content-addressed URLs. Hot-reloading on a new asset would
+    // tear down an open form before it can attach the result of that upload.
+    config() {
+      return { server: { watch: { ignored: ['**/public/uploads/**', '**/public/video/uploads/**'] } } };
+    },
+    handleHotUpdate({ file, server, modules, timestamp }) {
+      if (file !== join(server.config.root, 'content/website.json')) return;
+      // The page text, navigation, React context and SEO all use the same
+      // document. Refresh the public site together and keep the editor open.
+      const seen = new Set();
+      for (const mod of modules) server.moduleGraph.invalidateModule(mod, seen, timestamp, true);
+      server.ws.send({ type: 'custom', event: 'keiken:website-saved' });
+      return [];
+    },
     configureServer(server) {
       if (server.config.mode !== 'development') return;
       const editor = createEditor({ localStore: localStore(server.config.root) });
