@@ -700,7 +700,7 @@
       "context": "Short vertical portraits of the people who wear the KFC uniform.",
       "meta": "Social reels",
       "challenge": "Give each person in a recruitment series a few seconds to introduce a side of themselves that customers rarely see.",
-      "made": "We built each reel around a different person. A guitar, a basketball court and a takeaway cup give the films three different starting points.",
+      "made": "Each reel opens with a moment from life outside work. One starts with a guitar, another on a basketball court. In the film here, a selfie by a yellow van takes us into a shift at KFC.",
       "cover": {
         "src": "/work-images/kfc-team-kitchen.webp",
         "srcSet": "/work-images/kfc-team-kitchen-720.webp 720w, /work-images/kfc-team-kitchen.webp 1920w",
@@ -710,14 +710,14 @@
       "gallery": [
         {
           "label": "Project image",
-          "alt": "A guitar performance on a stairway in a KFC recruitment reel",
+          "alt": "A guitarist plays beside a railing under a bridge in a KFC recruitment reel",
           "src": "/work-images/kfc-crew-reel-guitar.webp",
           "srcSet": "/work-images/kfc-crew-reel-guitar-720.webp 720w, /work-images/kfc-crew-reel-guitar.webp 1080w",
           "ratio": "1080/1920"
         },
         {
           "label": "Project image",
-          "alt": "A woman holding a takeaway cup in a KFC recruitment reel",
+          "alt": "A woman in a blue hoodie looks at her phone in a KFC recruitment reel",
           "src": "/work-images/kfc-crew-reel.webp",
           "srcSet": "/work-images/kfc-crew-reel-720.webp 720w, /work-images/kfc-crew-reel.webp 1080w",
           "ratio": "1080/1920"
@@ -736,19 +736,19 @@
         "context": "Krótkie, pionowe portrety osób, które na co dzień noszą uniform KFC.",
         "meta": "Rolki do mediów społecznościowych",
         "challenge": "Każda osoba w serii rekrutacyjnej miała kilka sekund, żeby pokazać się od strony, której klienci zwykle nie znają.",
-        "made": "Każdą rolkę poświęciliśmy innej osobie. Gitara, boisko do koszykówki i kubek na wynos dały nam trzy różne pomysły na otwarcie.",
+        "made": "Każdą rolkę zaczyna scena z życia po pracy. W jednej widzimy gitarę, w innej boisko do koszykówki. W prezentowanym filmie od selfie przy żółtym busie przechodzimy do pracy na zmianie w KFC.",
         "cover": {
           "alt": "Ekipa KFC z kubełkiem w kuchni restauracji",
           "label": "Zdjęcie z projektu"
         },
         "gallery": [
           {
-            "alt": "Gra na gitarze na schodach w rolce rekrutacyjnej KFC",
+            "alt": "Gitarzystka przy barierce pod mostem w rolce rekrutacyjnej KFC",
             "label": "Zdjęcie z projektu",
             "ratio": "1080/1920"
           },
           {
-            "alt": "Kobieta z kubkiem na wynos w rolce rekrutacyjnej KFC",
+            "alt": "Kobieta w niebieskiej bluzie patrzy na telefon w rolce rekrutacyjnej KFC",
             "label": "Zdjęcie z projektu",
             "ratio": "1080/1920"
           },
@@ -793,7 +793,7 @@
         },
         {
           "label": "Project image",
-          "alt": "Colleagues crossing the brewery yard",
+          "alt": "An employee shows the back of her denim jacket in front of two red cars at the brewery",
           "src": "/work-images/grupa-zywiec-yard.webp",
           "srcSet": "/work-images/grupa-zywiec-yard-720.webp 720w, /work-images/grupa-zywiec-yard.webp 1920w",
           "ratio": "1920/1280"
@@ -843,7 +843,7 @@
             "ratio": "1920/1280"
           },
           {
-            "alt": "Pracownicy przechodzą przez dziedziniec browaru",
+            "alt": "Pracownica pokazuje tył dżinsowej kurtki przed dwoma czerwonymi samochodami na terenie browaru",
             "label": "Zdjęcie z projektu",
             "ratio": "1920/1280"
           },
@@ -1076,7 +1076,7 @@
       "category": "Marketing",
       "context": "Short films for Westfield’s rebrand, created with AI.",
       "challenge": "How do you make a shopping centre feel surprising to someone who walks past its windows every day?",
-      "made": "We played with scale across a series of short scenes. In one, a red parcel sits among miniature trees inside a pink display case.",
+      "made": "We built a miniature Christmas scene in a pink shop window. A corgi in a Santa hat tears open a red present and trots towards the camera with a Westfield gift card.",
       "cover": {
         "src": "/work-images/westfield-gift.webp",
         "srcSet": "/work-images/westfield-gift-720.webp 720w, /work-images/westfield-gift.webp 1920w",
@@ -1089,7 +1089,7 @@
         "title": "Nowa odsłona",
         "context": "Krótkie filmy na premierę nowego wizerunku Westfield, stworzone z pomocą AI.",
         "challenge": "Czym zaskoczyć kogoś, kto codziennie przechodzi obok tych samych witryn w centrum handlowym?",
-        "made": "W serii krótkich scen bawiliśmy się skalą. W jednej z nich w różowej gablocie wśród miniaturowych drzewek stoi czerwone pudełko z prezentem.",
+        "made": "W różowej witrynie stworzyliśmy miniaturową świąteczną scenę. Corgi w czapce Mikołaja rozpakowuje czerwony prezent i biegnie w stronę kamery z kartą podarunkową Westfield.",
         "cover": {
           "alt": "Czerwone pudełko z prezentem i miniaturowe drzewka w różowej gablocie",
           "label": "Zdjęcie z projektu"
@@ -1239,9 +1239,8 @@
       "challenge": "The firm works across several specialist fields. Each team needed a clear introduction for people encountering its work for the first time.",
       "made": "In Who We Are, team members address the camera as their specialisms appear behind them. Our wider work for the firm includes a product animation, recruitment films and event coverage.",
       "cover": {
-        "src": "/work-images/rodl-partner-accounting.webp",
-        "srcSet": "/work-images/rodl-partner-accounting-720.webp 720w, /work-images/rodl-partner-accounting.webp 1920w",
-        "alt": "Rödl and Partner employee introducing financial accounting",
+        "src": "/uploads/rodl-partner-team-f9fb1783032653d78da9bd16.webp",
+        "alt": "A grid of portraits of the Rödl & Partner team",
         "label": "Project image"
       },
       "gallery": [],
@@ -1252,7 +1251,7 @@
         "challenge": "Firma działa w kilku specjalistycznych dziedzinach. Każdy zespół miał w prosty sposób przedstawić się osobom, które po raz pierwszy stykają się z jego pracą.",
         "made": "W filmie „Who We Are” pracownicy mówią prosto do kamery, a za nimi pojawiają się nazwy ich specjalizacji. Dla firmy przygotowaliśmy też animację produktową, filmy rekrutacyjne i relacje z wydarzeń.",
         "cover": {
-          "alt": "Pracownik Rödl & Partner opowiada o rachunkowości finansowej",
+          "alt": "Mozaika portretów zespołu Rödl & Partner",
           "label": "Zdjęcie z projektu"
         },
         "gallery": []
@@ -1266,7 +1265,7 @@
       "category": "Marketing",
       "context": "A Polish commercial encouraging people to adopt an animal from a shelter.",
       "challenge": "Reach people who are considering bringing an animal home while they are still deciding where to look.",
-      "made": "We made a commercial around the campaign’s direct invitation to adopt. A presenter addresses the viewer from a living room filled with plants.",
+      "made": "We filmed people at home talking about someone they love. Halfway through the spot, the camera reveals the dogs and cats they’ve been describing.",
       "cover": {
         "src": "/work-images/nie-kupuj-adoptuj-campaign.webp",
         "srcSet": "/work-images/nie-kupuj-adoptuj-campaign-720.webp 720w, /work-images/nie-kupuj-adoptuj-campaign.webp 1920w",
@@ -1279,7 +1278,7 @@
         "title": "Zaproszenie do adopcji",
         "context": "Polski spot zachęcający do adopcji zwierzęcia ze schroniska.",
         "challenge": "Chcieliśmy dotrzeć do osób, które myślą o przyjęciu zwierzęcia pod swój dach i jeszcze się zastanawiają, gdzie go szukać.",
-        "made": "Osią spotu jest proste zaproszenie do adopcji. W salonie pełnym roślin prowadząca zwraca się wprost do widza.",
+        "made": "Bohaterowie spotu opowiadają w swoich domach o kimś bliskim. Dopiero w połowie filmu poznajemy psy i koty, o których mówią.",
         "cover": {
           "alt": "Kobieta w czerwonej sukience wśród roślin doniczkowych w spocie o adopcji",
           "label": "Zdjęcie z projektu"
@@ -1295,11 +1294,10 @@
       "category": "Employer branding",
       "context": "An employer branding film that opens on a football pitch.",
       "challenge": "Introduce prospective colleagues to the people behind the Eurobank name, starting with the interests they bring to work.",
-      "made": "The first sequence follows a footballer through training. A boot on the ball, a run between cones and a shot at goal introduce the person before their job title.",
+      "made": "We followed Eurobank employees after work, from football training to a forest bike trail and the pool. A run between cones, a turn on the trail and a dive into the water set the pace of the edit.",
       "cover": {
-        "src": "/work-images/eurobank-our-people.webp",
-        "srcSet": "/work-images/eurobank-our-people-720.webp 720w, /work-images/eurobank-our-people.webp 1920w",
-        "alt": "A footballer striking the ball during training",
+        "src": "/uploads/eurobank-footballer-49d8596b2fb60e3f96c49d53.webp",
+        "alt": "A footballer in a red shirt on the training pitch",
         "label": "Project image"
       },
       "gallery": [],
@@ -1308,9 +1306,9 @@
         "title": "Nasi ludzie",
         "context": "Film o pracy w Eurobanku, który zaczyna się na boisku piłkarskim.",
         "challenge": "Jak przedstawić kandydatom ich przyszłych współpracowników? Zaczęliśmy od tego, czym ludzie z Eurobanku pasjonują się po godzinach.",
-        "made": "W pierwszej scenie towarzyszymy piłkarzowi na treningu. Stopa na piłce, slalom między pachołkami i strzał na bramkę. Dopiero potem poznajemy nazwę jego stanowiska.",
+        "made": "Po pracy ruszyliśmy z pracownikami Eurobanku na trening piłkarski, leśną trasę rowerową i basen. Slalom między pachołkami, zakręt na szlaku i skok do wody wyznaczają rytm montażu.",
         "cover": {
-          "alt": "Piłkarz uderza piłkę na treningu",
+          "alt": "Piłkarz w czerwonej koszulce na boisku treningowym",
           "label": "Zdjęcie z projektu"
         },
         "gallery": []
@@ -1326,9 +1324,8 @@
       "challenge": "Introduce the artists on the programme and set the mood for the festival before the first performance.",
       "made": "A single beam of light picks out a musician against a black stage. The festival name, dates and performers appear in the space around the silhouette.",
       "cover": {
-        "src": "/work-images/jazz-nad-odra-festival.webp",
-        "srcSet": "/work-images/jazz-nad-odra-festival-720.webp 720w, /work-images/jazz-nad-odra-festival.webp 1280w",
-        "alt": "A musician in a narrow beam of light in the festival introduction",
+        "src": "/uploads/jazz-nad-odra-trumpeter-777385c38d6008f88cc20200.webp",
+        "alt": "A trumpeter in a white hat playing in a beam of stage light",
         "label": "Project image"
       },
       "gallery": [],
@@ -1339,7 +1336,7 @@
         "challenge": "Jeszcze przed pierwszym koncertem chcieliśmy przedstawić artystów z programu i wprowadzić publiczność w nastrój festiwalu.",
         "made": "Pojedynczy snop światła wydobywa sylwetkę muzyka z ciemności sceny. Wokół niej pojawiają się nazwa festiwalu, daty i nazwiska wykonawców.",
         "cover": {
-          "alt": "Muzyk w wąskim snopie światła w filmie otwierającym festiwal",
+          "alt": "Trębacz w białym kapeluszu gra w świetle reflektora",
           "label": "Zdjęcie z projektu"
         },
         "gallery": []
