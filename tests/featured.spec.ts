@@ -44,3 +44,62 @@ test('the two rail cards fit on desktop and can be stepped through at 375px', as
   await expect(page).toHaveURL('/work/' + cards[5][1]);
   await expect(page.locator('main h1')).toContainText(cards[5][0]);
 });
+
+test.describe('More projects on touchscreens', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test('two quick taps advance two stops during smooth scrolling', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const rail = page.getByRole('region', { name: 'More projects' });
+    const next = rail.getByRole('button', { name: 'Next projects' });
+    const prev = rail.getByRole('button', { name: 'Previous projects' });
+    await expect(next).toBeEnabled();
+    await next.tap();
+    await next.tap();
+    await expect(next).toBeDisabled();
+    await prev.tap();
+    await prev.tap();
+    await expect(prev).toBeDisabled();
+  });
+
+  for (const [width, language] of [[375, 'EN'], [320, 'PL']] as const) {
+    test(`arrows work in both directions and after rotation at ${width}px in ${language}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 812 });
+      await page.addInitScript(lang => localStorage.setItem('keiken.lang', lang), language);
+      await page.goto('/');
+      const labels = content.copy[language].rail;
+      const rail = page.getByRole('region', { name: labels.title });
+      const next = rail.getByRole('button', { name: labels.next });
+      const prev = rail.getByRole('button', { name: labels.prev });
+      await expect(next).toBeEnabled();
+      await expect(prev).toBeDisabled();
+      for (const arrow of [prev, next]) {
+        await expect(arrow).toBeVisible();
+        await expect(arrow).toHaveCSS('width', '44px');
+        await expect(arrow).toHaveCSS('height', '44px');
+      }
+      await expect(rail.locator('h2').evaluate(title => {
+        const text = title.getBoundingClientRect();
+        const arrow = title.parentElement!.querySelector('button')!.getBoundingClientRect();
+        return text.right <= arrow.left && text.top < arrow.bottom && text.bottom > arrow.top;
+      })).resolves.toBe(true);
+      await next.tap();
+      await expect(prev).toBeEnabled();
+      await next.tap();
+      await expect(next).toBeDisabled();
+      await prev.tap();
+      await expect(next).toBeEnabled();
+      await prev.tap();
+      await expect(prev).toBeDisabled();
+
+      await page.setViewportSize({ width: 812, height: width });
+      await expect(rail.locator('button:visible')).toHaveCount(0);
+      await page.setViewportSize({ width, height: 812 });
+      await expect(next).toBeVisible();
+      await next.tap();
+      await expect(prev).toBeEnabled();
+    });
+  }
+});
