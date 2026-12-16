@@ -2236,10 +2236,9 @@
       "challenge": "A candidate looking at Grupa Żywiec could be headed for an office, a laboratory or a brewery floor. The careers site needed to show how different those working days can be.",
       "made": "We photographed employees across all four locations, from the production monitors to the copper brewing vessels. An animated film brings the workplaces together on the careers page.",
       "cover": {
-        "src": "/work-images/grupa-zywiec-brewery-portrait.webp",
-        "srcSet": "/work-images/grupa-zywiec-brewery-portrait-720.webp 720w, /work-images/grupa-zywiec-brewery-portrait.webp 1920w",
-        "alt": "A smiling woman wears dark-rimmed glasses and a grey sweater over her shoulders",
-        "label": "Project image"
+        "src": "/work-images/gallery/grupa-zywiec-zywiec-sign-009.webp",
+        "label": "Project image",
+        "alt": "A smiling woman wears dark-rimmed glasses and a grey sweater over her shoulders"
       },
       "gallery": [
         {
