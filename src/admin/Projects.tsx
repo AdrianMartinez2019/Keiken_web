@@ -33,6 +33,45 @@ function slugify(value: string) {
 function projectName(p: Project, lang: Props['lang']) {
   return lang === 'PL' ? p.pl.title || p.title : p.title;
 }
+
+// Resolve the destination after React commits the new order. Gallery moves
+// can replace the entire page, so the original button may no longer exist.
+function useOrder<T extends HTMLElement>(items: readonly unknown[], offset = 0) {
+  const list = useRef<T>(null);
+  const pending = useRef<{ to: number; direction?: number } | null>(null);
+  const [lastMove, setLastMove] = useState<{ item: unknown; to: number; name: string }>();
+
+  function follow(to: number, move?: { from: number; name: string }) {
+    pending.current = { to, direction: move && Math.sign(to - move.from) };
+    setLastMove(move && { item: items[move.from], to, name: move.name });
+  }
+
+  useLayoutEffect(() => {
+    if (!pending.current) return;
+    const { to, direction } = pending.current;
+    pending.current = null;
+    const row = list.current?.children[to - offset] as HTMLElement | undefined;
+    if (!row) return;
+    // At the first and last positions only the opposite arrow is enabled.
+    const arrow = direction && (
+      row.querySelector<HTMLButtonElement>(`button[data-move="${direction}"]:enabled`) ??
+      row.querySelector<HTMLButtonElement>('button[data-move]:enabled')
+    );
+    (arrow || row).focus({ preventScroll: true });
+    row.scrollIntoView({ block: 'nearest' });
+    // A photo card can be taller than the space below the sticky toolbar.
+    if (arrow) arrow.scrollIntoView({ block: 'nearest' });
+  }, [items, offset]);
+
+  const announcement = (
+    <span className={s.announcement} aria-live="polite" aria-atomic="true">
+      {lastMove && items[lastMove.to] === lastMove.item &&
+        `${lastMove.name} moved to position ${lastMove.to + 1} of ${items.length}.`}
+    </span>
+  );
+  return { list, follow, announcement };
+}
+
 function Order({
   label,
   index,
@@ -42,7 +81,7 @@ function Order({
   label: string;
   index: number;
   count: number;
-  onMove: (to: number, button: HTMLButtonElement) => void;
+  onMove: (to: number) => void;
 }) {
   return (
     <div className={s.order}>
@@ -55,8 +94,9 @@ function Order({
             type="button"
             title={name}
             aria-label={name}
+            data-move={delta}
             disabled={to < 0 || to >= count}
-            onClick={(e) => onMove(to, e.currentTarget)}
+            onClick={() => onMove(to)}
           >
             <svg
               aria-hidden="true"
@@ -90,19 +130,7 @@ export function Featured({ data, lang, change, preview }: Props) {
   const mode = useContext(Source);
   const { busy } = useContext(FilmActivity);
   const { featured, projects } = data;
-  const moved = useRef<HTMLButtonElement | null>(null);
-  const [lastMove, setLastMove] = useState<{ slug: string; to: number; name: string }>();
-
-  useLayoutEffect(() => {
-    const button = moved.current;
-    if (!button) return;
-    moved.current = null;
-    // Rows follow their project. At either end only the opposite arrow is available.
-    const row = button.closest('li');
-    const target = button.disabled ? row?.querySelector<HTMLButtonElement>('button:enabled') : button;
-    target?.focus({ preventScroll: true });
-    row?.scrollIntoView({ block: 'nearest' });
-  }, [featured]);
+  const order = useOrder<HTMLOListElement>(featured);
 
   function choose(index: number, slug: string) {
     // Choosing an occupied slot swaps the two projects in one edit.
@@ -121,11 +149,8 @@ export function Featured({ data, lang, change, preview }: Props) {
           Preview homepage ↗
         </button>
       </div>
-      <span className={s.announcement} aria-live="polite" aria-atomic="true">
-        {lastMove && featured[lastMove.to] === lastMove.slug &&
-          `${lastMove.name} moved to position ${lastMove.to + 1} of ${featured.length}.`}
-      </span>
-      <ol className={s.featured}>
+      {order.announcement}
+      <ol className={s.featured} ref={order.list}>
         {featured.map((slug, i) => {
           const project = projects.find((p) => p.slug === slug);
           return (
@@ -149,9 +174,8 @@ export function Featured({ data, lang, change, preview }: Props) {
                 label={project?.client || slots[i]}
                 index={i}
                 count={featured.length}
-                onMove={(to, button) => {
-                  moved.current = button;
-                  setLastMove({ slug, to, name: project?.client || slug });
+                onMove={(to) => {
+                  order.follow(to, { from: i, name: project?.client || slug });
                   choose(to, slug);
                 }}
               />
@@ -228,6 +252,7 @@ function ProjectList({ data, lang, change, open }: Props & { open: (slug: string
   const [search, setSearch] = useState('');
   const [creating, setCreating] = useState(false);
   const { projects, featured } = data;
+  const order = useOrder<HTMLDivElement>(projects);
   const query = search.trim().toLowerCase();
   const matches = projects
     .map((item, index) => ({ item, index }))
@@ -289,9 +314,16 @@ function ProjectList({ data, lang, change, open }: Props & { open: (slug: string
             <p className="ed-hint" aria-live="polite">
               {matches.length} of {projects.length} projects
             </p>
-            {!query && <p className="ed-hint">Use the arrows to change the order on Work.</p>}
+            {query ? (
+              <button type="button" className={s.text} onClick={() => setSearch('')}>
+                Clear search to reorder
+              </button>
+            ) : (
+              <p className="ed-hint">Use the arrows to change the order on Work.</p>
+            )}
           </div>
-          <div className={s.grid}>
+          {order.announcement}
+          <div className={s.grid} ref={order.list}>
             {matches.map(({ item: p, index }) => (
               <article key={p.slug} className={s.project}>
                 <button
@@ -325,7 +357,10 @@ function ProjectList({ data, lang, change, open }: Props & { open: (slug: string
                       label={p.client}
                       index={index}
                       count={projects.length}
-                      onMove={(to) => change({ ...data, projects: move(projects, index, to) })}
+                      onMove={(to) => {
+                        order.follow(to, { from: index, name: p.client });
+                        change({ ...data, projects: move(projects, index, to) });
+                      }}
                     />
                   )}
                 </div>
@@ -458,24 +493,16 @@ function Photos({ item, patch, polish }: EditorProps) {
   const current = Math.min(page, pages - 1);
   const offset = current * photosPerPage;
   const visible = photos.slice(offset, offset + photosPerPage).map((photo, slot) => ({ photo, i: offset + slot }));
-  const cards = useRef<HTMLDivElement>(null);
-  const follow = useRef<number | null>(null);
+  const order = useOrder<HTMLDivElement>(photos, offset);
   function jump(to: number) {
     setPage(to);
-    cards.current?.scrollIntoView({ block: 'start' });
+    order.list.current?.scrollIntoView({ block: 'start' });
   }
-  function followPhoto(i: number) {
+  function followPhoto(i: number, from?: number) {
     if (i < 0) return;
-    follow.current = i;
+    order.follow(i, from === undefined ? undefined : { from, name: `Photo ${from + 1}` });
     setPage(Math.floor(i / photosPerPage));
   }
-  useLayoutEffect(() => {
-    if (follow.current === null) return;
-    const row = cards.current?.children[follow.current - offset] as HTMLElement | undefined;
-    follow.current = null;
-    row?.focus({ preventScroll: true });
-    row?.scrollIntoView({ block: 'nearest' });
-  }, [photos, offset]);
   const translations: Photo[] = photos.map(
     (p, i) => item.pl.gallery?.[i] ?? { label: 'Zdjęcie z projektu', alt: '', ratio: p.ratio },
   );
@@ -526,6 +553,7 @@ function Photos({ item, patch, polish }: EditorProps) {
           }}
         />
       </div>
+      {order.announcement}
       {pages > 1 && (
         <div className={s.photoPager} role="group" aria-label="Gallery pages">
           <button type="button" className="ed-btn" aria-label="Previous gallery page" disabled={!current} onClick={() => jump(current - 1)}>
@@ -545,7 +573,7 @@ function Photos({ item, patch, polish }: EditorProps) {
           </button>
         </div>
       )}
-      <div className={s.photoCards} ref={cards}>
+      <div className={s.photoCards} ref={order.list}>
         {visible.map(({ photo, i }) => (
           <section key={i} className={`ed-panel ${s.stack}`} aria-label={`Gallery photo ${i + 1}`} tabIndex={-1}>
             <div className={s.bar}>
@@ -554,7 +582,7 @@ function Photos({ item, patch, polish }: EditorProps) {
                 index={i}
                 count={photos.length}
                 onMove={(to) => {
-                  followPhoto(to);
+                  followPhoto(to, i);
                   setGallery(move(photos, i, to), move(translations, i, to));
                 }}
               />
