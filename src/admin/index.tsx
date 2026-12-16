@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
 import type { Website } from '../editorial';
-import { api, Dialog, Library, Source, type Language } from './Fields';
+import { api, Dialog, FilmActivity, Library, Source, type Language } from './Fields';
 import { HomeEditor, ServicesEditor, ContactEditor, PrivacyEditor, CopyPanel } from './Pages';
 import { Featured, Projects } from './Projects';
 import { ArticlesEditor, ClientsEditor, TeamEditor, TestimonialsEditor } from './Collections';
@@ -68,10 +68,47 @@ function saveDraft(content: Website | null, revision: string) {
     return false;
   }
 }
+
+const names = {
+  copy: 'Page text',
+  hero: 'Opening film',
+  featured: 'Featured work',
+  projects: 'Projects',
+  clients: 'Logos',
+  services: 'Services',
+  team: 'Team',
+  site: 'Business details',
+  band: 'Banner',
+  posts: 'Journal',
+  testimonials: 'Testimonials',
+  privacy: 'Privacy',
+  privacyUpdated: 'Policy date',
+};
+const sections = Object.keys(names) as Array<keyof Website>;
+
+// Section editors keep untouched references. Only compare edited sections by value
+// so reversing a change (including a gallery reorder) clears the unsaved state.
+function changes(current: Website, next: Website) {
+  return sections.filter(
+    (key) => current[key] !== next[key] && JSON.stringify(current[key]) !== JSON.stringify(next[key]),
+  );
+}
+
+function collectImages(value: unknown, urls: Set<string>) {
+  if (typeof value === 'string') {
+    if (/^\/(?!\/)[\w./-]+\.(webp|svg|jpe?g|png|avif)$/i.test(value)) urls.add(value);
+  } else if (value && typeof value === 'object') {
+    for (const item of Object.values(value)) collectImages(item, urls);
+  }
+}
+
 function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
   const { mode } = initial;
   const [saved, setSaved] = useState(initial);
-  const [data, setData] = useState(() => savedDraft(initial.revision) ?? initial.content);
+  const [data, setData] = useState(() => {
+    const draft = savedDraft(initial.revision);
+    return draft && changes(initial.content, draft).length ? draft : initial.content;
+  });
   const [history, setHistory] = useState<Website[]>([]);
   const [lang, setLang] = useState<Language>('EN');
   const [current, setPage] = useState(() =>
@@ -80,45 +117,49 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [filmBusy, setFilmBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState(() => (data === initial.content ? '' : 'Recovered your local draft.'));
   const [persistent, setPersistent] = useState(true);
   const lastChange = useRef(0);
-  const dirty = JSON.stringify(saved.content) !== JSON.stringify(data);
-  const names = {
-    copy: 'Page text',
-    hero: 'Opening film',
-    featured: 'Featured work',
-    projects: 'Projects',
-    clients: 'Logos',
-    services: 'Services',
-    team: 'Team',
-    site: 'Business details',
-    band: 'Banner',
-    posts: 'Journal',
-    testimonials: 'Testimonials',
-    privacy: 'Privacy',
-    privacyUpdated: 'Policy date',
-  };
-  const differences = (Object.keys(names) as Array<keyof Website>).filter(
-    (k) => JSON.stringify(data[k]) !== JSON.stringify(saved.content[k]),
-  );
-  const library = useMemo(() => {
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const main = useRef<HTMLElement>(null);
+  const sidebar = useRef<HTMLDivElement>(null);
+  const dirty = data !== saved.content;
+  const initialLibrary = useMemo(() => {
     const urls = new Set<string>();
-    JSON.stringify([initial.content, data], (_, v) => {
-      if (typeof v === 'string' && /^\/(?!\/)[\w./-]+\.(webp|svg|jpe?g|png|avif)$/i.test(v)) urls.add(v);
-      return v;
-    });
+    collectImages(initial.content, urls);
+    return urls;
+  }, [initial]);
+  const library = useMemo(() => {
+    const urls = new Set(initialLibrary);
+    for (const key of sections) {
+      if (data[key] !== initial.content[key]) collectImages(data[key], urls);
+    }
     return [...urls];
-  }, [data, initial]);
-  useEffect(() => {
-    if (!dirty) return;
-    const leaving = (e: BeforeUnloadEvent) => {
-      if (!persistent) e.preventDefault();
+  }, [data, initial, initialLibrary]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const background = main.current!;
+    const trigger = menuButton.current;
+    const desktop = window.matchMedia('(min-width: 961px)');
+    const close = () => setOpen(false);
+    desktop.addEventListener('change', close);
+    background.inert = true;
+    sidebar.current?.querySelector<HTMLElement>('[aria-current="page"]')?.focus();
+    return () => {
+      desktop.removeEventListener('change', close);
+      background.inert = false;
+      trigger?.focus({ preventScroll: true });
     };
+  }, [open]);
+  useEffect(() => {
+    if (!filmBusy && (!dirty || persistent)) return;
+    const leaving = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener('beforeunload', leaving);
     return () => window.removeEventListener('beforeunload', leaving);
-  }, [dirty, persistent]);
+  }, [dirty, persistent, filmBusy]);
   useEffect(() => {
     const move = () => {
       const id = location.hash.slice(1);
@@ -137,15 +178,21 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
       window.removeEventListener('keydown', key);
     };
   }, []);
-  function go(id: string) {
-    location.hash = id;
+  function canLeaveSection() {
+    return !filmBusy || confirm('Leave this section and cancel the video upload?');
+  }
+  function go(id: string, event?: React.MouseEvent<HTMLAnchorElement>) {
+    if (event?.metaKey || event?.ctrlKey || event?.shiftKey || event?.altKey) return;
+    event?.preventDefault();
     setOpen(false);
+    if (current !== id && canLeaveSection()) location.hash = id;
   }
   function replace(next: Website) {
     setNotice('');
     setError('');
-    setData(next);
-    setPersistent(saveDraft(JSON.stringify(next) === JSON.stringify(saved.content) ? null : next, saved.revision));
+    const draft = changes(saved.content, next).length ? next : null;
+    setData(draft ?? saved.content);
+    setPersistent(saveDraft(draft, saved.revision));
   }
   function change(next: Website) {
     const now = Date.now();
@@ -162,7 +209,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
     }
   }
   function preview(path: string) {
-    if (!/^\/(?!\/)/.test(path)) return;
+    if (filmBusy || !/^\/(?!\/)/.test(path)) return;
     const tab = window.open('about:blank', '_blank');
     if (!tab) {
       setError('Allow this site to open a preview tab.');
@@ -245,12 +292,26 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
     <Source.Provider value={mode}>
       <Library.Provider value={library}>
         <div className={'ed-shell' + (open ? ' expanded' : '')}>
-          {open && <button aria-label="Close menu" className="ed-shade" onClick={() => setOpen(false)} />}
-          <aside className="ed-side" id="studio-menu">
-            <a className="ed-logo" href="#home" onClick={() => setOpen(false)}>
-              <img src={logo} alt="Keiken" />
-              <span>Studio</span>
-            </a>
+          {open && <button tabIndex={-1} aria-hidden="true" className="ed-shade" onClick={() => setOpen(false)} />}
+          <div
+            ref={sidebar}
+            className="ed-side"
+            id="studio-menu"
+            role={open ? 'dialog' : 'complementary'}
+            aria-modal={open || undefined}
+            aria-label={open ? 'Website sections' : undefined}
+          >
+            <div className="ed-logo">
+              <a href="#home" onClick={(event) => go('home', event)}>
+                <img src={logo} alt="Keiken" />
+                <span>Studio</span>
+              </a>
+              {open && (
+                <button className="ed-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
+                  {icon('M5 5l14 14M5 19 19 5')}
+                </button>
+              )}
+            </div>
             <nav aria-label="Edit website">
               {groups.map(([name, ids]) => (
                 <section key={name}>
@@ -260,7 +321,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                       key={id}
                       href={'#' + id}
                       aria-current={current === id ? 'page' : undefined}
-                      onClick={() => go(id)}
+                      onClick={(event) => go(id, event)}
                     >
                       {icon(pages[id][2])}
                       {pages[id][0]}
@@ -278,6 +339,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                 <button
                   className="ed-link"
                   onClick={async () => {
+                    if (!canLeaveSection()) return;
                     try {
                       await api({ action: 'logout' });
                       exit();
@@ -290,10 +352,11 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                 </button>
               )}
             </div>
-          </aside>
-          <main className="ed-main">
+          </div>
+          <main className="ed-main" ref={main}>
             <header className="ed-top">
               <button
+                ref={menuButton}
                 className="ed-menu ed-btn"
                 aria-label="Editor menu"
                 aria-expanded={open}
@@ -302,14 +365,16 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
               >
                 {icon('M3 5h18M3 12h18M3 19h18')}
               </button>
-              <span className="ed-status" data-dirty={dirty}>
-                {dirty
-                  ? persistent
-                    ? 'Draft on this device'
-                    : 'Unsaved changes'
-                  : mode === 'local'
-                    ? 'Local website'
-                    : 'Saved to GitHub'}
+              <span className="ed-status" data-dirty={dirty || filmBusy} aria-live="polite">
+                {filmBusy
+                  ? 'Processing video…'
+                  : dirty
+                    ? persistent
+                      ? 'Draft on this device'
+                      : 'Unsaved changes'
+                    : mode === 'local'
+                      ? 'Local website'
+                      : 'Saved to GitHub'}
               </span>
               <div className="ed-actions">
                 {dirty && (
@@ -317,7 +382,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                     className="ed-btn ed-undo"
                     title="Undo"
                     aria-label="Undo"
-                    disabled={!history.length}
+                    disabled={filmBusy || !history.length}
                     onClick={undo}
                   >
                     {icon('M4 10h10a6 6 0 0 1 0 12H8M9 5l-5 5 5 5')}
@@ -325,11 +390,16 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                 )}
                 <button
                   className="ed-btn"
+                  disabled={filmBusy}
                   onClick={() => preview(current === 'articles' && !data.posts.length ? '/' : path)}
                 >
                   {icon('M2 12Q6 4 12 4T22 12Q18 20 12 20T2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0')} Preview
                 </button>
-                <button className="ed-btn primary" disabled={!dirty || saving} onClick={() => setConfirming(true)}>
+                <button
+                  className="ed-btn primary"
+                  disabled={!dirty || saving || filmBusy}
+                  onClick={() => setConfirming(true)}
+                >
                   Save changes
                 </button>
               </div>
@@ -369,11 +439,14 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                 </div>
               )}
               <div className="ed-stack" key={current}>
-                {view()}
+                <FilmActivity.Provider value={{ busy: filmBusy, setBusy: setFilmBusy }}>
+                  {view()}
+                </FilmActivity.Provider>
               </div>
               {dirty && (
                 <button
                   className="ed-link ed-reset"
+                  disabled={filmBusy}
                   onClick={() => {
                     if (confirm('Discard all edits since your last save in both languages?')) {
                       replace(saved.content);
@@ -397,15 +470,15 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
             <p>
               {mode === 'local'
                 ? 'Save these edits to this local website? The public site stays unchanged.'
-                : 'Save these edits to the public main branch of AdrianMartinez2019/Keiken_web? Publishing follows the repository’s deployment settings.'}
+                : 'Publish these changes on keiken.pl? The new version will go live after the site finishes rebuilding.'}
             </p>
             <ul>
-              {differences.map((k) => (
+              {changes(saved.content, data).map((k) => (
                 <li key={k}>{names[k]}</li>
               ))}
             </ul>
             <div className="ed-actions">
-              <button disabled={saving} className="ed-btn primary" onClick={() => void persist()}>
+              <button disabled={saving || filmBusy} className="ed-btn primary" onClick={() => void persist()}>
                 {saving ? 'Saving…' : mode === 'local' ? 'Save locally' : 'Save to GitHub'}
               </button>
               <button disabled={saving} className="ed-btn" onClick={() => setConfirming(false)}>

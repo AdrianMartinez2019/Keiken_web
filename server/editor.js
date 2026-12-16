@@ -5,6 +5,7 @@
 // GET ?asset=/uploads/...webp lets editors preview committed uploads before a rebuild.
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
+import filmStore from '../src/film-store.json' with { type: 'json' };
 
 const FILE = 'content/website.json';
 const CONTENTS = 'https://api.github.com/repos/AdrianMartinez2019/Keiken_web/contents/';
@@ -26,14 +27,17 @@ export const conflict = () => new EditorError(409, 'The website changed in anoth
 const invalid = detail => new EditorError(400, detail);
 const unavailable = () => new EditorError(502, 'Could not access the website repository. Check the editor connection and try again.');
 
-// The editor stores text, not HTML or executable content. Restrict asset URLs to
-// local paths. Social and booking links are the only external destinations.
+// Images are local. Video may also come from the project's public Blob store.
+const storagePath = /^films\/(desktop|mobile|project)\/[a-z0-9-]{1,48}-[a-f0-9]{32}\.mp4$/;
+const isStudioFilm = url => url.startsWith(filmStore.origin + '/') && storagePath.test(url.slice(filmStore.origin.length + 1));
 const text = z.string().max(20_000).refine(v => !/<\/?[a-z!][^>]*>/i.test(v) && !v.includes('\0'), 'Use plain text without HTML.');
 const required = text.refine(v => !!v.trim(), 'This field cannot be empty.');
 const slug = z.string().max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and hyphens.');
 const mediaPath = /^(?:\/[a-z0-9_-]+)+[a-z0-9_.-]*\.(?:webp|svg|jpe?g|png|avif)$/i;
 const image = z.string().max(400).regex(mediaPath, 'Choose a website image.');
-const film = z.string().max(400).regex(/^(?:\/[a-z0-9_-]+)+[a-z0-9_.-]*\.mp4$/i, 'Use an optimized MP4 on this website.');
+const film = z.string().max(400).refine(value =>
+  /^\/video\/(?:[a-z0-9_-]+\/)*[a-z0-9][a-z0-9_.-]*\.mp4$/i.test(value) || isStudioFilm(value),
+  'Choose a website film or upload an MP4 through Studio.');
 const ratio = z.string().regex(/^[1-9]\d{0,4} *\/ *[1-9]\d{0,4}$/, 'Choose a valid aspect ratio.');
 const maybe = field => field.or(z.literal('')).optional();
 const href = z.union([z.literal(''), z.literal('#'), z.url({ protocol: /^https$/, hostname: z.regexes.domain })])
@@ -264,6 +268,7 @@ async function bodyOf(req) {
       raw = Buffer.concat(chunks);
     }
     const body = JSON.parse(String(raw));
+    if (body?.type === 'blob.generate-presigned-url') return { action: 'signFilm', payload: body.payload };
     if (body && typeof body.action === 'string') return body;
   } catch (err) {
     if (err instanceof EditorError) throw err;
@@ -310,9 +315,24 @@ function sessions(password, token, now) {
   };
 }
 
+// Issue a short-lived permission for one MP4. The project identity and the
+// signing key stay on the server. MP4 bytes go from the browser to storage.
+async function authorizeFilm(req, payload, options) {
+  const { issueSignedToken } = await import('@vercel/blob');
+  const { handleUploadPresigned } = await import('@vercel/blob/client');
+  return handleUploadPresigned({
+    request: req,
+    body: { type: 'blob.generate-presigned-url', payload },
+    getSignedToken: async () => ({
+      token: await issueSignedToken(options),
+      urlOptions: { addRandomSuffix: false, allowOverwrite: false, cacheControlMaxAge: 31536000 },
+    }),
+  });
+}
+
 // localStore is injected only from the dev server. No request, host name or
 // environment variable can switch the deployed function into local mode.
-export function createEditor({ env = process.env, localStore, request = fetch, now = Date.now } = {}) {
+export function createEditor({ env = process.env, localStore, request = fetch, now = Date.now, signFilm = authorizeFilm } = {}) {
   const local = Boolean(localStore);
   const token = env.CMS_GITHUB_TOKEN?.trim();
   const password = env.CMS_PASSWORD;
@@ -345,6 +365,25 @@ export function createEditor({ env = process.env, localStore, request = fetch, n
         return send({ ok: true });
       }
       auth?.check(req);
+      if (!local && body?.action === 'signFilm') {
+        const payload = body.payload;
+        const match = typeof payload?.pathname === 'string' && storagePath.exec(payload.pathname);
+        if (!match || typeof payload.multipart !== 'boolean' || !/^\d{1,8}$/.test(payload.clientPayload))
+          throw invalid('Choose an MP4 in the film editor.');
+        const size = Number(payload.clientPayload);
+        if (size < 1 || size > (match[1] === 'project' ? 80_000_000 : 25_000_000))
+          throw new EditorError(413, 'The processed film exceeds the web video limit.');
+        if (!env.BLOB_STORE_ID || !env.BLOB_WEBHOOK_PUBLIC_KEY)
+          throw new EditorError(503, 'Video storage is not connected.');
+        try {
+          return send(await signFilm(req, payload, {
+            pathname: payload.pathname, operations: ['put'], allowedContentTypes: ['video/mp4'],
+            maximumSizeInBytes: size, validUntil: now() + 30 * 60 * 1000,
+          }));
+        } catch {
+          throw new EditorError(502, 'Could not start the upload. Check the video storage connection.');
+        }
+      }
       if (req.method === 'GET') {
         const url = new URL(req.url, 'https://editor.invalid').searchParams.get('asset');
         if (url !== null) {

@@ -58,7 +58,15 @@ The Vercel editor stays locked until both secrets below have been added as sensi
 | `CMS_PASSWORD` | Unique editor password of at least 16 characters |
 | `CMS_GITHUB_TOKEN` | Fine-grained GitHub token limited to `AdrianMartinez2019/Keiken_web`, with repository Contents read and write permissions |
 
-The editor uses an eight-hour session. Changing either secret invalidates existing sessions on the next deployment. Image uploads create public files under `public/uploads/` immediately. The Save to GitHub confirmation commits only the bilingual website document to `main`. Hosted editors can select existing films or use paths to MP4s already added to the site. Never upload confidential material.
+The editor uses an eight-hour session. Changing either secret invalidates existing sessions on the next deployment. Image uploads create public files under `public/uploads/` immediately. The Save to GitHub confirmation commits only the bilingual website document to `main`. Never upload confidential material.
+
+### Uploading films online
+
+In [Studio](https://www.keiken.pl/admin), use **Homepage → Film & posters** to upload the main MP4 first. That clears the previous alternate cuts. Add an optional mobile version, update the still posters, then choose **Preview** and **Save changes → Save to GitHub**. For project films, open **Projects → client → Film → Upload MP4**. The project cover doubles as a poster.
+
+The browser loads the converter only after a file is chosen. It accepts MP4 inputs up to 300 MB, prepares fast-start web copies, strips hero audio and retains project audio. Output limits are 25 MB per hero and 80 MB per project. Use a current browser with WebCodecs for resizing or re-encoding. For a browser without that capability, export a smaller H.264 MP4 with AAC audio before uploading.
+
+Keiken's public Vercel Blob store `keiken-studio-films` connects to `keiken-placeholder` via Vercel project identity. Keep the connection's `BLOB_STORE_ID` and `BLOB_WEBHOOK_PUBLIC_KEY` environment variables. The signed-in editor requests a short-lived upload URL for one MP4, with an enforced size limit and no overwrite access. Only the resulting public media URL is saved in Git. Uploaded web copies are readable immediately by URL and remain in storage after a draft is discarded or a different film is chosen. Check all published and in-progress uses before removing unused copies from storage. If migrating stores, update the permitted origin in `src/film-store.json` and the media policies in `vercel.json`, `public/.htaccess` and `deploy/nginx.conf`.
 
 The existing Vercel project builds from `AdrianMartinez2019/Keiken_web` on `main`. A successful save or image upload starts a deployment. Monitor it in Vercel and verify the live result. The test suite includes checks for the initial editorial selection and copy. Update those expectations as approved campaigns change.
 

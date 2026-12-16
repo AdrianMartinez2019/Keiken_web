@@ -1,7 +1,8 @@
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import type { Website } from '../editorial';
+import filmStore from '../film-store.json';
 import type { Ratio } from '../content/types';
-import { assetUrl, FilmUpload, ImageField, Source, Text, type EditorProps as Props } from './Fields';
+import { assetUrl, FilmActivity, filmName, FilmUpload, ImageField, Source, Text, type EditorProps as Props } from './Fields';
 import s from './Projects.module.css';
 
 type Project = Website['projects'][number];
@@ -87,6 +88,7 @@ const slots = [
 ];
 export function Featured({ data, lang, change, preview }: Props) {
   const mode = useContext(Source);
+  const { busy } = useContext(FilmActivity);
   const { featured, projects } = data;
   function choose(index: number, slug: string) {
     // Choosing an occupied slot swaps the two projects in one edit.
@@ -101,7 +103,7 @@ export function Featured({ data, lang, change, preview }: Props) {
         <p className="ed-hint">
           Choose the six homepage projects. Selecting a project already on the homepage swaps their positions.
         </p>
-        <button type="button" className="ed-btn" onClick={() => preview('/')}>
+        <button type="button" className="ed-btn" disabled={busy} onClick={() => preview('/')}>
           Preview homepage ↗
         </button>
       </div>
@@ -280,6 +282,8 @@ function ProjectList({ data, lang, change, open }: Props & { open: (slug: string
                     {p.cover.src ? (
                       <img
                         src={assetUrl(p.cover.src, mode)}
+                        loading="lazy"
+                        decoding="async"
                         srcSet={p.cover.srcSet}
                         sizes="(max-width: 600px) 100vw, 370px"
                         alt=""
@@ -612,6 +616,7 @@ const filmPath = /^\/video\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9][A-Za-z0-9_.-]*\.mp4
 function Film({ item, patch, catalog }: EditorProps & { catalog: Project[] }) {
   const [path, setPath] = useState('');
   const mode = useContext(Source);
+  const { busy } = useContext(FilmActivity);
   const films = new Map(catalog.filter((p) => p.film).map((p) => [p.film!, p]));
   const poster = item.filmPoster || item.cover.src;
   function select(film: string) {
@@ -626,18 +631,18 @@ function Film({ item, patch, catalog }: EditorProps & { catalog: Project[] }) {
     <div className={`ed-panel ${s.stack}`}>
       <label className="ed-field">
         <span>Project film</span>
-        <select value={item.film || ''} onChange={(e) => select(e.target.value)}>
+        <select disabled={busy} value={item.film || ''} onChange={(e) => select(e.target.value)}>
           <option value="">Photos only</option>
           {[...films].map(([url, film]) => (
             <option key={url} value={url}>
-              {film.client} · {url.split('/').pop()}
+              {film.client} · {filmName(url)}
             </option>
           ))}
         </select>
       </label>
       <p className="ed-hint">Website films are visible to visitors. Private Vimeo files stay private.</p>
-      <FilmUpload onSelect={(film, filmRatio) => patch({ film, filmRatio, filmPoster: undefined })} />
-      {item.film && filmPath.test(item.film) && (
+      <FilmUpload selected={item.film} onSelect={(film, filmRatio) => patch({ film, filmRatio, filmPoster: undefined })} />
+      {item.film && (filmPath.test(item.film) || item.film.startsWith(filmStore.origin + '/films/')) && (
         <>
           <video
             key={item.film}
@@ -646,8 +651,8 @@ function Film({ item, patch, catalog }: EditorProps & { catalog: Project[] }) {
             src={item.film}
             controls
             playsInline
-            preload="none"
-            poster={poster ? assetUrl(poster, mode) : undefined}
+            preload={item.film.startsWith('https:') ? 'metadata' : 'none'}
+            poster={poster && (!item.film.startsWith('https:') || item.filmPoster) ? assetUrl(poster, mode) : undefined}
             style={{ aspectRatio: item.filmRatio }}
           />
           <label className="ed-field">
@@ -671,7 +676,7 @@ function Film({ item, patch, catalog }: EditorProps & { catalog: Project[] }) {
           />
         </>
       )}
-      <details className={s.more}>
+      {mode === 'local' && <details className={s.more}>
         <summary>Use a different MP4 file</summary>
         <div className={s.stack}>
           <Text
@@ -696,7 +701,7 @@ function Film({ item, patch, catalog }: EditorProps & { catalog: Project[] }) {
             Use this file
           </button>
         </div>
-      </details>
+      </details>}
     </div>
   );
 }
@@ -762,6 +767,7 @@ function Results({ item, patch, polish }: EditorProps) {
 const sections = ['Story', 'Photos', 'Film', 'Results'] as const;
 export function Projects(props: Props) {
   const { data, change, lang, preview } = props;
+  const { busy } = useContext(FilmActivity);
   const [originals] = useState(data.projects);
   const [selected, setSelected] = useState('');
   const [section, setSection] = useState<(typeof sections)[number]>('Story');
@@ -799,10 +805,10 @@ export function Projects(props: Props) {
   return (
     <div className={s.stack} key={selected}>
       <div className={s.bar}>
-        <button type="button" className={s.text} onClick={() => setSelected('')}>
+        <button type="button" className={s.text} disabled={busy} onClick={() => setSelected('')}>
           ← All projects
         </button>
-        <button type="button" className="ed-btn" onClick={() => preview('/work/' + selected)}>
+        <button type="button" className="ed-btn" disabled={busy} onClick={() => preview('/work/' + selected)}>
           Preview project ↗
         </button>
       </div>
@@ -812,7 +818,7 @@ export function Projects(props: Props) {
       </div>
       <div className={s.tabs} role="group" aria-label="Project sections">
         {sections.map((name) => (
-          <button type="button" key={name} aria-pressed={section === name} onClick={() => setSection(name)}>
+          <button type="button" key={name} disabled={busy} aria-pressed={section === name} onClick={() => setSection(name)}>
             {name}
           </button>
         ))}

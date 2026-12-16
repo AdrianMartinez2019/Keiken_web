@@ -252,3 +252,57 @@ test('hosted uploads, duplicate retries and authenticated previews use a fixed h
   const file = 'https://api.github.com/repos/AdrianMartinez2019/Keiken_web/contents/public' + url;
   expect(calls).toEqual([file, file + '?ref=main', file, file + '?ref=main']);
 });
+
+test('only a signed-in editor may request a scoped film upload to Keiken storage', async () => {
+  const storage = { ...env, BLOB_STORE_ID: 'store_example', BLOB_WEBHOOK_PUBLIC_KEY: 'test-key' };
+  const granted: object[] = [];
+  const now = Date.now();
+  const handler = createEditor({
+    env: storage, now: () => now,
+    signFilm: async (_req: unknown, _payload: unknown, options: object) => {
+      granted.push(options);
+      return { type: 'blob.generate-presigned-url', presignedUrlPayload: { signature: 'test-upload' } };
+    },
+  });
+  const pathname = 'films/desktop/keiken-' + 'a'.repeat(32) + '.mp4';
+  const ticket = (overrides: object = {}) => ({
+    type: 'blob.generate-presigned-url',
+    payload: { pathname, clientPayload: '12500000', multipart: true, ...overrides },
+  });
+  expect((await send(handler, ticket())).status).toBe(401);
+  const cookie = (await login(handler)).headers['set-cookie'].split(';')[0];
+  expect((await send(handler, ticket(), { cookie, headers: { origin: 'https://other.example' } })).status).toBe(403);
+  for (const bad of ['file.mp4', pathname + '.js', 'films/mobile/../' + pathname, pathname.replace('desktop', 'secret')]) {
+    expect((await send(handler, ticket({ pathname: bad }), { cookie })).status).toBe(400);
+  }
+  expect((await send(handler, ticket({ clientPayload: '25000001' }), { cookie })).status).toBe(413);
+  expect((await send(handler, ticket({ clientPayload: '80000001', pathname: pathname.replace('desktop','project') }), { cookie })).status).toBe(413);
+  expect(granted).toHaveLength(0);
+  const signed = await send(handler, ticket(), { cookie });
+  expect(signed.status).toBe(200);
+  expect(signed.json().presignedUrlPayload.signature).toBe('test-upload');
+  expect(granted).toEqual([{ pathname, operations: ['put'], allowedContentTypes: ['video/mp4'],
+    maximumSizeInBytes: 12500000, validUntil: now + 30 * 60 * 1000 }]);
+  const unconfigured = createEditor({ env });
+  expect((await send(unconfigured, ticket(), { cookie })).status).toBe(503);
+});
+
+test('Studio can save and reopen Keiken video URLs, while unrelated stores and query strings are rejected', async () => {
+  let content = seed();
+  const handler = createEditor({ localStore: {
+    read: async () => ({ content, revision: 'v1' }),
+    save: async (bytes: Buffer) => { content = JSON.parse(bytes.toString()); return 'v2'; },
+  } });
+  const edits = seed();
+  const url = (kind: string) => 'https://rf2elumnijeswkbe.public.blob.vercel-storage.com/films/' + kind + '/keiken-' + 'a'.repeat(32) + '.mp4';
+  edits.hero.src = url('desktop');
+  edits.hero.videoSources = [{ src: url('mobile'), type: 'video/mp4', media: '(max-width: 767px)' }];
+  edits.projects[0].film = url('project');
+  const save = () => send(handler, { action: 'save', revision: 'v1', content: edits }, { local: true });
+  expect((await save()).status).toBe(200);
+  expect((await send(handler, undefined, { local: true })).json().content).toEqual(edits);
+  for (const invalid of [url('desktop').replace('rf2elumnijeswkbe', 'other'), url('desktop')+'?query', url('project/..')]) {
+    edits.hero.src = invalid;
+    expect((await save()).status).toBe(400);
+  }
+});

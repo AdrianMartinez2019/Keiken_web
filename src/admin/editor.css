@@ -15,6 +15,7 @@
   --border: #e4e2e8;
   --violet: #5031ef;
   --side: 238px;
+  --toolbar: 76px;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -30,7 +31,8 @@ h3,
 p {
   margin: 0;
 }
-body:has(dialog[open]) {
+body:has(dialog[open]),
+body:has(.ed-shell.expanded) {
   overflow: hidden;
 }
 button,
@@ -105,14 +107,19 @@ svg {
   display: flex;
   flex-direction: column;
   overflow: auto;
+  overscroll-behavior: contain;
   z-index: 10;
   border-right: 1px solid var(--border);
 }
-.ed-logo {
+.ed-logo,
+.ed-logo a {
   display: flex;
-  min-height: 76px;
   gap: 11px;
   align-items: center;
+}
+.ed-logo {
+  justify-content: space-between;
+  min-height: var(--toolbar);
   padding: 0 25px;
 }
 .ed-logo img {
@@ -164,7 +171,7 @@ svg {
 .ed-side nav a + a {
   margin-top: 1px;
 }
-.ed-side a:not(.ed-logo):hover {
+.ed-side :is(nav, .ed-side-end) a:hover {
   background: var(--bg);
 }
 .ed-side nav a[aria-current],
@@ -189,6 +196,9 @@ svg {
 .ed-main {
   margin-left: var(--side);
 }
+.ed-page :where(button, input, select, textarea, summary) {
+  scroll-margin-block: calc(var(--toolbar) + 12px) 12px;
+}
 .ed-top,
 .ed-row,
 .ed-actions,
@@ -203,7 +213,7 @@ svg {
 .ed-top {
   justify-content: space-between;
   gap: 12px;
-  min-height: 76px;
+  min-height: var(--toolbar);
   padding: 12px clamp(22px, 3.6vw, 64px);
   background: var(--paper);
   border-bottom: 1px solid var(--border);
@@ -541,7 +551,9 @@ svg {
 .ed-film {
   width: 100%;
   display: block;
-  max-height: 48vh;
+  aspect-ratio: 16 / 9;
+  max-height: min(42dvh, 320px);
+  object-fit: contain;
   background: #111;
   border-radius: 8px;
 }
@@ -580,8 +592,10 @@ svg {
 }
 .ed-dialog {
   width: min(650px, 94vw);
-  max-height: 90svh;
+  max-height: 90dvh;
   color: inherit;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
 }
 .ed-dialog[open] {
   display: grid;
@@ -600,7 +614,8 @@ svg {
   grid-template-columns: repeat(auto-fill, minmax(99px, 1fr));
   gap: 9px;
   overflow: auto;
-  max-height: 52vh;
+  max-height: 52dvh;
+  overscroll-behavior: contain;
 }
 .ed-library:empty:after {
   content: 'No images found';
@@ -651,6 +666,9 @@ svg {
   }
 }
 @media (max-width: 960px) {
+  :root {
+    --toolbar: 66px;
+  }
   .ed-main {
     margin: 0;
   }
@@ -659,7 +677,7 @@ svg {
   }
   .expanded .ed-side {
     display: flex;
-    width: 248px;
+    width: min(292px, calc(100vw - 42px));
   }
   .ed-shade {
     position: fixed;
@@ -670,11 +688,39 @@ svg {
   .ed-btn.ed-menu {
     display: flex;
   }
-  .ed-top {
-    min-height: 66px;
+  .ed-logo .ed-btn {
+    padding-inline: 9px;
+  }
+  .ed-side nav {
+    padding-block: 0 12px;
+  }
+  .ed-side nav section + section {
+    margin-top: 12px;
+  }
+  .ed-side-end {
+    padding-block: 6px;
+    gap: 4px;
   }
   .ed-status {
     margin-right: auto;
+  }
+}
+@media (max-width: 960px), (pointer: coarse) {
+  .ed-btn,
+  .ed-tabs button,
+  .ed-side nav a,
+  .ed-side-end a {
+    min-height: 44px;
+  }
+  .ed-btn {
+    min-width: 44px;
+  }
+  .ed-link,
+  .ed-switch button {
+    min-height: 40px;
+  }
+  .ed-field :is(input, select, textarea) {
+    font-size: 16px;
   }
 }
 @media (max-width: 740px) {
@@ -692,9 +738,6 @@ svg {
   .ed-status {
     display: none;
   }
-  .ed-logo img {
-    width: 108px;
-  }
   .ed-page {
     padding: 23px 16px 60px;
   }
@@ -709,9 +752,6 @@ svg {
   }
   .ed-title {
     margin-bottom: 20px;
-  }
-  .ed-field :is(input, select, textarea) {
-    font-size: 16px;
   }
   .ed-top .ed-actions {
     gap: 6px;
@@ -729,11 +769,18 @@ svg {
   .ed-showreel > .ed-row {
     padding: 11px 15px;
   }
-  .ed-side nav {
-    padding-top: 0;
+  .ed-dialog {
+    padding: 16px;
   }
-  .ed-side nav section + section {
-    margin-top: 16px;
+  .ed-dialog[open] {
+    gap: 16px;
+  }
+  .ed-dialog .ed-actions .ed-btn {
+    flex: 1 1 auto;
+    padding-inline: 9px;
+  }
+  .ed-library {
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
   }
 }
 @media (max-width: 360px) {
@@ -762,6 +809,7 @@ svg {
     border: 0;
     border-radius: 7px;
     font-size: 13px;
+    white-space: normal;
   }
   .ed-tabs [aria-pressed='true'] {
     background: white;

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { SITE, sitemapPaths } from './helpers';
+import { SITE, offlineFilms, sitemapPaths } from './helpers';
 
 const workLinks = (page: Page) => page.locator('main ul[class*=workGrid] > li > a');
 
@@ -20,6 +20,7 @@ async function readWorkIndex(page: Page) {
 for (const motion of ['reduce', 'no-preference'] as const) {
   test(`direct load of every route hydrates without errors (${motion} motion)`, async ({ browser }) => {
     const page = await browser.newPage({ reducedMotion: motion });
+    await offlineFilms(page);
     const errors: string[] = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(e.message));

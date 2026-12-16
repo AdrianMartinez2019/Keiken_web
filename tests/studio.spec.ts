@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createServer } from 'vite';
+import { offlineFilms, published } from './helpers';
 import type { Website } from '../src/editorial';
 
 async function checkWidth(page: Page, section: string) {
@@ -32,6 +33,7 @@ test('Studio edits both languages, previews drafts and saves an ordered portfoli
       saves.push(req.postDataJSON());
       return route.fulfill({ json: { revision: 'saved-in-test' } });
     });
+    await offlineFilms(page);
     await page.goto(base + '/admin');
     const headline = page.getByLabel('Headline · line 1');
     await expect(headline).toBeVisible({ timeout: 15_000 });
@@ -85,7 +87,9 @@ test('Studio edits both languages, previews drafts and saves an ordered portfoli
     await expect(captions.nth(1)).toHaveValue('Zdjęcie zespołu');
     await checkWidth(page, 'Gallery');
     await button('Film').click();
-    await expect(page.locator('video')).toHaveAttribute('src', '/video/projects/burger-king-real-fame.mp4');
+    const source = published.projects.find(p => p.slug === 'burger-king-real-fame')!;
+    if (source.film) await expect(page.locator('video')).toHaveAttribute('src', source.film);
+    else await expect(page.locator('video')).toHaveCount(0);
     await checkWidth(page, 'Film');
     await visit('team', 'Team');
     await visit('services', 'Services');

@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { type EditorProps, FilmUpload, ImageField, Source, Text, assetUrl, caption, CopyFields } from './Fields';
+import { type EditorProps, FilmActivity, filmName, FilmUpload, ImageField, Source, Text, assetUrl, caption, CopyFields } from './Fields';
 import type { Dict, Website } from '../editorial';
 
 export function Block({
@@ -55,19 +55,21 @@ function FilmPicker({
   data: Website;
   onSelect: (src: string) => void;
 }) {
+  const { busy } = useContext(FilmActivity);
   const urls = new Map([
     ['/video/reel-2026.h264.mp4', '2026 showreel'],
     ['/video/reel-2026-mobile.mp4', '2026 showreel · mobile'],
   ]);
+  if (data.hero.src && !urls.has(data.hero.src)) urls.set(data.hero.src, filmName(data.hero.src));
   data.projects.forEach((p) => {
     if (p.film) urls.set(p.film, p.client + ' · ' + p.title);
   });
   return (
     <label className="ed-field">
       <span>{label}</span>
-      <select value={value} onChange={(e) => onSelect(e.target.value)}>
+      <select value={value} disabled={busy} onChange={(e) => onSelect(e.target.value)}>
         {label.startsWith('Mobile') && <option value="">Use desktop film</option>}
-        {value && !urls.has(value) && <option value={value}>{value.split('/').pop()}</option>}
+        {value && !urls.has(value) && <option value={value}>{filmName(value)}</option>}
         {[...urls.entries()].map(([url, title]) => (
           <option key={url} value={url}>
             {title}
@@ -82,6 +84,7 @@ export function HomeEditor({ model, go }: { model: EditorProps; go: (section: st
   const { data, lang, change } = model;
   const [tab, setTab] = useState('Hero');
   const mode = useContext(Source);
+  const { busy } = useContext(FilmActivity);
   const { hero, band } = data;
   const copy = data.copy[lang].hero;
   const text = (values: Partial<Dict['hero']>) =>
@@ -118,7 +121,7 @@ export function HomeEditor({ model, go }: { model: EditorProps; go: (section: st
     <>
       <div className="ed-tabs">
         {['Hero', 'Film & posters', 'About & benefits', 'Other sections'].map((t) => (
-          <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
+          <button key={t} disabled={busy} aria-pressed={tab === t} onClick={() => setTab(t)}>
             {t}
           </button>
         ))}
@@ -188,39 +191,51 @@ export function HomeEditor({ model, go }: { model: EditorProps; go: (section: st
         <section className="ed-panel ed-stack">
           <div className="ed-row">
             <h2>Film & posters</h2>
-            <button className="ed-btn" onClick={() => setTab('Hero')}>
+            <button className="ed-btn" disabled={busy} onClick={() => setTab('Hero')}>
               Back to message
             </button>
           </div>
-          <video
-            className="ed-film"
-            key={hero.src}
-            controls
-            playsInline
-            muted
-            preload="none"
-            poster={assetUrl(hero.poster ?? '', mode)}
-            src={hero.src}
-          />
           <p className="ed-hint">
-            Both languages share these files. Choose a web-ready film or enter a local MP4 path. Changing the main
-            film clears alternate versions so the old reel never plays on another device.
+            The homepage plays without sound in both languages. Upload the main film first.
+            It replaces any previous mobile version and plays on every screen unless you add a mobile cut.
           </p>
           <div className="ed-grid">
-            <FilmPicker
-              label="Desktop library"
-              data={data}
-              value={hero.src ?? ''}
-              onSelect={(v) => {
-                if (v) setMain(v);
-              }}
-            />
-            <FilmPicker label="Mobile library" data={data} value={mobile} onSelect={setMobile} />
-            <Text label="Desktop MP4 path" value={hero.src} onChange={setMain} />
-            <Text label="Mobile MP4 path" value={mobile} onChange={setMobile} />
+            <div className="ed-stack">
+              <h3>Main film</h3>
+              <video
+                aria-label="Main film preview" className="ed-film" key={hero.src}
+                controls playsInline muted src={hero.src}
+                preload={hero.src?.startsWith('https:') ? 'metadata' : 'none'}
+                poster={hero.src?.startsWith('https:') ? undefined : assetUrl(hero.poster ?? '', mode)}
+              />
+              <FilmUpload kind="desktop" label="Upload desktop film" onSelect={setMain} selected={hero.src} />
+              <FilmPicker label="Desktop library" data={data} value={hero.src ?? ''} onSelect={setMain} />
+            </div>
+            <div className="ed-stack">
+              <h3>Mobile film · optional</h3>
+              {mobile ? (
+                <video
+                  aria-label="Mobile film preview" className="ed-film" key={mobile}
+                  controls playsInline muted src={mobile}
+                  preload={mobile.startsWith('https:') ? 'metadata' : 'none'}
+                  poster={mobile.startsWith('https:') ? undefined : assetUrl(hero.posterSources?.[0]?.srcSet ?? hero.poster ?? '', mode)}
+                />
+              ) : <p className="ed-hint">Phones are using the main film. Add a separate cut for a different crop.</p>}
+              <FilmUpload kind="mobile" label="Upload mobile film" onSelect={setMobile} selected={mobile} />
+              <FilmPicker label="Mobile library" data={data} value={mobile} onSelect={setMobile} />
+            </div>
           </div>
-          <FilmUpload label="Upload desktop film" onSelect={setMain} />
-          <FilmUpload label="Upload mobile film" onSelect={setMobile} />
+          {mode === 'local' && (
+            <Block label="Advanced · website file paths">
+              <Text label="Desktop MP4 path" value={hero.src} onChange={setMain} />
+              <Text label="Mobile MP4 path" value={mobile} onChange={setMobile} />
+            </Block>
+          )}
+          <h3>Poster images</h3>
+          <p className="ed-hint">
+            Choose a matching still for each new film. Visitors see the poster while the film loads
+            or when they prefer reduced motion.
+          </p>
           <Text label="Film description" value={hero.alt} onChange={(alt) => film({ alt })} />
           <ImageField
             label="Poster"

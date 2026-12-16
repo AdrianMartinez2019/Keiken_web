@@ -228,7 +228,7 @@
   gap: 8px;
   background: var(--bg);
   position: sticky;
-  top: 76px;
+  top: var(--toolbar);
   z-index: 1;
   padding-block: 10px;
   margin-block: -10px;
@@ -251,8 +251,9 @@
   display: none;
 }
 .photoCards,
-.photoCards > section {
-  scroll-margin-top: 156px;
+.photoCards > section,
+.photoCards :is(input, select, textarea, button) {
+  scroll-margin-top: calc(var(--toolbar) + 80px);
 }
 .photoCards > section {
   gap: 14px;
@@ -271,11 +272,6 @@
   max-height: 180px;
   padding-block: 8px;
 }
-@media (max-width: 960px) {
-  .photoPager {
-    top: 66px;
-  }
-}
 @media (max-width: 420px) {
   .photoCards > section {
     padding: 14px;
@@ -284,8 +280,11 @@
   .photoCards :global(.ed-field) textarea {
     min-height: 90px;
   }
-  .photoPager select {
-    padding-inline: 6px;
+  .photoPager {
+    gap: 4px;
+  }
+  .photoPager :global(.ed-field) select {
+    padding-inline: 2px;
   }
 }
 .tabs {
@@ -376,6 +375,22 @@
     grid-area: 2 / 1 / 3 / -1;
   }
 }
+@media (max-width: 960px), (pointer: coarse) {
+  .search input {
+    font-size: 16px;
+  }
+  .order button {
+    width: 44px;
+    height: 42px;
+  }
+  .text,
+  .tabs button {
+    min-height: 44px;
+  }
+  .tabs button {
+    padding-inline: 7px;
+  }
+}
 @media (max-width: 640px) {
   .toolbar {
     flex-direction: column;
@@ -384,13 +399,6 @@
   .search {
     flex: auto;
     max-width: none;
-  }
-  .search input {
-    font-size: 16px;
-  }
-  .order button {
-    width: 40px;
-    height: 38px;
   }
   .result {
     grid-template-columns: minmax(0, 1fr);

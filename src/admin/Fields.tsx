@@ -1,5 +1,7 @@
 import { useState, createContext, useContext, useRef, useLayoutEffect, useEffect, type ReactNode } from 'react';
 import type { Website } from '../editorial';
+import filmStore from '../film-store.json';
+import videoStyles from './FilmUpload.module.css';
 
 export type Language = 'EN' | 'PL';
 export interface EditorProps {
@@ -10,6 +12,9 @@ export interface EditorProps {
 }
 export const Library = createContext<string[]>([]);
 export const Source = createContext<'local' | 'github'>('local');
+export const FilmActivity = createContext<{ busy: boolean; setBusy: (value: boolean) => void }>({
+  busy: false, setBusy: () => {},
+});
 
 export async function api<T>(body?: object): Promise<T> {
   const response = await fetch('/api/editor', {
@@ -319,56 +324,118 @@ export function CopyFields({
   );
 }
 
+type FilmRole = 'desktop' | 'mobile' | 'project';
+type Progress = { stage: string; percent?: number };
+
+export function filmName(url: string) {
+  const filename = url.split('/').pop() || '';
+  return url.startsWith(filmStore.origin + '/')
+    ? filename.replace(/-[a-f0-9]{32}\.mp4$/, '').replaceAll('-', ' ')
+    : filename;
+}
+
+async function uploadFilm(file: File, kind: FilmRole, signal: AbortSignal, progress: (value: Progress) => void) {
+  const [{ prepareFilm }, { uploadPresigned }] = await Promise.all([
+    import('./prepareFilm'), import('@vercel/blob/client'),
+  ]);
+  signal.throwIfAborted();
+  const web = await prepareFilm(file, kind, signal, fraction => {
+    if (!signal.aborted) progress({ stage: 'Preparing web copy', percent: Math.round(fraction * 100) });
+  });
+  signal.throwIfAborted();
+  const stem = file.name.slice(0, -4).normalize('NFKD').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').slice(0, 48).replace(/^-|-$/g, '') || 'keiken';
+  const pathname = 'films/' + kind + '/' + stem + '-' + crypto.randomUUID().replaceAll('-', '') + '.mp4';
+  progress({ stage: 'Uploading', percent: 0 });
+  try {
+    const uploaded = await uploadPresigned(pathname, web.file, {
+      access: 'public', contentType: 'video/mp4', handleUploadUrl: '/api/editor',
+      clientPayload: String(web.file.size), multipart: web.file.size > 8_000_000,
+      abortSignal: signal,
+      onUploadProgress: ({ percentage }) => {
+        if (!signal.aborted) progress({ stage: 'Uploading', percent: Math.round(percentage) });
+      },
+    });
+    const url = new URL(uploaded.url);
+    if (url.href !== filmStore.origin + '/' + pathname) throw new Error();
+    return { url: url.href, ratio: web.ratio, size: web.file.size };
+  } catch {
+    throw new Error('Upload interrupted. Check your connection and try again. If your session expired, reload and sign in again.');
+  }
+}
+
 export function FilmUpload({
   onSelect,
   label = 'Upload MP4',
+  kind = 'project',
+  selected,
 }: {
   onSelect: (url: string, ratio: string) => void;
   label?: string;
+  kind?: FilmRole;
+  selected?: string;
 }) {
   const mode = useContext(Source);
+  const { busy, setBusy } = useContext(FilmActivity);
   const input = useRef<HTMLInputElement>(null);
   const latest = useRef(onSelect);
-  useLayoutEffect(() => {
-    latest.current = onSelect;
-    return () => {
-      latest.current = () => {};
-    };
-  }, [onSelect]);
-  const [busy, setBusy] = useState(false);
+  const active = useRef<AbortController | null>(null);
+  useLayoutEffect(() => { latest.current = onSelect; }, [onSelect]);
+  useLayoutEffect(() => () => {
+    if (active.current) {
+      active.current.abort();
+      active.current = null;
+      setBusy(false);
+    }
+  }, [setBusy]);
+  const [progress, setProgress] = useState<Progress | null>(null);
   const [error, setError] = useState('');
-  if (mode !== 'local') return null;
+  const [ready, setReady] = useState<{url: string; size?: number} | null>(null);
+
   async function send(file: File) {
+    if (busy || active.current) return;
     setError('');
-    if (file.size > 300_000_000 || !file.name.toLowerCase().endsWith('.mp4')) {
+    setReady(null);
+    if (!file.size || file.size > 300_000_000 || !/\.mp4$/i.test(file.name)) {
       setError('Choose an MP4 up to 300 MB.');
       return;
     }
+    const controller = new AbortController();
+    active.current = controller;
+    const { signal } = controller;
     setBusy(true);
+    setProgress({ stage: mode === 'local' ? 'Optimizing film' : 'Preparing web copy' });
     try {
-      const response = await fetch('/api/editor-video', {
-        method: 'POST',
-        headers: { 'Content-Type': 'video/mp4' },
-        body: file,
-      });
-      const result = await response.json();
-      if (!response.ok || !result.url)
-        throw new Error(result.error || 'Could not process this film. Please try another MP4.');
-      latest.current(result.url, result.ratio);
+      let result: { url: string; ratio: string; size?: number };
+      if (mode === 'github') {
+        result = await uploadFilm(file, kind, signal, setProgress);
+      } else {
+        const response = await fetch('/api/editor-video', {
+          method: 'POST', headers: { 'Content-Type': 'video/mp4' }, body: file, signal,
+        });
+        const data = await response.json();
+        if (!response.ok || !data.url) throw new Error(data.error || 'Could not process this film. Try another MP4.');
+        result = data;
+      }
+      if (!signal.aborted) {
+        latest.current(result.url, result.ratio);
+        setReady(result);
+      }
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not process this film.');
+      if (!signal.aborted) setError(e instanceof Error ? e.message : 'Could not process this film.');
     } finally {
-      setBusy(false);
+      if (active.current === controller) {
+        active.current = null;
+        setBusy(false);
+        setProgress(null);
+      }
     }
   }
+
   return (
-    <div className="ed-stack">
+    <div className={videoStyles.box}>
       <input
-        type="file"
-        accept="video/mp4"
-        ref={input}
-        hidden
-        aria-label={label + ' file'}
+        type="file" accept="video/mp4,.mp4" ref={input} hidden aria-label={label + ' file'}
         onChange={(e) => {
           const file = e.target.files?.[0];
           e.target.value = '';
@@ -376,15 +443,26 @@ export function FilmUpload({
         }}
       />
       <div className="ed-actions">
-        <button className="ed-btn" disabled={busy} onClick={() => input.current?.click()}>
-          {busy ? 'Optimizing film…' : label}
+        <button type="button" className="ed-btn" disabled={busy} onClick={() => input.current?.click()}>
+          {label}
         </button>
-        <span className="ed-hint">
-          {busy
-            ? 'Keep this section open until processing finishes.'
-            : 'Up to 300 MB. A web copy is created locally.'}
-        </span>
+        {progress && <button type="button" className="ed-btn" onClick={() => active.current?.abort()}>Cancel upload</button>}
       </div>
+      {progress ? (
+        <>
+          <progress aria-label={label + ' progress'} value={progress.percent} max={100} />
+          <div role="status">{progress.stage} {progress.percent === undefined ? '…' : progress.percent + '%'} · Keep this section open.</div>
+        </>
+      ) : ready && ready.url === selected ? (
+        <div role="status" className={videoStyles.done}>
+          Ready to preview{ready.size ? ' · ' + (ready.size / 1_000_000).toFixed(1) + ' MB' : ''}. Save changes to publish.
+        </div>
+      ) : (
+        <span className="ed-hint">
+          {mode === 'local' ? 'MP4 up to 300 MB. A web copy is created locally.'
+            : 'MP4 up to 300 MB. The web copy is accessible by link immediately.'}
+        </span>
+      )}
       {error && <div role="alert">{error}</div>}
     </div>
   );

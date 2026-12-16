@@ -1,0 +1,12 @@
+.box {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.box button { min-height: 44px; white-space: normal; }
+.box progress { width: 100%; height: 9px; accent-color: var(--violet); }
+.box [role='alert'] { color: #a82826; font-size: 14px; line-height: 1.5; }
+.box [role='status'] { font-size: 14px; line-height: 1.5; }
+.done { color: #196646; }

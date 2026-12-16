@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { sitemapPaths } from './helpers';
+import { offlineFilms, published, sitemapPaths } from './helpers';
 
 // The big project numbers (02, 03…) use mix-blend-mode: difference with white, so they invert
 // whatever is beneath (≈13:1 on the light placeholder, light on dark images). axe can't evaluate
@@ -73,6 +73,7 @@ test('landscape phone gets the native-scroll rail, not the pinned one', async ({
 // Motion tests run with motion allowed (the suite default is reduced motion).
 test.describe('motion', () => {
   test.use({ reducedMotion: 'no-preference' });
+  test.beforeEach(({ page }) => offlineFilms(page));
 
   test('every animation in use has a matching @keyframes (CSS Modules scope names)', async ({ page }) => {
     const missing: string[] = [];
@@ -180,6 +181,7 @@ test.describe('motion', () => {
 
 test('cinematic hero: effects wait for the aperture; nothing animates under reduced motion', async ({ browser }) => {
   const motion = await browser.newPage({ reducedMotion: 'no-preference' });
+  await offlineFilms(motion);
   await motion.goto('/');
   // Under the intro overlay: no filters or loops yet (keeps them out of the first paint).
   await expect(motion.locator('[class*="heroGrain"]')).toHaveCSS('display', 'none');
@@ -240,6 +242,7 @@ test('client logos: mono + colour versions all load; names for screen readers on
 
 test('client logos: hover crossfades to the original colours', async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'no-preference' });
+  await offlineFilms(page);
   await page.goto('/', { waitUntil: 'load' });
   const strip = page.locator('section[aria-label="Clients"]');
   const item = strip.locator('li').nth(2); // KFC
@@ -280,18 +283,24 @@ test.describe('hero showreel', () => {
   const video = (page: Page) =>
     page.evaluate(() => {
       const v = document.querySelector('section video') as HTMLVideoElement;
-      return { src: v.currentSrc.split('/').pop(), paused: v.paused, t: v.currentTime };
+      return { src: v.currentSrc, paused: v.paused, t: v.currentTime };
     });
 
-  for (const [label, viewport, expected] of [
-    ['desktop', { width: 1440, height: 900 }, /^reel-2026\.(av1|h264)\.mp4$/],
-    ['phone', { width: 390, height: 844 }, /^reel-2026-mobile\.mp4$/],
+  for (const [label, viewport] of [
+    ['desktop', { width: 1440, height: 900 }],
+    ['phone', { width: 390, height: 844 }],
   ] as const) {
     test(`plays the right cut on ${label} and pauses off-screen`, async ({ browser }) => {
       const page = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
+      await offlineFilms(page);
       await page.goto('/');
+      const expected = await page.evaluate(({ src, videoSources }) => {
+        const probe = document.createElement('video');
+        const source = videoSources?.find(s => (!s.media || matchMedia(s.media).matches) && probe.canPlayType(s.type));
+        return new URL(source?.src ?? src!, location.origin).href;
+      }, published.hero);
       await expect.poll(async () => (await video(page)).t, { timeout: 8000 }).toBeGreaterThan(0.5);
-      expect((await video(page)).src).toMatch(expected);
+      expect((await video(page)).src).toBe(expected);
       await page.evaluate(() => window.scrollTo(0, 3000));
       await expect.poll(async () => (await video(page)).paused).toBe(true);
       await page.close();
@@ -300,7 +309,10 @@ test.describe('hero showreel', () => {
 
   test('poster is preloaded; reduced motion downloads no video at all', async ({ browser, request }) => {
     const html = await (await request.get('/')).text();
-    expect(html).toContain('<link rel="preload" as="image" href="/video/keiken-showreel-2026-poster.webp"');
+    const { poster, posterSources } = published.hero;
+    for (const src of [poster, ...(posterSources ?? []).map(s => s.srcSet)]) {
+      expect(html).toContain(`<link rel="preload" as="image" href="${src}"`);
+    }
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     const media: string[] = [];
     page.on('request', (r) => r.resourceType() === 'media' && media.push(r.url()));
@@ -323,6 +335,7 @@ test('build output leaks nothing', async ({ request }) => {
 
 test.describe('client logo loop', () => {
   test.use({ reducedMotion: 'no-preference' });
+  test.beforeEach(({ page }) => offlineFilms(page));
 
   for (const width of [1440, 2560, 3440]) {
     test(`has no gap at ${width}px: each half of the track is wider than the screen`, async ({ page }) => {
@@ -371,6 +384,7 @@ test.describe('team aperture portraits', () => {
 
 test.describe('shutter backdrop', () => {
   test.use({ reducedMotion: 'no-preference' });
+  test.beforeEach(({ page }) => offlineFilms(page));
   const shutter = 'svg[class*="shutter"]';
 
   test('inner pages only, and the blades move with scroll', async ({ page }) => {

@@ -60,7 +60,7 @@ AddType application/manifest+json .webmanifest
   Header always set Cross-Origin-Opener-Policy "same-origin"
   # Inline styles are needed (React style props, GSAP). frame-src allows Vimeo/YouTube embeds.
   # Add your media CDN to img-src/media-src if images or video are hosted elsewhere.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.sanity.io; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://player.vimeo.com https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.sanity.io; media-src 'self' blob: https://rf2elumnijeswkbe.public.blob.vercel-storage.com; font-src 'self'; connect-src 'self' https://vercel.com/api/blob/; frame-src https://player.vimeo.com https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
 
   # Caching: hashed build assets forever; HTML always revalidated; the rest for a week.
