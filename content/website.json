@@ -527,10 +527,9 @@
       "challenge": "Each restaurant brand has a familiar identity of its own. The recruitment campaign needed to make AmRest visible as the employer behind them.",
       "made": "We made the House of Iconic Brands film and photographed the team against vivid studio backdrops. The finished ads pair each portrait with a short invitation to join AmRest.",
       "cover": {
-        "src": "/work-images/amrest-studio-portrait.webp",
-        "srcSet": "/work-images/amrest-studio-portrait-720.webp 720w, /work-images/amrest-studio-portrait.webp 1920w",
-        "alt": "A woman with her hair in a bun laughs as she sits sideways on a white cube.",
-        "label": "Project image"
+        "src": "/work-images/amrest-recruitment-team.webp",
+        "label": "Project image",
+        "alt": "A woman with her hair in a bun laughs as she sits sideways on a white cube."
       },
       "gallery": [
         {
