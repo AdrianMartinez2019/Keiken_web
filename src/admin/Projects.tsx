@@ -42,7 +42,7 @@ function Order({
   label: string;
   index: number;
   count: number;
-  onMove: (to: number) => void;
+  onMove: (to: number, button: HTMLButtonElement) => void;
 }) {
   return (
     <div className={s.order}>
@@ -56,7 +56,7 @@ function Order({
             title={name}
             aria-label={name}
             disabled={to < 0 || to >= count}
-            onClick={() => onMove(to)}
+            onClick={(e) => onMove(to, e.currentTarget)}
           >
             <svg
               aria-hidden="true"
@@ -90,6 +90,20 @@ export function Featured({ data, lang, change, preview }: Props) {
   const mode = useContext(Source);
   const { busy } = useContext(FilmActivity);
   const { featured, projects } = data;
+  const moved = useRef<HTMLButtonElement | null>(null);
+  const [lastMove, setLastMove] = useState<{ slug: string; to: number; name: string }>();
+
+  useLayoutEffect(() => {
+    const button = moved.current;
+    if (!button) return;
+    moved.current = null;
+    // Rows follow their project. At either end only the opposite arrow is available.
+    const row = button.closest('li');
+    const target = button.disabled ? row?.querySelector<HTMLButtonElement>('button:enabled') : button;
+    target?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: 'nearest' });
+  }, [featured]);
+
   function choose(index: number, slug: string) {
     // Choosing an occupied slot swaps the two projects in one edit.
     const next = replace(featured, index, slug);
@@ -101,12 +115,16 @@ export function Featured({ data, lang, change, preview }: Props) {
     <section className="ed-panel">
       <div className={s.bar}>
         <p className="ed-hint">
-          Choose the six homepage projects. Selecting a project already on the homepage swaps their positions.
+          Use the arrows to reorder the six homepage projects. Choose a project in the list to replace or swap it.
         </p>
         <button type="button" className="ed-btn" disabled={busy} onClick={() => preview('/')}>
           Preview homepage ↗
         </button>
       </div>
+      <span className={s.announcement} aria-live="polite" aria-atomic="true">
+        {lastMove && featured[lastMove.to] === lastMove.slug &&
+          `${lastMove.name} moved to position ${lastMove.to + 1} of ${featured.length}.`}
+      </span>
       <ol className={s.featured}>
         {featured.map((slug, i) => {
           const project = projects.find((p) => p.slug === slug);
@@ -131,7 +149,11 @@ export function Featured({ data, lang, change, preview }: Props) {
                 label={project?.client || slots[i]}
                 index={i}
                 count={featured.length}
-                onMove={(to) => change({ ...data, featured: move(featured, i, to) })}
+                onMove={(to, button) => {
+                  moved.current = button;
+                  setLastMove({ slug, to, name: project?.client || slug });
+                  choose(to, slug);
+                }}
               />
             </li>
           );
