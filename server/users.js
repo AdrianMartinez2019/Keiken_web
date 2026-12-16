@@ -47,14 +47,14 @@ export function temporaryUsers() {
 
 // Only the private store can hold account records. Never fall back to the
 // public film store or write account data into the client's GitHub content.
-export function privateUsers(storeId) {
+export function privateUsers(storeId, storage = () => import('@vercel/blob')) {
   function access() {
     if (!storeId) throw unavailable();
     return { access: 'private', storeId, abortSignal: AbortSignal.timeout(12000) };
   }
   return {
     async read() {
-      const { get } = await import('@vercel/blob');
+      const { get } = await storage();
       const result = await get(filename, { ...access(), useCache: false });
       if (!result) return empty();
       if (!result.stream || !result.blob.etag || result.blob.size > 250_000) throw unavailable();
@@ -63,13 +63,16 @@ export function privateUsers(storeId) {
     },
     async write(next, revision, etag) {
       if (revision !== 'empty' && !etag) throw unavailable();
-      const { put, BlobPreconditionFailedError } = await import('@vercel/blob');
+      const { put, BlobPreconditionFailedError } = await storage();
       try {
-        await put(filename, JSON.stringify(records.parse(next)), {
+        // Validation normalizes the record fields. Fingerprint the same
+        // representation that a subsequent read will return.
+        const rows = records.parse(next);
+        await put(filename, JSON.stringify(rows), {
           ...access(), contentType: 'application/json', addRandomSuffix: false,
           ...(revision === 'empty' ? { allowOverwrite: false } : { ifMatch: etag }),
         });
-        return fingerprint(next);
+        return fingerprint(rows);
       } catch (e) {
         if (e instanceof BlobPreconditionFailedError) throw changed();
         throw e;

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { createEditor } from '../server/editor.js';
-import { temporaryUsers } from '../server/users.js';
+import { privateUsers, temporaryUsers } from '../server/users.js';
 import { localStore } from '../scripts/editor-dev.mjs';
 import type { Website } from '../src/editorial';
 
@@ -361,4 +361,39 @@ test('private directory failures leave the owner in control and never write user
   const cookie = (await login(handler)).headers['set-cookie'].split(';')[0];
   expect((await send(handler, { action: 'users' }, { cookie })).status).toBe(503);
   expect((await send(handler, undefined, { cookie })).json().user.role).toBe('owner');
+});
+
+test('the private directory supports create, reset and removal in one session without a refresh', async () => {
+  let file = '';
+  let writes = 0;
+  const etag = () => '"private-' + writes + '"';
+  const store = privateUsers('store_test', async () => ({
+    get: async (_name: string, options: object) => {
+      expect(options).toMatchObject({ storeId: 'store_test', access: 'private', useCache: false });
+      return file ? { stream: new Response(file).body, blob: { etag: etag(), size: file.length } } : null;
+    },
+    put: async (_name: string, bytes: string, options: object) => {
+      expect(options).toMatchObject({ storeId: 'store_test', access: 'private',
+        ...(writes ? { ifMatch: etag() } : { allowOverwrite: false }) });
+      file = bytes;
+      writes++;
+    },
+    BlobPreconditionFailedError: class extends Error {},
+  }));
+  const handler = createEditor({ env, userStore: store });
+  const cookie = (await login(handler)).headers['set-cookie'].split(';')[0];
+  const manage = async (body: object) => {
+    const result = await send(handler, body, { cookie });
+    expect(result.status).toBe(200);
+    return result.json();
+  };
+  const { revision } = await manage({ action: 'users' });
+  const added = await manage({ action: 'createUser', name: 'Editor', email: 'web@example.org', revision });
+  const id = added.users[0].id;
+  const reset = await manage({ action: 'resetUser', id, revision: added.revision });
+  expect(reset.revision).not.toBe(added.revision);
+  const removed = await manage({ action: 'removeUser', id, revision: reset.revision });
+  expect(removed.users).toEqual([]);
+  expect(file).toBe('[]');
+  expect(writes).toBe(3);
 });

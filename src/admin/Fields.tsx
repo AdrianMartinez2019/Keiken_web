@@ -408,7 +408,11 @@ export function FilmUpload({
     try {
       let result: { url: string; ratio: string; size?: number };
       if (mode === 'github') {
-        result = await uploadFilm(file, kind, signal, setProgress);
+        result = await uploadFilm(file, kind, signal, value => {
+          // The SDK can deliver its final throttled event after the upload
+          // resolves. Don't let it revive a finished or superseded transfer.
+          if (active.current === controller && !signal.aborted) setProgress(value);
+        });
       } else {
         const response = await fetch('/api/editor-video', {
           method: 'POST', headers: { 'Content-Type': 'video/mp4' }, body: file, signal,

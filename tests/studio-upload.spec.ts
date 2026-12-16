@@ -50,6 +50,11 @@ test('Studio uploads web copies for both hero sizes and projects before publishi
   expect(uploads[0]).toContain('/desktop/');
   await page.getByLabel('Upload mobile film file').setInputFiles(sample);
   await expect(page.getByText(/Ready to preview/)).toHaveCount(2);
+  // The storage SDK throttles progress events. A trailing event after a fast
+  // upload must not replace the success state with an active progress bar.
+  await page.waitForTimeout(220);
+  await expect(page.getByRole('progressbar')).toHaveCount(0, { timeout: 500 });
+  await expect(page.getByText(/Ready to preview/)).toHaveCount(2);
   await expect(page.getByLabel('Mobile film preview')).toHaveAttribute('src', uploads[1]);
   expect(uploads[1]).toContain('/mobile/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
