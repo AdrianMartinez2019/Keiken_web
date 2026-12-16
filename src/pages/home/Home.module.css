@@ -732,6 +732,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
+  touch-action: manipulation;
   border: 1px solid rgb(var(--ink-rgb) / 0.25);
   border-radius: 50%;
   background: none;
@@ -756,9 +757,14 @@
   cursor: default;
 }
 
-/* Touch screens swipe; the arrows are for mouse users. */
-@media (hover: none) {
-  .railArrows {
+/* Keep both arrows beside the heading even on narrow touchscreens. */
+@media (max-width: 500px) {
+  .railHead {
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+
+  .railCount {
     display: none;
   }
 }
