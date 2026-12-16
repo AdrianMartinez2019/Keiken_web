@@ -95,8 +95,14 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
   gap: 26px 20px;
 }
+.grid,
+.photoCards,
+.featured {
+  overflow-anchor: none;
+}
 .project {
   display: flex;
+  scroll-margin-block: calc(var(--toolbar) + 8px) 12px;
   flex-direction: column;
   min-width: 0;
   gap: 8px;
@@ -146,8 +152,13 @@
   font-size: 14px;
 }
 .open:hover strong,
-.open:focus-visible strong {
+.open:focus-visible strong,
+.project:focus-within strong {
   color: #5031ef;
+}
+.project:has(.order:focus-within) .art {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .art img {
@@ -192,8 +203,12 @@
   place-items: center;
   color: #413e49;
   border-radius: 7px 0 0 7px;
-  width: 34px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+}
+.order svg {
+  width: 20px;
+  height: 20px;
 }
 .order button + button {
   border-left: 1px solid #e4e2e8;
@@ -261,6 +276,10 @@
 }
 .photoCards > section:focus-within {
   border-color: #b5a9fc;
+}
+.photoCards > section:has(.order:focus-within) {
+  border-color: var(--violet);
+  background: #f6f5ff;
 }
 .photoCards :global(.ed-grid) {
   grid-template-columns: minmax(0, 1fr);
@@ -350,7 +369,6 @@
   margin: 18px 0 0;
   padding: 0;
   container-type: inline-size;
-  overflow-anchor: none;
 }
 .featured li {
   padding: 16px 0;
@@ -369,14 +387,6 @@
 }
 .featured .order {
   grid-area: arrows;
-}
-.featured .order button {
-  width: 44px;
-  height: 44px;
-}
-.featured .order svg {
-  width: 20px;
-  height: 20px;
 }
 .featured li:focus-within label {
   color: var(--violet);
@@ -417,10 +427,6 @@
 @media (max-width: 960px), (pointer: coarse) {
   .search input {
     font-size: 16px;
-  }
-  .order button {
-    width: 44px;
-    height: 42px;
   }
   .text,
   .tabs button {
