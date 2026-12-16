@@ -61,6 +61,28 @@ test('Studio edits both languages, previews drafts and saves an ordered portfoli
     await expect(slots).toHaveCount(6);
     const lead = await slots.first().inputValue();
     const second = await slots.nth(1).inputValue();
+    const client = published.projects.find(p => p.slug === lead)!.client;
+    const up = button(`Move ${client} up`);
+    const down = button(`Move ${client} down`);
+    await expect(up).toBeDisabled();
+    await down.click();
+    await expect(slots.first()).toHaveValue(second);
+    await expect(slots.nth(1)).toHaveValue(lead);
+    await expect(down).toBeFocused();
+    for (let i = 2; i < 6; i++) {
+      await page.keyboard.press('Enter');
+      await expect(slots.nth(i)).toHaveValue(lead);
+      await expect(slots.nth(i)).toBeInViewport({ ratio: 1 });
+    }
+    await expect(down).toBeDisabled();
+    await expect(up).toBeFocused();
+    for (let i = 4; i >= 0; i--) {
+      await page.keyboard.press('Space');
+      await expect(slots.nth(i)).toHaveValue(lead);
+      await expect(up).toBeInViewport({ ratio: 1 });
+    }
+    await expect(down).toBeFocused();
+    await expect(slots.nth(1)).toHaveValue(second);
     await slots.first().selectOption(second);
     await expect(slots.nth(1)).toHaveValue(lead);
     await checkWidth(page, 'Featured work');
