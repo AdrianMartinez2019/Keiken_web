@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { Media } from '../../components/Media';
 import { categoryColor, featured } from '../../content/projects';
 import { localizedProject } from '../../content/projects.pl';
 import { useI18n } from '../../i18n/I18nProvider';
 import { prefersReducedMotion } from '../../motion/reducedMotion';
+import { useIsomorphicLayoutEffect } from '../../useHydrated';
 import ui from '../../styles/ui.module.css';
 import s from './Home.module.css';
 
@@ -24,14 +25,17 @@ export function ProjectRail() {
   const bar = useRef<HTMLSpanElement>(null);
   const [edge, setEdge] = useState({ start: true, end: true });
 
-  useEffect(() => {
-    const vp = viewport.current!;
+  useIsomorphicLayoutEffect(() => {
+    const vp = viewport.current;
+    if (!vp) return;
     const cards = vp.querySelectorAll('[data-rail-card]').length;
     const onScroll = () => {
+      // A lazy route can hide the rail while a resize callback is queued.
+      if (viewport.current !== vp || !bar.current || !count.current) return;
       const max = vp.scrollWidth - vp.clientWidth;
       const p = Math.min(1, Math.max(0, vp.scrollLeft / Math.max(1, max)));
-      bar.current!.style.transform = `scaleX(${p.toFixed(4)})`;
-      count.current!.textContent = pad(Math.min(cards, Math.floor(p * cards * 0.999) + 1));
+      bar.current.style.transform = `scaleX(${p.toFixed(4)})`;
+      count.current.textContent = pad(Math.min(cards, Math.floor(p * cards * 0.999) + 1));
       setEdge({ start: vp.scrollLeft <= 1, end: vp.scrollLeft >= max - 1 });
     };
     onScroll();
