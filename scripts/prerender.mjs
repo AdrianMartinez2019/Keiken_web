@@ -81,6 +81,12 @@ function preloads(page) {
   const key = `src/pages/${page}.tsx`;
   if (!manifest[key]) throw new Error(`No manifest entry for ${key}`);
   walk(key);
+  // Fetch the portfolio code before the homepage reel starts streaming.
+  // Only route modules and styles are included here. Media stays on demand.
+  if (page === 'Home') {
+    walk('src/pages/Work.tsx');
+    walk('src/pages/Project.tsx');
+  }
   // Home: preload the showreel poster (the LCP image) — the right crop per viewport.
   const posters =
     page === 'Home' && heroReel.poster
