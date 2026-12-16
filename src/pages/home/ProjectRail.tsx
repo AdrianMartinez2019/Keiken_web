@@ -13,14 +13,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
  * "More projects": a native horizontal scroller when the cards need more space.
- * Scrolling down the page never moves the cards sideways. The arrows
- * step through it for mouse users; touch and trackpads swipe.
+ * The arrows work alongside native swiping whenever the cards overflow.
  */
 export function ProjectRail() {
   const { lang, t } = useI18n();
   const items = featured.rail.map((p) => localizedProject(p, lang));
   const root = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
+  const destination = useRef<number | null>(null);
+  const cancelStep = () => { destination.current = null; };
   const count = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const [edge, setEdge] = useState({ start: true, end: true });
@@ -33,18 +34,31 @@ export function ProjectRail() {
       // A lazy route can hide the rail while a resize callback is queued.
       if (viewport.current !== vp || !bar.current || !count.current) return;
       const max = vp.scrollWidth - vp.clientWidth;
+      if (destination.current !== null && Math.abs(vp.scrollLeft - destination.current) <= 1) {
+        destination.current = null;
+      }
       const p = Math.min(1, Math.max(0, vp.scrollLeft / Math.max(1, max)));
       bar.current.style.transform = `scaleX(${p.toFixed(4)})`;
       count.current.textContent = pad(Math.min(cards, Math.floor(p * cards * 0.999) + 1));
-      setEdge({ start: vp.scrollLeft <= 1, end: vp.scrollLeft >= max - 1 });
+      const start = vp.scrollLeft <= 1;
+      const end = vp.scrollLeft >= max - 1;
+      setEdge((prev) => prev.start === start && prev.end === end ? prev : { start, end });
     };
     onScroll();
     vp.addEventListener('scroll', onScroll, { passive: true });
-    const ro = new ResizeObserver(onScroll);
+    // Showing the controls changes the section height. Finish the resize
+    // before applying that change, including on mobile orientation changes.
+    let frame = 0;
+    const ro = new ResizeObserver(() => {
+      destination.current = null;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(onScroll);
+    });
     ro.observe(vp);
     return () => {
       vp.removeEventListener('scroll', onScroll);
       ro.disconnect();
+      cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -53,8 +67,12 @@ export function ProjectRail() {
     const vp = viewport.current!;
     const links = Array.from(vp.querySelectorAll('a'));
     const stops = links.map((link) => Math.min(vp.scrollWidth - vp.clientWidth, link.offsetLeft - links[0].offsetLeft));
-    const left = (dir > 0 ? stops : stops.reverse()).find((x) => (x - vp.scrollLeft) * dir > 1);
-    if (left !== undefined) vp.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    // A second tap during smooth scrolling starts from the requested stop.
+    const from = destination.current ?? vp.scrollLeft;
+    const left = (dir > 0 ? stops : stops.reverse()).find((x) => (x - from) * dir > 1);
+    if (left === undefined) return;
+    destination.current = left;
+    vp.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   };
 
   return (
@@ -80,7 +98,13 @@ export function ProjectRail() {
             </button>
           </span>
         </div>
-        <div ref={viewport} className={s.railViewport}>
+        <div
+          ref={viewport}
+          className={s.railViewport}
+          onPointerDown={cancelStep}
+          onWheel={cancelStep}
+          onKeyDown={cancelStep}
+        >
           <div className={s.railTrack}>
             {items.map((p, i) => (
               <Link key={p.slug} to={`/work/${p.slug}`} className={s.railCard} data-rail-card>
