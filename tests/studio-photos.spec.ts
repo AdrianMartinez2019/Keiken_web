@@ -2,6 +2,39 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Website } from '../src/editorial';
 
+test.describe('Project order', () => {
+  test.use({ hasTouch: true });
+
+  for (const width of [375, 1440]) {
+    test(`Studio keeps the active project arrow visible at ${width}px`, async ({ page }) => {
+      const content: Website = JSON.parse(readFileSync('content/website.json', 'utf8'));
+      await page.route('**/api/editor**', route =>
+        route.fulfill({ json: { mode: 'local', revision: 'order', content } }),
+      );
+      await page.setViewportSize({ width, height: 730 });
+      await page.goto('/admin#projects');
+      const cards = page.getByRole('article');
+      const first = content.projects[0].client;
+      const down = page.getByRole('button', { name: `Move ${first} down`, exact: true });
+      const up = page.getByRole('button', { name: `Move ${first} up`, exact: true });
+      await expect(up).toBeDisabled();
+      await expect(down).toHaveCSS('height', '44px');
+      for (let i = 1; i < content.projects.length; i++) {
+        if (width === 375) await down.tap();
+        else await down.click();
+        await expect(cards.nth(i).locator('strong')).toHaveText(first);
+        const active = i === content.projects.length - 1 ? up : down;
+        await expect(active).toBeFocused();
+        await expect(active).toBeInViewport({ ratio: 1 });
+      }
+      await expect(down).toBeDisabled();
+      await page.keyboard.press('Enter');
+      await expect(cards.nth(content.projects.length - 2).locator('strong')).toHaveText(first);
+      await expect(up).toBeFocused();
+    });
+  }
+});
+
 test('Studio pages large galleries without separating a photo from either caption', async ({ page }) => {
   const data: Website = JSON.parse(readFileSync('content/website.json', 'utf8'));
   const project = data.projects.find(p => p.gallery.length > 1)!;
@@ -38,8 +71,21 @@ test('Studio pages large galleries without separating a photo from either captio
   await button('PL').click();
   await card(12).getByLabel('Photo description · Polish').fill('Portret pracownika');
   await button('Move photo 12 down').click();
-  await expect(card(13)).toBeFocused();
+  await expect(button('Move photo 13 down')).toBeFocused();
   await expect(card(13).getByLabel('Photo description · Polish')).toHaveValue('Portret pracownika');
+  await page.setViewportSize({ width: 812, height: 375 });
+  await button('Move photo 13 up').click();
+  await expect(button('Move photo 12 up')).toBeFocused();
+  await expect(button('Move photo 12 up')).toBeInViewport({ ratio: 1 });
+  await button('Move photo 12 down').click();
+  const active = button('Move photo 13 down');
+  await expect(active).toBeFocused();
+  await expect(active).toBeInViewport({ ratio: 1 });
+  await expect(active.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+  })).resolves.toBe(true);
+  await page.setViewportSize({ width: 375, height: 812 });
   await button('EN').click();
   await expect(card(13).getByLabel('Photo description · English')).toHaveValue('Photo 12');
   await range.selectOption({ label: 'Photos 229–240 of 240' });
