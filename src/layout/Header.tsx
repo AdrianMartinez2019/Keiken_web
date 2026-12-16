@@ -43,9 +43,18 @@ export function Header() {
     if (!el) return;
     const set = () => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`);
     set();
-    const ro = new ResizeObserver(set);
+    // The new height also resizes the hero. Apply it outside the observer
+    // callback so rotating a phone does not trigger a second layout mid-pass.
+    let frame = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(set);
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
