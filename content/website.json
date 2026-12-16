@@ -6563,6 +6563,12 @@
   },
   "clients": [
     {
+      "name": "Grupa Żywiec",
+      "logo": "/uploads/logo-gz-883a0d8d874443710a43ce67.webp",
+      "color": "/uploads/logo-gz-883a0d8d874443710a43ce67.webp",
+      "aspect": 1.5
+    },
+    {
       "name": "Burger King",
       "logo": "/logos/burger-king.svg",
       "color": "/logos/color/burger-king.svg",
