@@ -5,6 +5,8 @@
 // GET ?asset=/uploads/...webp lets editors preview committed uploads before a rebuild.
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
+import { accounts, owner, privateUsers, temporaryUsers, EditorError } from './users.js';
+export { EditorError };
 import filmStore from '../src/film-store.json' with { type: 'json' };
 
 const FILE = 'content/website.json';
@@ -17,12 +19,6 @@ const LIFETIME = 8 * 60 * 60;
 const digest = value => createHash('sha256').update(value).digest();
 const matches = (a, b) => timingSafeEqual(digest(a), digest(b));
 
-export class EditorError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
 export const conflict = () => new EditorError(409, 'The website changed in another session. Reload the latest version before saving.');
 const invalid = detail => new EditorError(400, detail);
 const unavailable = () => new EditorError(502, 'Could not access the website repository. Check the editor connection and try again.');
@@ -278,7 +274,7 @@ async function bodyOf(req) {
 
 // Sessions expire after eight hours and rotate whenever either secret changes.
 // The password and repository token never leave the server in responses.
-function sessions(password, token, now) {
+function sessions(password, token, now, users) {
   const key = createHmac('sha256', token).update(password).digest();
   const sign = value => createHmac('sha256', key).update(value).digest('base64url');
   const attempts = new Map(); // Best-effort per warm instance, in addition to host-level controls.
@@ -286,7 +282,7 @@ function sessions(password, token, now) {
     res.setHeader('Set-Cookie', `${SESSION}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${age}`);
   }
   return {
-    login(req, res, input) {
+    async login(req, res, input, address) {
       const ip = req.headers['x-real-ip'] || req.socket?.remoteAddress;
       const time = now();
       const recent = attempts.get(ip);
@@ -295,21 +291,27 @@ function sessions(password, token, now) {
         res.setHeader('Retry-After', String(Math.ceil((bucket.until - time) / 1000)));
         throw new EditorError(429, 'Too many attempts. Wait ten minutes and try again.');
       }
-      if (typeof input !== 'string' || !matches(input, password)) {
+      const user = address === undefined
+        ? (typeof input === 'string' && matches(input, password) ? owner : null)
+        : await users.authenticate(address, input);
+      if (!user) {
         bucket.count++;
         attempts.set(ip, bucket);
         if (attempts.size > 4096) attempts.delete(attempts.keys().next().value);
-        throw new EditorError(401, 'Incorrect password.');
+        throw new EditorError(401, address === undefined ? 'Incorrect password.' : 'Incorrect email or password.');
       }
       attempts.delete(ip);
-      const payload = `${time + LIFETIME * 1000}.${randomBytes(18).toString('base64url')}`;
+      const payload = [time + LIFETIME * 1000, randomBytes(18).toString('base64url'), user.id, user.version || 'owner'].join('.');
       cookie(res, payload + '.' + sign(req.headers.host + '.' + payload), LIFETIME);
     },
-    check(req) {
+    async check(req) {
       const item = (req.headers.cookie || '').split(/;\s*/).find(v => v.startsWith(SESSION + '='));
-      const [expiry, nonce, signature] = (item?.slice(SESSION.length + 1) ?? '').split('.');
-      if (!signature || !(Number(expiry) > now()) || !matches(signature, sign(`${req.headers.host}.${expiry}.${nonce}`)))
+      const parts = (item?.slice(SESSION.length + 1) ?? '').split('.');
+      const [expiry, , id, version, signature] = parts;
+      const payload = parts.slice(0, 4).join('.');
+      if (parts.length !== 5 || !(Number(expiry) > now()) || !matches(signature, sign(req.headers.host + '.' + payload)))
         throw new EditorError(401, 'Sign in to edit the website.');
+      return id === owner.id ? owner : users.resolve(id, version);
     },
     logout: res => cookie(res, '', 0),
   };
@@ -332,11 +334,12 @@ async function authorizeFilm(req, payload, options) {
 
 // localStore is injected only from the dev server. No request, host name or
 // environment variable can switch the deployed function into local mode.
-export function createEditor({ env = process.env, localStore, request = fetch, now = Date.now, signFilm = authorizeFilm } = {}) {
+export function createEditor({ env = process.env, localStore, userStore, request = fetch, now = Date.now, signFilm = authorizeFilm } = {}) {
   const local = Boolean(localStore);
   const token = env.CMS_GITHUB_TOKEN?.trim();
   const password = env.CMS_PASSWORD;
-  const auth = !local && token && password?.trim().length >= 16 ? sessions(password, token, now) : null;
+  const users = accounts(userStore || (local ? temporaryUsers() : privateUsers(env.USERS_STORE_ID)), now);
+  const auth = !local && token && password?.trim().length >= 16 ? sessions(password, token, now, users) : null;
   const store = localStore || githubStore(token, request);
 
   return async function editor(req, res) {
@@ -360,11 +363,13 @@ export function createEditor({ env = process.env, localStore, request = fetch, n
       if (!local && !auth) throw new EditorError(503, 'The website editor is not connected yet.');
       const body = req.method === 'POST' ? await bodyOf(req) : null;
       if (body?.action === 'login' || body?.action === 'logout') {
-        if (body.action === 'login') auth?.login(req, res, body.password);
+        if (body.action === 'login') await auth?.login(req, res, body.password, body.email);
         else auth?.logout(res);
         return send({ ok: true });
       }
-      auth?.check(req);
+      const user = local ? owner : await auth.check(req);
+      if (['users', 'createUser', 'removeUser', 'resetUser'].includes(body?.action))
+        return send(await users.manage(user, body));
       if (!local && body?.action === 'signFilm') {
         const payload = body.payload;
         const match = typeof payload?.pathname === 'string' && storagePath.exec(payload.pathname);
@@ -393,7 +398,7 @@ export function createEditor({ env = process.env, localStore, request = fetch, n
           res.setHeader('Content-Type', 'image/webp');
           return res.end(bytes);
         }
-        return send({ mode: local ? 'local' : 'github', ...await store.read() });
+        return send({ mode: local ? 'local' : 'github', user, ...await store.read() });
       }
       if (body.action === 'save') {
         const current = await store.read();

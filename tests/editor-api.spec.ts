@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { createEditor } from '../server/editor.js';
+import { temporaryUsers } from '../server/users.js';
 import { localStore } from '../scripts/editor-dev.mjs';
 import type { Website } from '../src/editorial';
 
@@ -305,4 +306,59 @@ test('Studio can save and reopen Keiken video URLs, while unrelated stores and q
     edits.hero.src = invalid;
     expect((await save()).status).toBe(400);
   }
+});
+
+test('editors can publish but only the owner can manage or revoke accounts', async () => {
+  const store = temporaryUsers();
+  const handler = createEditor({
+    env, userStore: store,
+    request: async (_url: string, options: RequestInit) => Response.json(
+      options.method === 'GET' ? { sha: 'one', content: seedBytes.toString('base64') } : { content: { sha: 'two' } }
+    ),
+  });
+  const ownerCookie = (await login(handler)).headers['set-cookie'].split(';')[0];
+  const manage = async (action: string, extra = {}) => send(handler, { action, ...extra }, { cookie: ownerCookie });
+  expect((await send(handler, { action: 'users' })).status).toBe(401);
+  const blank = (await manage('users')).json();
+  const email = 'editor@example.org';
+  const name = 'Keiken Editor';
+  const input = { revision: blank.revision, name, email: email.toUpperCase() };
+  expect((await manage('createUser', { ...input, email: 'invalid' })).status).toBe(400);
+  const created = (await manage('createUser', input)).json();
+  expect(created.users).toHaveLength(1);
+  const [{ id }] = created.users;
+  expect(created.users[0]).toMatchObject({ name, email });
+  expect(Object.keys(created.users[0]).sort()).toEqual(['createdAt', 'email', 'id', 'name']);
+  expect(typeof created.password === 'string' && created.password.length >= 24).toBeTruthy();
+  expect(JSON.stringify(await store.read()).includes(created.password)).toBe(false);
+  expect((await manage('users')).json()).toEqual({ users: created.users, revision: created.revision });
+  expect((await manage('createUser', input)).status).toBe(409);
+  expect((await manage('createUser', { ...input, revision: created.revision })).status).toBe(409);
+  expect((await manage('removeUser', { id: 'owner', revision: created.revision })).status).toBe(404);
+  const signIn = (password: string) => send(handler, { action: 'login', email, password });
+  const current = (await signIn(created.password)).headers['set-cookie'].split(';')[0];
+  const read = (cookie: string) => send(handler, undefined, { cookie });
+  expect((await read(current)).json().user).toMatchObject({ name, email, role: 'editor' });
+  for (const action of ['users', 'createUser', 'resetUser', 'removeUser']) {
+    expect((await send(handler, { action, id, revision: created.revision }, { cookie: current })).status).toBe(403);
+  }
+  expect((await send(handler, { action: 'save', content: seed(), revision: 'one' }, { cookie: current })).status).toBe(200);
+  const reset = (await manage('resetUser', { id, revision: created.revision })).json();
+  expect(reset.password !== created.password).toBeTruthy();
+  expect((await read(current)).status).toBe(401);
+  expect((await signIn(created.password)).status).toBe(401);
+  const renewed = (await signIn(reset.password)).headers['set-cookie'].split(';')[0];
+  expect((await read(renewed)).status).toBe(200);
+  const removed = await manage('removeUser', { id, revision: reset.revision });
+  expect(removed.json().users).toEqual([]);
+  expect((await read(renewed)).status).toBe(401);
+  expect((await signIn(reset.password)).status).toBe(401);
+  expect((await read(ownerCookie)).json().user.role).toBe('owner');
+});
+
+test('private directory failures leave the owner in control and never write user data to the website', async () => {
+  const handler = createEditor({ env, request: async () => Response.json({ sha: 'v1', content: seedBytes.toString('base64') }) });
+  const cookie = (await login(handler)).headers['set-cookie'].split(';')[0];
+  expect((await send(handler, { action: 'users' }, { cookie })).status).toBe(503);
+  expect((await send(handler, undefined, { cookie })).json().user.role).toBe('owner');
 });

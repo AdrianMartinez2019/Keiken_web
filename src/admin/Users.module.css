@@ -1,0 +1,60 @@
+.panel,
+.identity,
+.details {
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.panel {
+  container-type: inline-size;
+}
+.panel > p {
+  max-width: 76ch;
+}
+.panel .empty {
+  max-width: none;
+  border-top: 1px solid var(--border);
+  padding-block: 22px 8px;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 28px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+.list li:last-child {
+  padding-bottom: 0;
+}
+.identity {
+  gap: 4px;
+}
+.email {
+  font-weight: 580;
+}
+.details {
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 16px;
+}
+.details button {
+  justify-self: start;
+}
+.password {
+  font-family: ui-monospace, monospace;
+}
+@container (max-width: 560px) {
+  .list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list button {
+    flex-grow: 1;
+    padding-inline: 10px;
+  }
+}

@@ -60,6 +60,12 @@ The Vercel editor stays locked until both secrets below have been added as sensi
 
 The editor uses an eight-hour session. Changing either secret invalidates existing sessions on the next deployment. Image uploads create public files under `public/uploads/` immediately. The Save to GitHub confirmation commits only the bilingual website document to `main`. Never upload confidential material.
 
+### Users and access
+
+The owner signs in with the Studio password. Use **Users → Add editor** to issue an email and a generated password to each person. Copy the details before closing the dialog and share them privately. No email is sent automatically. Editors use **Sign in as editor**. They can publish content and upload media. Only the owner can create accounts, reset passwords or remove users. Password resets and account removal invalidate that editor's sessions on their next request.
+
+Keep the private `keiken-studio-users` store connected to the Production environment with the `USERS` prefix. The server uses project identity and the `USERS_STORE_ID` setting. It reads the private directory without CDN caching and uses conditional writes. Editor credentials are salted scrypt hashes. Sign-in cookies are valid for eight hours. Updating accounts does not trigger website builds. On localhost the directory is temporary and resets when the dev server restarts.
+
 ### Uploading films online
 
 In [Studio](https://www.keiken.pl/admin), use **Homepage → Film & posters** to upload the main MP4 first. That clears the previous alternate cuts. Add an optional mobile version, update the still posters, then choose **Preview** and **Save changes → Save to GitHub**. For project films, open **Projects → client → Film → Upload MP4**. The project cover doubles as a poster.

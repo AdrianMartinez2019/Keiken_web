@@ -4,6 +4,7 @@ import type { Website } from '../editorial';
 import { api, Dialog, FilmActivity, Library, Source, type Language } from './Fields';
 import { HomeEditor, ServicesEditor, ContactEditor, PrivacyEditor, CopyPanel } from './Pages';
 import { Featured, Projects } from './Projects';
+import { Users } from './Users';
 import { ArticlesEditor, ClientsEditor, TeamEditor, TestimonialsEditor } from './Collections';
 import logo from '../assets/brand/keiken-wordmark-black.svg';
 import './editor.css';
@@ -11,7 +12,7 @@ import './editor.css';
 const groups = [
   ['Website', ['home', 'featured', 'projects', 'services', 'team', 'contact']],
   ['Library', ['clients', 'articles', 'testimonials']],
-  ['Settings', ['interface', 'seo', 'privacy']],
+  ['Settings', ['interface', 'seo', 'privacy', 'users']],
 ] as const;
 const pages: Record<string, [string, string, string]> = {
   home: ['Homepage', '/', 'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10'],
@@ -29,6 +30,7 @@ const pages: Record<string, [string, string, string]> = {
   testimonials: ['Testimonials', '/', 'M3 4h18v13H9l-5 4v-4H3ZM8 9h2l-1 3m5-3h2l-1 3'],
   interface: ['Site text', '/', 'M4 7V4h16v3M12 4v16M8 20h8'],
   seo: ['Search & sharing', '/', 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6'],
+  users: ['Users', '/', 'M3 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M9.5 3a4 4 0 1 0 .01 0M16 7h6m-3-3v6'],
   privacy: ['Privacy', '/privacy', 'M12 3 4 6v6q0 5 8 9 8-4 8-9V6ZM9 12l2 2 4-5'],
 };
 const icon = (path: string) => (
@@ -46,12 +48,24 @@ const icon = (path: string) => (
     <path d={path} />
   </svg>
 );
-type Loaded = { content: Website; revision: string; mode: 'local' | 'github' };
-const draftKey = 'keiken.studio.draft.v1';
+type Loaded = {
+  content: Website;
+  revision: string;
+  mode: 'local' | 'github';
+  user?: { id: string; role: 'owner' | 'editor'; name: string; email?: string };
+};
+
+function selectedPage(owner: boolean) {
+  const id = location.hash.slice(1);
+  return Object.hasOwn(pages, id) && (id !== 'users' || owner) ? id : 'home';
+}
+
+const legacyDraft = 'keiken.studio.draft.v1';
 const errorText = (err: unknown) => (err instanceof Error ? err.message : 'Please try again.');
-function savedDraft(revision: string) {
+function savedDraft(draftKey: string, revision: string, owner: boolean) {
   try {
-    const draft = JSON.parse(localStorage.getItem(draftKey) ?? 'null');
+    const raw = localStorage.getItem(draftKey) ?? (owner ? localStorage.getItem(legacyDraft) : null);
+    const draft = JSON.parse(raw ?? 'null');
     return draft?.revision === revision && draft.content?.copy?.EN && Array.isArray(draft.content.projects)
       ? (draft.content as Website)
       : null;
@@ -59,7 +73,7 @@ function savedDraft(revision: string) {
     return null;
   }
 }
-function saveDraft(content: Website | null, revision: string) {
+function saveDraft(draftKey: string, content: Website | null, revision: string) {
   try {
     if (content) localStorage.setItem(draftKey, JSON.stringify({ content, revision }));
     else localStorage.removeItem(draftKey);
@@ -103,17 +117,19 @@ function collectImages(value: unknown, urls: Set<string>) {
 }
 
 function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
-  const { mode } = initial;
+  const { mode, user } = initial;
+  const owner = user?.role === 'owner';
+  const draftKey = legacyDraft + '.' + (user?.id ?? 'unassigned');
+  const previewTabs = useRef(new Set<Window>());
   const [saved, setSaved] = useState(initial);
   const [data, setData] = useState(() => {
-    const draft = savedDraft(initial.revision);
+    const draft = savedDraft(draftKey, initial.revision, owner);
     return draft && changes(initial.content, draft).length ? draft : initial.content;
   });
   const [history, setHistory] = useState<Website[]>([]);
   const [lang, setLang] = useState<Language>('EN');
-  const [current, setPage] = useState(() =>
-    Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'home',
-  );
+  const [current, setPage] = useState(() => selectedPage(owner));
+  const managingUsers = current === 'users' && owner;
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -139,6 +155,31 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
     return [...urls];
   }, [data, initial, initialLibrary]);
 
+  useEffect(() => {
+    const tabs = previewTabs.current;
+    return () => {
+      for (const tab of [window, ...tabs]) {
+        try {
+          if (tab.closed) continue;
+          tab.sessionStorage.removeItem('keiken.editor.preview');
+          if (tab !== window && new URLSearchParams(tab.location.search).get('keikenPreview') === '1') tab.close();
+        } catch {
+          // A preview may have navigated to another origin.
+        }
+      }
+    };
+  }, []);
+  // Only the owner inherits the original single-account draft.
+  useEffect(() => {
+    if (!owner) return;
+    try {
+      const prior = localStorage.getItem(legacyDraft);
+      if (prior && !localStorage.getItem(draftKey)) localStorage.setItem(draftKey, prior);
+      localStorage.removeItem(legacyDraft);
+    } catch {
+      // Editing is still available if browser storage is disabled.
+    }
+  }, [owner, draftKey]);
   useLayoutEffect(() => {
     if (!open) return;
     const background = main.current!;
@@ -162,8 +203,8 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
   }, [dirty, persistent, filmBusy]);
   useEffect(() => {
     const move = () => {
-      const id = location.hash.slice(1);
-      setPage(Object.hasOwn(pages, id) ? id : 'home');
+      if (!owner && location.hash === '#users') window.history.replaceState(null, '', '#home');
+      setPage(selectedPage(owner));
       setOpen(false);
       window.scrollTo(0, 0);
       lastChange.current = 0;
@@ -171,13 +212,14 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
+    if (!owner && location.hash === '#users') move();
     window.addEventListener('hashchange', move);
     window.addEventListener('keydown', key);
     return () => {
       window.removeEventListener('hashchange', move);
       window.removeEventListener('keydown', key);
     };
-  }, []);
+  }, [owner]);
   function canLeaveSection() {
     return !filmBusy || confirm('Leave this section and cancel the video upload?');
   }
@@ -192,7 +234,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
     setError('');
     const draft = changes(saved.content, next).length ? next : null;
     setData(draft ?? saved.content);
-    setPersistent(saveDraft(draft, saved.revision));
+    setPersistent(saveDraft(draftKey, draft, saved.revision));
   }
   function change(next: Website) {
     const now = Date.now();
@@ -221,7 +263,9 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
           ? v.replace(/\/uploads\/[a-z0-9_-]+\.webp/gi, (u) => '/api/editor?asset=' + encodeURIComponent(u))
           : v,
       );
+      for (const item of previewTabs.current) if (item.closed) previewTabs.current.delete(item);
       tab.sessionStorage.setItem('keiken.editor.preview', serialized);
+      previewTabs.current.add(tab);
       tab.opener = null;
       tab.location.replace(path + '?keikenPreview=1&lang=' + lang.toLowerCase());
     } catch {
@@ -238,9 +282,9 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
         revision: saved.revision,
         content: data,
       });
-      setSaved({ mode, content: data, revision });
+      setSaved({ mode, user, content: data, revision });
       setHistory([]);
-      saveDraft(null, revision);
+      saveDraft(draftKey, null, revision);
       setNotice(
         mode === 'local' ? 'Saved to the local website.' : 'Saved to GitHub. The live site updates after deployment.',
       );
@@ -276,6 +320,8 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
         return <ContactEditor model={model} />;
       case 'privacy':
         return <PrivacyEditor model={model} />;
+      case 'users':
+        return owner ? <Users local={mode === 'local'} /> : null;
       case 'seo':
         return <CopyPanel model={model} groups={['meta', 'seo']} firstOpen />;
       default:
@@ -316,7 +362,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
               {groups.map(([name, ids]) => (
                 <section key={name}>
                   <h2>{name}</h2>
-                  {ids.map((id) => (
+                  {ids.filter((id) => id !== 'users' || owner).map((id) => (
                     <a
                       key={id}
                       href={'#' + id}
@@ -336,20 +382,23 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                 View website {icon('M6 18 18 6M7 6h11v11')}
               </a>
               {mode === 'github' && (
-                <button
-                  className="ed-link"
-                  onClick={async () => {
-                    if (!canLeaveSection()) return;
-                    try {
-                      await api({ action: 'logout' });
-                      exit();
-                    } catch (e) {
-                      setError(errorText(e));
-                    }
-                  }}
-                >
-                  Sign out
-                </button>
+                <div className="ed-account">
+                  {user && <span title={user.name}>{owner ? 'Owner' : user.name}</span>}
+                  <button
+                    className="ed-link"
+                    onClick={async () => {
+                      if (!canLeaveSection()) return;
+                      try {
+                        await api({ action: 'logout' });
+                        exit();
+                      } catch (e) {
+                        setError(errorText(e));
+                      }
+                    }}
+                  >
+                    Sign out
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -365,62 +414,72 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
               >
                 {icon('M3 5h18M3 12h18M3 19h18')}
               </button>
-              <span className="ed-status" data-dirty={dirty || filmBusy} aria-live="polite">
-                {filmBusy
-                  ? 'Processing video…'
-                  : dirty
-                    ? persistent
-                      ? 'Draft on this device'
-                      : 'Unsaved changes'
-                    : mode === 'local'
-                      ? 'Local website'
-                      : 'Saved to GitHub'}
-              </span>
-              <div className="ed-actions">
-                {dirty && (
-                  <button
-                    className="ed-btn ed-undo"
-                    title="Undo"
-                    aria-label="Undo"
-                    disabled={filmBusy || !history.length}
-                    onClick={undo}
-                  >
-                    {icon('M4 10h10a6 6 0 0 1 0 12H8M9 5l-5 5 5 5')}
-                  </button>
-                )}
-                <button
-                  className="ed-btn"
-                  disabled={filmBusy}
-                  onClick={() => preview(current === 'articles' && !data.posts.length ? '/' : path)}
-                >
-                  {icon('M2 12Q6 4 12 4T22 12Q18 20 12 20T2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0')} Preview
-                </button>
-                <button
-                  className="ed-btn primary"
-                  disabled={!dirty || saving || filmBusy}
-                  onClick={() => setConfirming(true)}
-                >
-                  Save changes
-                </button>
-              </div>
+              {managingUsers ? (
+                <button className="ed-btn" onClick={() => go('home')}>Back to editing</button>
+              ) : (
+                <>
+                  <span className="ed-status" data-dirty={dirty || filmBusy} aria-live="polite">
+                    {filmBusy
+                      ? 'Processing video…'
+                      : dirty
+                        ? persistent
+                          ? 'Draft on this device'
+                          : 'Unsaved changes'
+                        : mode === 'local'
+                          ? 'Local website'
+                          : 'Saved to GitHub'}
+                  </span>
+                  <div className="ed-actions">
+                    {dirty && (
+                      <button
+                        className="ed-btn ed-undo"
+                        title="Undo"
+                        aria-label="Undo"
+                        disabled={filmBusy || !history.length}
+                        onClick={undo}
+                      >
+                        {icon('M4 10h10a6 6 0 0 1 0 12H8M9 5l-5 5 5 5')}
+                      </button>
+                    )}
+                    <button
+                      className="ed-btn"
+                      disabled={filmBusy}
+                      onClick={() => preview(current === 'articles' && !data.posts.length ? '/' : path)}
+                    >
+                      {icon('M2 12Q6 4 12 4T22 12Q18 20 12 20T2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0')} Preview
+                    </button>
+                    <button
+                      className="ed-btn primary"
+                      disabled={!dirty || saving || filmBusy}
+                      onClick={() => setConfirming(true)}
+                    >
+                      Save changes
+                    </button>
+                  </div>
+                </>
+              )}
             </header>
             <div className="ed-page">
               <div className="ed-title ed-row">
                 <h1>{title}</h1>
-                <div className="ed-switch" role="group" aria-label="Content language">
-                  {(['EN', 'PL'] as const).map((l) => (
-                    <button
-                      key={l}
-                      aria-pressed={lang === l}
-                      onClick={() => {
-                        setLang(l);
-                        lastChange.current = 0;
-                      }}
-                    >
-                      {l}
-                    </button>
-                  ))}
-                </div>
+                {managingUsers ? (
+                  <span className="ed-owner">Owner</span>
+                ) : (
+                  <div className="ed-switch" role="group" aria-label="Content language">
+                    {(['EN', 'PL'] as const).map((l) => (
+                      <button
+                        key={l}
+                        aria-pressed={lang === l}
+                        onClick={() => {
+                          setLang(l);
+                          lastChange.current = 0;
+                        }}
+                      >
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
               {error && (
                 <div role="alert" className="ed-note ed-row">
@@ -430,7 +489,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                   </button>
                 </div>
               )}
-              {notice && (
+              {!managingUsers && notice && (
                 <div className="ed-note ed-row" role="status">
                   {notice}
                   <button className="ed-link" onClick={() => setNotice('')}>
@@ -443,7 +502,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
                   {view()}
                 </FilmActivity.Provider>
               </div>
-              {dirty && (
+              {!managingUsers && dirty && (
                 <button
                   className="ed-link ed-reset"
                   disabled={filmBusy}
@@ -497,11 +556,22 @@ function Session() {
   const [status, setStatus] = useState<'initial' | 'login' | 'error'>('initial');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  async function load(password?: string) {
+  const [editor, setEditor] = useState(false);
+  const session = useRef<BroadcastChannel | null>(null);
+  function signedOut(reason = '') {
+    setLoaded(null);
+    setEditor(false);
+    setStatus('login');
+    setError(reason);
+  }
+  async function load(password?: string, email?: string) {
     setBusy(true);
     setError('');
     try {
-      if (password) await api({ action: 'login', password });
+      if (password) {
+        await api({ action: 'login', email, password });
+        session.current?.postMessage('changed');
+      }
       setLoaded(await api<Loaded>());
     } catch (e) {
       const login = (e as { status?: number }).status === 401;
@@ -513,14 +583,21 @@ function Session() {
   }
   useEffect(() => {
     void load();
+    // All Studio tabs share the sign-in cookie. Never leave another account's
+    // draft or account list open when that cookie changes in a sibling tab.
+    if (typeof BroadcastChannel === 'undefined') return;
+    const channel = new BroadcastChannel('keiken.studio.session');
+    session.current = channel;
+    channel.onmessage = () => signedOut('Your sign-in changed in another tab. Sign in to continue.');
+    return () => channel.close();
   }, []);
   if (loaded)
     return (
       <Studio
         initial={loaded}
         exit={() => {
-          setLoaded(null);
-          setStatus('login');
+          session.current?.postMessage('changed');
+          signedOut();
         }}
       />
     );
@@ -532,19 +609,41 @@ function Session() {
         {error && <p role="alert">{error}</p>}
         {status === 'login' ? (
           <form
+            key={editor ? 'editor' : 'owner'}
             className="ed-stack"
             onSubmit={(e) => {
               e.preventDefault();
-              void load(String(new FormData(e.currentTarget).get('password')));
-              e.currentTarget.reset();
+              const fields = new FormData(e.currentTarget);
+              void load(String(fields.get('password')), editor ? String(fields.get('email')).trim() : undefined);
+              e.currentTarget.querySelector<HTMLInputElement>('[name="password"]')!.value = '';
             }}
           >
+            <p className="ed-hint">
+              {editor ? 'Use the login details your studio owner shared with you.' : 'Use the studio owner password.'}
+            </p>
+            {editor && (
+              <label className="ed-field">
+                Email address
+                <input type="email" name="email" autoComplete="username" maxLength={254} required />
+              </label>
+            )}
             <label className="ed-field">
               Editor password
               <input type="password" name="password" autoComplete="current-password" required />
             </label>
             <button className="ed-btn primary" disabled={busy}>
               Sign in
+            </button>
+            <button
+              type="button"
+              className="ed-link"
+              disabled={busy}
+              onClick={() => {
+                setEditor(!editor);
+                setError('');
+              }}
+            >
+              {editor ? 'Sign in as owner' : 'Sign in as editor'}
             </button>
           </form>
         ) : status === 'error' ? (
