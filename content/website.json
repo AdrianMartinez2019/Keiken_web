@@ -518,482 +518,6 @@
   "projects": [
     {
       "filmRatio": "16 / 9",
-      "slug": "amrest-house-of-iconic-brands",
-      "client": "AmRest",
-      "title": "House of Iconic Brands",
-      "category": "Employer branding",
-      "context": "A recruitment campaign for the company behind a family of restaurant brands.",
-      "meta": "Film and photography",
-      "challenge": "Each restaurant brand has a familiar identity of its own. The recruitment campaign needed to make AmRest visible as the employer behind them.",
-      "made": "We made the House of Iconic Brands film and photographed the team against vivid studio backdrops. The finished ads pair each portrait with a short invitation to join AmRest.",
-      "cover": {
-        "src": "/work-images/amrest-recruitment-team.webp",
-        "label": "Project image",
-        "alt": "A woman with her hair in a bun laughs as she sits sideways on a white cube."
-      },
-      "gallery": [
-        {
-          "label": "Project image",
-          "alt": "A woman stretches out her arms beside the AmRest line “Spread your wings with our iconic brands.”",
-          "src": "/work-images/amrest-recruitment-spread-your-wings.webp",
-          "srcSet": "/work-images/amrest-recruitment-spread-your-wings-720.webp 720w, /work-images/amrest-recruitment-spread-your-wings.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A smiling man holds his jacket lapels beside the words “This is your sign to join AmRest.”",
-          "src": "/work-images/amrest-recruitment-join-us.webp",
-          "srcSet": "/work-images/amrest-recruitment-join-us-720.webp 720w, /work-images/amrest-recruitment-join-us.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Three colleagues look up as one points above the AmRest campaign line “Spice up your career with iconic brands.”",
-          "src": "/work-images/amrest-recruitment-team.webp",
-          "srcSet": "/work-images/amrest-recruitment-team-720.webp 720w, /work-images/amrest-recruitment-team.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Pink mist surrounds a woman in a dark suit in the AmRest ad “Success is in your hands. Fire it up.”",
-          "src": "/work-images/amrest-recruitment-success.webp",
-          "srcSet": "/work-images/amrest-recruitment-success-720.webp 720w, /work-images/amrest-recruitment-success.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a peach blouse rests her chin on one hand and holds a cup beside “Spread your wings with our iconic brands.”",
-          "src": "/work-images/amrest-recruitment-green.webp",
-          "srcSet": "/work-images/amrest-recruitment-green-720.webp 720w, /work-images/amrest-recruitment-green.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a white shirt crosses her arms against the red and orange backdrop of “Spread your wings with our iconic brands.”",
-          "src": "/work-images/amrest-recruitment-red.webp",
-          "srcSet": "/work-images/amrest-recruitment-red-720.webp 720w, /work-images/amrest-recruitment-red.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Five colleagues pose around the words “Spice up your career with iconic brands” on a red and orange set.",
-          "src": "/work-images/gallery/amrest-five-colleagues-007.webp",
-          "srcSet": "/work-images/gallery/amrest-five-colleagues-007-720.webp 720w, /work-images/gallery/amrest-five-colleagues-007.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a red suit poses against turquoise mist beside “Spread your wings with our iconic brands.”",
-          "src": "/work-images/gallery/amrest-red-suit-008.webp",
-          "srcSet": "/work-images/gallery/amrest-red-suit-008-720.webp 720w, /work-images/gallery/amrest-red-suit-008.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a white blazer and blue patterned top smiles beside “Spread your wings with our iconic brands.”",
-          "src": "/work-images/gallery/amrest-white-blazer-009.webp",
-          "srcSet": "/work-images/gallery/amrest-white-blazer-009-720.webp 720w, /work-images/gallery/amrest-white-blazer-009.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A man checks his watch in the AmRest ad “Time to join the iconic brands at AmRest.”",
-          "src": "/work-images/gallery/amrest-time-to-join-010.webp",
-          "srcSet": "/work-images/gallery/amrest-time-to-join-010-720.webp 720w, /work-images/gallery/amrest-time-to-join-010.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Two women flank a seated man in the AmRest ad “Spice up your career with iconic brands.”",
-          "src": "/work-images/gallery/amrest-career-campaign-trio-011.webp",
-          "srcSet": "/work-images/gallery/amrest-career-campaign-trio-011-720.webp 720w, /work-images/gallery/amrest-career-campaign-trio-011.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Five people gather around a white block beneath the AmRest slogan “Success is in your hands. Fire it up.”",
-          "src": "/work-images/gallery/amrest-team-success-012.webp",
-          "srcSet": "/work-images/gallery/amrest-team-success-012-720.webp 720w, /work-images/gallery/amrest-team-success-012.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a red and blue checked blazer stands between the two halves of “Spread your wings with our iconic brands.”",
-          "src": "/work-images/gallery/amrest-plaid-blazer-013.webp",
-          "srcSet": "/work-images/gallery/amrest-plaid-blazer-013-720.webp 720w, /work-images/gallery/amrest-plaid-blazer-013.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Two colleagues pose on white steps beside “Spice up your career with iconic brands.”",
-          "src": "/work-images/gallery/amrest-career-campaign-duo-014.webp",
-          "srcSet": "/work-images/gallery/amrest-career-campaign-duo-014-720.webp 720w, /work-images/gallery/amrest-career-campaign-duo-014.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a dark suit stands against blue mist beside the line “Success is in your hands. Fire it up.”",
-          "src": "/work-images/gallery/amrest-blue-success-ad-015.webp",
-          "srcSet": "/work-images/gallery/amrest-blue-success-ad-015-720.webp 720w, /work-images/gallery/amrest-blue-success-ad-015.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "The green version of “Success is in your hands. Fire it up” shows a woman holding her jacket lapels.",
-          "src": "/work-images/gallery/amrest-green-success-ad-016.webp",
-          "srcSet": "/work-images/gallery/amrest-green-success-ad-016-720.webp 720w, /work-images/gallery/amrest-green-success-ad-016.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Two women stand beside a man holding a cup in the green AmRest ad “Success is in your hands. Fire it up.”",
-          "src": "/work-images/gallery/amrest-green-team-portrait-017.webp",
-          "srcSet": "/work-images/gallery/amrest-green-team-portrait-017-720.webp 720w, /work-images/gallery/amrest-green-team-portrait-017.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a pale grey blazer stands beside white geometric shapes and the line “Spice up your career with iconic brands.”",
-          "src": "/work-images/gallery/amrest-geometric-career-ad-018.webp",
-          "srcSet": "/work-images/gallery/amrest-geometric-career-ad-018-720.webp 720w, /work-images/gallery/amrest-geometric-career-ad-018.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a grey suit sits with one leg folded on a white cube in the red “Success is in your hands. Fire it up” ad.",
-          "src": "/work-images/gallery/amrest-red-success-ad-019.webp",
-          "srcSet": "/work-images/gallery/amrest-red-success-ad-019-720.webp 720w, /work-images/gallery/amrest-red-success-ad-019.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Red fades into orange behind a seated woman in the AmRest campaign “Success is in your hands. Fire it up.”",
-          "src": "/work-images/gallery/amrest-orange-success-ad-020.webp",
-          "srcSet": "/work-images/gallery/amrest-orange-success-ad-020-720.webp 720w, /work-images/gallery/amrest-orange-success-ad-020.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a dark suit sits on white steps beside “Success is in your hands. Fire it up.”",
-          "src": "/work-images/gallery/amrest-seated-success-portrait-021.webp",
-          "srcSet": "/work-images/gallery/amrest-seated-success-portrait-021-720.webp 720w, /work-images/gallery/amrest-seated-success-portrait-021.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Two women smile at one another over an open laptop in the AmRest ad “Spread your wings with our iconic brands.”",
-          "src": "/work-images/gallery/amrest-laptop-team-022.webp",
-          "srcSet": "/work-images/gallery/amrest-laptop-team-022-720.webp 720w, /work-images/gallery/amrest-laptop-team-022.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A curly-haired man in a striped shirt and navy jacket leans forward on a stool.",
-          "src": "/work-images/gallery/amrest-striped-shirt-023.webp",
-          "srcSet": "/work-images/gallery/amrest-striped-shirt-023-720.webp 720w, /work-images/gallery/amrest-striped-shirt-023.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A man in a navy overshirt glances up against a pink and peach backdrop.",
-          "src": "/work-images/gallery/amrest-navy-overshirt-024.webp",
-          "srcSet": "/work-images/gallery/amrest-navy-overshirt-024-720.webp 720w, /work-images/gallery/amrest-navy-overshirt-024.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A man in a dark suit and blue and white trainers stands with his ankles crossed.",
-          "src": "/work-images/gallery/amrest-suit-and-trainers-025.webp",
-          "srcSet": "/work-images/gallery/amrest-suit-and-trainers-025-720.webp 720w, /work-images/gallery/amrest-suit-and-trainers-025.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A man in a navy suit looks down and taps his phone screen.",
-          "src": "/work-images/gallery/amrest-phone-portrait-026.webp",
-          "srcSet": "/work-images/gallery/amrest-phone-portrait-026-720.webp 720w, /work-images/gallery/amrest-phone-portrait-026.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A blonde woman in a black jacket rests her elbow on the shoulder of a man seated on a high stool.",
-          "src": "/work-images/gallery/amrest-studio-pair-027.webp",
-          "srcSet": "/work-images/gallery/amrest-studio-pair-027-720.webp 720w, /work-images/gallery/amrest-studio-pair-027.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a checked blazer looks towards the camera, holding a phone in both hands.",
-          "src": "/work-images/gallery/amrest-phone-in-hand-028.webp",
-          "srcSet": "/work-images/gallery/amrest-phone-in-hand-028-720.webp 720w, /work-images/gallery/amrest-phone-in-hand-028.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Two colleagues in navy jackets stand shoulder to shoulder against an orange backdrop.",
-          "src": "/work-images/gallery/amrest-navy-jackets-029.webp",
-          "srcSet": "/work-images/gallery/amrest-navy-jackets-029-720.webp 720w, /work-images/gallery/amrest-navy-jackets-029.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A smiling man in a textured grey jacket faces the camera against an orange background.",
-          "src": "/work-images/gallery/amrest-grey-jacket-030.webp",
-          "srcSet": "/work-images/gallery/amrest-grey-jacket-030-720.webp 720w, /work-images/gallery/amrest-grey-jacket-030.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman folds her arms and smiles at the camera against a deep red backdrop.",
-          "src": "/work-images/gallery/amrest-folded-arms-031.webp",
-          "srcSet": "/work-images/gallery/amrest-folded-arms-031-720.webp 720w, /work-images/gallery/amrest-folded-arms-031.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman with a ponytail balances a laptop across her knee and looks up from a tall stool.",
-          "src": "/work-images/gallery/amrest-laptop-portrait-032.webp",
-          "srcSet": "/work-images/gallery/amrest-laptop-portrait-032-720.webp 720w, /work-images/gallery/amrest-laptop-portrait-032.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in a white shirt and pink trousers sits on a cube with one knee drawn up.",
-          "src": "/work-images/gallery/amrest-pink-trousers-033.webp",
-          "srcSet": "/work-images/gallery/amrest-pink-trousers-033-720.webp 720w, /work-images/gallery/amrest-pink-trousers-033.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman in bright pink trousers stands beside a white block with a laptop tucked under her arm.",
-          "src": "/work-images/gallery/amrest-laptop-under-arm-034.webp",
-          "srcSet": "/work-images/gallery/amrest-laptop-under-arm-034-720.webp 720w, /work-images/gallery/amrest-laptop-under-arm-034.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Two women pose by a white cube, one in pink trousers and the other in a long checked jacket.",
-          "src": "/work-images/gallery/amrest-studio-colleagues-035.webp",
-          "srcSet": "/work-images/gallery/amrest-studio-colleagues-035-720.webp 720w, /work-images/gallery/amrest-studio-colleagues-035.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "A woman with an open laptop sits cross-legged on a black stool against a pink and peach background.",
-          "src": "/work-images/gallery/amrest-laptop-on-stool-036.webp",
-          "srcSet": "/work-images/gallery/amrest-laptop-on-stool-036-720.webp 720w, /work-images/gallery/amrest-laptop-on-stool-036.webp 1920w",
-          "ratio": "1920/1280"
-        },
-        {
-          "label": "Project image",
-          "alt": "Red and yellow colour samples appear below “Success is in your hands. Fire it up” beside a seated woman.",
-          "src": "/work-images/gallery/amrest-campaign-colour-samples-037.webp",
-          "srcSet": "/work-images/gallery/amrest-campaign-colour-samples-037-720.webp 720w, /work-images/gallery/amrest-campaign-colour-samples-037.webp 1920w",
-          "ratio": "1920/1280"
-        }
-      ],
-      "film": "/video/projects/amrest-house-of-iconic-brands.mp4",
-      "pl": {
-        "title": "House of Iconic Brands",
-        "context": "Kampania rekrutacyjna dla firmy, która łączy pod jednym dachem kilka marek restauracyjnych, w tym Starbucks, Burger King, Pizza Hut i KFC.",
-        "meta": "Film i zdjęcia",
-        "challenge": "Goście dobrze znają marki poszczególnych restauracji. Naszym zadaniem było pokazać kandydatom, że za nimi wszystkimi stoi jeden pracodawca, AmRest. ",
-        "made": "Zrealizowaliśmy wideo „House of Iconic Brands”, a także sesję zdjęciową z udziałem pracowników i modeli. Odpowiadaliśmy również za produkcję gotowych materiałów wizualnych do komunikacji marki pracodawcy AmRest.",
-        "cover": {
-          "alt": "Kobieta z włosami upiętymi w kok śmieje się, siedząc bokiem na białej kostce.",
-          "label": "Zdjęcie z projektu"
-        },
-        "gallery": [
-          {
-            "alt": "Kobieta rozkłada ramiona obok hasła AmRest „Spread your wings with our iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Uśmiechnięty mężczyzna trzyma klapy marynarki obok napisu „This is your sign to join AmRest”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Troje współpracowników spogląda w górę. Jedna z osób wskazuje przestrzeń nad hasłem AmRest „Spice up your career with iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Różowa mgła otacza kobietę w ciemnym garniturze w reklamie AmRest „Success is in your hands. Fire it up”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w brzoskwiniowej bluzce podpiera brodę dłonią i trzyma filiżankę obok napisu „Spread your wings with our iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w białej koszuli krzyżuje ramiona na czerwono-pomarańczowym tle reklamy „Spread your wings with our iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Pięcioro współpracowników pozuje wokół napisu „Spice up your career with iconic brands” na czerwono-pomarańczowym tle.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w czerwonym garniturze pozuje na tle turkusowej mgły obok hasła „Spread your wings with our iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w białej marynarce i wzorzystej niebieskiej bluzce uśmiecha się obok napisu „Spread your wings with our iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Mężczyzna zerka na zegarek w reklamie z hasłem „Time to join the iconic brands at AmRest”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Dwie kobiety stoją po bokach siedzącego mężczyzny w reklamie AmRest „Spice up your career with iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Pięć osób pozuje przy białym podeście pod hasłem AmRest „Success is in your hands. Fire it up”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w marynarce w czerwono-niebieską kratę stoi pomiędzy częściami hasła „Spread your wings with our iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Dwoje współpracowników pozuje na białych stopniach obok hasła „Spice up your career with iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w ciemnym garniturze stoi na tle niebieskiej mgły obok hasła „Success is in your hands. Fire it up”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "W zielonej wersji reklamy „Success is in your hands. Fire it up” kobieta trzyma klapy marynarki.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Dwie kobiety stoją przy mężczyźnie z filiżanką w zielonej reklamie AmRest „Success is in your hands. Fire it up”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w jasnoszarej marynarce stoi obok białych figur geometrycznych i hasła „Spice up your career with iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w szarym garniturze siada z podwiniętą nogą na białej kostce w czerwonej wersji reklamy „Success is in your hands. Fire it up”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Za siedzącą kobietą czerwień przechodzi w pomarańcz w reklamie AmRest „Success is in your hands. Fire it up”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w ciemnym garniturze siedzi na białych stopniach obok hasła „Success is in your hands. Fire it up”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Dwie kobiety uśmiechają się do siebie nad otwartym laptopem w reklamie AmRest „Spread your wings with our iconic brands”.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Mężczyzna z kręconymi włosami, w pasiastej koszulce i granatowej marynarce, pochyla się na stołku.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Mężczyzna w granatowej koszuli spogląda w górę na różowo-brzoskwiniowym tle.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Mężczyzna w ciemnym garniturze i biało-niebieskich butach sportowych krzyżuje nogi w kostkach.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Mężczyzna w granatowym garniturze patrzy w dół i dotyka ekranu telefonu.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Blondynka w czarnej kurtce opiera łokieć na ramieniu mężczyzny siedzącego na wysokim stołku.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w marynarce w kratę spogląda w obiektyw, trzymając telefon obiema rękami.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Dwoje współpracowników w granatowych marynarkach stoi ramię w ramię na pomarańczowym tle.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Uśmiechnięty mężczyzna w szarej marynarce o wyraźnym splocie patrzy w obiektyw na pomarańczowym tle.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta ze skrzyżowanymi ramionami uśmiecha się do obiektywu na ciemnoczerwonym tle.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta z włosami związanymi w kucyk siedzi na wysokim stołku, opiera laptop na kolanie i spogląda w górę.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w białej koszuli i różowych spodniach siedzi na kostce z jednym kolanem przyciągniętym do siebie.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta w intensywnie różowych spodniach stoi przy białym podeście z laptopem pod pachą.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Dwie kobiety pozują przy białej kostce, jedna w różowych spodniach, druga w długiej marynarce w kratę.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Kobieta z otwartym laptopem siedzi z nogą założoną na nogę na czarnym stołku na różowo-brzoskwiniowym tle.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          },
-          {
-            "alt": "Pod napisem „Success is in your hands. Fire it up”, obok siedzącej kobiety, widać czerwoną i żółtą próbkę koloru.",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1280"
-          }
-        ]
-      }
-    },
-    {
-      "filmRatio": "16 / 9",
       "slug": "burger-king-real-fame",
       "client": "Burger King",
       "title": "Real Fame",
@@ -5115,75 +4639,6 @@
     },
     {
       "filmRatio": "16 / 9",
-      "slug": "lincoln-electric-product-films",
-      "client": "Lincoln Electric",
-      "title": "Product Films",
-      "category": "Video",
-      "context": "Three product films for Lincoln Electric combine camera footage with AI-generated scenes.",
-      "meta": "Live action and AI",
-      "challenge": "A welding system has details that matter up close, from the layout of its controls to the information on its display. How do you show them in a film built around industrial scale?",
-      "made": "For the Speedtec film, a wide view of an aircraft hangar gives way to close-ups of the machine. Graphics beside the welding footage pick out individual features.",
-      "cover": {
-        "src": "/work-images/lincoln-electric-speedtec.webp",
-        "srcSet": "/work-images/lincoln-electric-speedtec-720.webp 720w, /work-images/lincoln-electric-speedtec.webp 1920w",
-        "alt": "Close-up of the Lincoln Electric casing and display",
-        "label": "Project image"
-      },
-      "gallery": [
-        {
-          "label": "Project image",
-          "alt": "Lincoln Electric title over a mountain landscape",
-          "src": "/work-images/lincoln-electric-mountain-landscape.webp",
-          "srcSet": "/work-images/lincoln-electric-mountain-landscape-720.webp 720w, /work-images/lincoln-electric-mountain-landscape.webp 1920w",
-          "ratio": "1920/1080"
-        },
-        {
-          "label": "Project image",
-          "alt": "Overhead view of the hangar in the Speedtec film",
-          "src": "/work-images/lincoln-electric-hangar.webp",
-          "srcSet": "/work-images/lincoln-electric-hangar-720.webp 720w, /work-images/lincoln-electric-hangar.webp 1920w",
-          "ratio": "1920/1080"
-        },
-        {
-          "label": "Project image",
-          "alt": "Welding footage alongside product features",
-          "src": "/work-images/lincoln-electric-product-features.webp",
-          "srcSet": "/work-images/lincoln-electric-product-features-720.webp 720w, /work-images/lincoln-electric-product-features.webp 1920w",
-          "ratio": "1920/1080"
-        }
-      ],
-      "film": "/video/projects/lincoln-electric-product-films.mp4",
-      "pl": {
-        "title": "Filmy produktowe",
-        "context": "W trzech filmach produktowych dla Lincoln Electric połączyliśmy materiał z planu ze scenami wygenerowanymi przez AI.",
-        "meta": "Zdjęcia filmowe i AI",
-        "challenge": "Przy wyborze sprzętu spawalniczego liczą się detale, takie jak układ przycisków i informacje na wyświetlaczu. Jak pokazać je z bliska, zachowując w filmie skalę przemysłowej hali?",
-        "made": "W filmie o Speedtec od szerokiego planu hangaru lotniczego przechodzimy do zbliżeń na urządzenie. Obok ujęć ze spawania pojawiają się grafiki objaśniające poszczególne funkcje.",
-        "cover": {
-          "alt": "Zbliżenie na obudowę i wyświetlacz urządzenia Lincoln Electric",
-          "label": "Zdjęcie z projektu"
-        },
-        "gallery": [
-          {
-            "alt": "Napis Lincoln Electric na tle gór",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1080"
-          },
-          {
-            "alt": "Hangar widziany z góry w filmie o Speedtec",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1080"
-          },
-          {
-            "alt": "Ujęcie spawania obok opisu funkcji urządzenia",
-            "label": "Zdjęcie z projektu",
-            "ratio": "1920/1080"
-          }
-        ]
-      }
-    },
-    {
-      "filmRatio": "16 / 9",
       "slug": "porsche-creative-talks",
       "client": "Porsche",
       "title": "Creative Talks",
@@ -5245,6 +4700,551 @@
           },
           {
             "alt": "Goście spotykają się w przestrzeni wystawowej",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "amrest-house-of-iconic-brands",
+      "client": "AmRest",
+      "title": "House of Iconic Brands",
+      "category": "Employer branding",
+      "context": "A recruitment campaign for the company behind a family of restaurant brands.",
+      "meta": "Film and photography",
+      "challenge": "Each restaurant brand has a familiar identity of its own. The recruitment campaign needed to make AmRest visible as the employer behind them.",
+      "made": "We made the House of Iconic Brands film and photographed the team against vivid studio backdrops. The finished ads pair each portrait with a short invitation to join AmRest.",
+      "cover": {
+        "src": "/work-images/amrest-recruitment-team.webp",
+        "label": "Project image",
+        "alt": "A woman with her hair in a bun laughs as she sits sideways on a white cube."
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "A woman stretches out her arms beside the AmRest line “Spread your wings with our iconic brands.”",
+          "src": "/work-images/amrest-recruitment-spread-your-wings.webp",
+          "srcSet": "/work-images/amrest-recruitment-spread-your-wings-720.webp 720w, /work-images/amrest-recruitment-spread-your-wings.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A smiling man holds his jacket lapels beside the words “This is your sign to join AmRest.”",
+          "src": "/work-images/amrest-recruitment-join-us.webp",
+          "srcSet": "/work-images/amrest-recruitment-join-us-720.webp 720w, /work-images/amrest-recruitment-join-us.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Three colleagues look up as one points above the AmRest campaign line “Spice up your career with iconic brands.”",
+          "src": "/work-images/amrest-recruitment-team.webp",
+          "srcSet": "/work-images/amrest-recruitment-team-720.webp 720w, /work-images/amrest-recruitment-team.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Pink mist surrounds a woman in a dark suit in the AmRest ad “Success is in your hands. Fire it up.”",
+          "src": "/work-images/amrest-recruitment-success.webp",
+          "srcSet": "/work-images/amrest-recruitment-success-720.webp 720w, /work-images/amrest-recruitment-success.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a peach blouse rests her chin on one hand and holds a cup beside “Spread your wings with our iconic brands.”",
+          "src": "/work-images/amrest-recruitment-green.webp",
+          "srcSet": "/work-images/amrest-recruitment-green-720.webp 720w, /work-images/amrest-recruitment-green.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a white shirt crosses her arms against the red and orange backdrop of “Spread your wings with our iconic brands.”",
+          "src": "/work-images/amrest-recruitment-red.webp",
+          "srcSet": "/work-images/amrest-recruitment-red-720.webp 720w, /work-images/amrest-recruitment-red.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Five colleagues pose around the words “Spice up your career with iconic brands” on a red and orange set.",
+          "src": "/work-images/gallery/amrest-five-colleagues-007.webp",
+          "srcSet": "/work-images/gallery/amrest-five-colleagues-007-720.webp 720w, /work-images/gallery/amrest-five-colleagues-007.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a red suit poses against turquoise mist beside “Spread your wings with our iconic brands.”",
+          "src": "/work-images/gallery/amrest-red-suit-008.webp",
+          "srcSet": "/work-images/gallery/amrest-red-suit-008-720.webp 720w, /work-images/gallery/amrest-red-suit-008.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a white blazer and blue patterned top smiles beside “Spread your wings with our iconic brands.”",
+          "src": "/work-images/gallery/amrest-white-blazer-009.webp",
+          "srcSet": "/work-images/gallery/amrest-white-blazer-009-720.webp 720w, /work-images/gallery/amrest-white-blazer-009.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A man checks his watch in the AmRest ad “Time to join the iconic brands at AmRest.”",
+          "src": "/work-images/gallery/amrest-time-to-join-010.webp",
+          "srcSet": "/work-images/gallery/amrest-time-to-join-010-720.webp 720w, /work-images/gallery/amrest-time-to-join-010.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two women flank a seated man in the AmRest ad “Spice up your career with iconic brands.”",
+          "src": "/work-images/gallery/amrest-career-campaign-trio-011.webp",
+          "srcSet": "/work-images/gallery/amrest-career-campaign-trio-011-720.webp 720w, /work-images/gallery/amrest-career-campaign-trio-011.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Five people gather around a white block beneath the AmRest slogan “Success is in your hands. Fire it up.”",
+          "src": "/work-images/gallery/amrest-team-success-012.webp",
+          "srcSet": "/work-images/gallery/amrest-team-success-012-720.webp 720w, /work-images/gallery/amrest-team-success-012.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a red and blue checked blazer stands between the two halves of “Spread your wings with our iconic brands.”",
+          "src": "/work-images/gallery/amrest-plaid-blazer-013.webp",
+          "srcSet": "/work-images/gallery/amrest-plaid-blazer-013-720.webp 720w, /work-images/gallery/amrest-plaid-blazer-013.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two colleagues pose on white steps beside “Spice up your career with iconic brands.”",
+          "src": "/work-images/gallery/amrest-career-campaign-duo-014.webp",
+          "srcSet": "/work-images/gallery/amrest-career-campaign-duo-014-720.webp 720w, /work-images/gallery/amrest-career-campaign-duo-014.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a dark suit stands against blue mist beside the line “Success is in your hands. Fire it up.”",
+          "src": "/work-images/gallery/amrest-blue-success-ad-015.webp",
+          "srcSet": "/work-images/gallery/amrest-blue-success-ad-015-720.webp 720w, /work-images/gallery/amrest-blue-success-ad-015.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "The green version of “Success is in your hands. Fire it up” shows a woman holding her jacket lapels.",
+          "src": "/work-images/gallery/amrest-green-success-ad-016.webp",
+          "srcSet": "/work-images/gallery/amrest-green-success-ad-016-720.webp 720w, /work-images/gallery/amrest-green-success-ad-016.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two women stand beside a man holding a cup in the green AmRest ad “Success is in your hands. Fire it up.”",
+          "src": "/work-images/gallery/amrest-green-team-portrait-017.webp",
+          "srcSet": "/work-images/gallery/amrest-green-team-portrait-017-720.webp 720w, /work-images/gallery/amrest-green-team-portrait-017.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a pale grey blazer stands beside white geometric shapes and the line “Spice up your career with iconic brands.”",
+          "src": "/work-images/gallery/amrest-geometric-career-ad-018.webp",
+          "srcSet": "/work-images/gallery/amrest-geometric-career-ad-018-720.webp 720w, /work-images/gallery/amrest-geometric-career-ad-018.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a grey suit sits with one leg folded on a white cube in the red “Success is in your hands. Fire it up” ad.",
+          "src": "/work-images/gallery/amrest-red-success-ad-019.webp",
+          "srcSet": "/work-images/gallery/amrest-red-success-ad-019-720.webp 720w, /work-images/gallery/amrest-red-success-ad-019.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Red fades into orange behind a seated woman in the AmRest campaign “Success is in your hands. Fire it up.”",
+          "src": "/work-images/gallery/amrest-orange-success-ad-020.webp",
+          "srcSet": "/work-images/gallery/amrest-orange-success-ad-020-720.webp 720w, /work-images/gallery/amrest-orange-success-ad-020.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a dark suit sits on white steps beside “Success is in your hands. Fire it up.”",
+          "src": "/work-images/gallery/amrest-seated-success-portrait-021.webp",
+          "srcSet": "/work-images/gallery/amrest-seated-success-portrait-021-720.webp 720w, /work-images/gallery/amrest-seated-success-portrait-021.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two women smile at one another over an open laptop in the AmRest ad “Spread your wings with our iconic brands.”",
+          "src": "/work-images/gallery/amrest-laptop-team-022.webp",
+          "srcSet": "/work-images/gallery/amrest-laptop-team-022-720.webp 720w, /work-images/gallery/amrest-laptop-team-022.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A curly-haired man in a striped shirt and navy jacket leans forward on a stool.",
+          "src": "/work-images/gallery/amrest-striped-shirt-023.webp",
+          "srcSet": "/work-images/gallery/amrest-striped-shirt-023-720.webp 720w, /work-images/gallery/amrest-striped-shirt-023.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A man in a navy overshirt glances up against a pink and peach backdrop.",
+          "src": "/work-images/gallery/amrest-navy-overshirt-024.webp",
+          "srcSet": "/work-images/gallery/amrest-navy-overshirt-024-720.webp 720w, /work-images/gallery/amrest-navy-overshirt-024.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A man in a dark suit and blue and white trainers stands with his ankles crossed.",
+          "src": "/work-images/gallery/amrest-suit-and-trainers-025.webp",
+          "srcSet": "/work-images/gallery/amrest-suit-and-trainers-025-720.webp 720w, /work-images/gallery/amrest-suit-and-trainers-025.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A man in a navy suit looks down and taps his phone screen.",
+          "src": "/work-images/gallery/amrest-phone-portrait-026.webp",
+          "srcSet": "/work-images/gallery/amrest-phone-portrait-026-720.webp 720w, /work-images/gallery/amrest-phone-portrait-026.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A blonde woman in a black jacket rests her elbow on the shoulder of a man seated on a high stool.",
+          "src": "/work-images/gallery/amrest-studio-pair-027.webp",
+          "srcSet": "/work-images/gallery/amrest-studio-pair-027-720.webp 720w, /work-images/gallery/amrest-studio-pair-027.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a checked blazer looks towards the camera, holding a phone in both hands.",
+          "src": "/work-images/gallery/amrest-phone-in-hand-028.webp",
+          "srcSet": "/work-images/gallery/amrest-phone-in-hand-028-720.webp 720w, /work-images/gallery/amrest-phone-in-hand-028.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two colleagues in navy jackets stand shoulder to shoulder against an orange backdrop.",
+          "src": "/work-images/gallery/amrest-navy-jackets-029.webp",
+          "srcSet": "/work-images/gallery/amrest-navy-jackets-029-720.webp 720w, /work-images/gallery/amrest-navy-jackets-029.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A smiling man in a textured grey jacket faces the camera against an orange background.",
+          "src": "/work-images/gallery/amrest-grey-jacket-030.webp",
+          "srcSet": "/work-images/gallery/amrest-grey-jacket-030-720.webp 720w, /work-images/gallery/amrest-grey-jacket-030.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman folds her arms and smiles at the camera against a deep red backdrop.",
+          "src": "/work-images/gallery/amrest-folded-arms-031.webp",
+          "srcSet": "/work-images/gallery/amrest-folded-arms-031-720.webp 720w, /work-images/gallery/amrest-folded-arms-031.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman with a ponytail balances a laptop across her knee and looks up from a tall stool.",
+          "src": "/work-images/gallery/amrest-laptop-portrait-032.webp",
+          "srcSet": "/work-images/gallery/amrest-laptop-portrait-032-720.webp 720w, /work-images/gallery/amrest-laptop-portrait-032.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in a white shirt and pink trousers sits on a cube with one knee drawn up.",
+          "src": "/work-images/gallery/amrest-pink-trousers-033.webp",
+          "srcSet": "/work-images/gallery/amrest-pink-trousers-033-720.webp 720w, /work-images/gallery/amrest-pink-trousers-033.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman in bright pink trousers stands beside a white block with a laptop tucked under her arm.",
+          "src": "/work-images/gallery/amrest-laptop-under-arm-034.webp",
+          "srcSet": "/work-images/gallery/amrest-laptop-under-arm-034-720.webp 720w, /work-images/gallery/amrest-laptop-under-arm-034.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Two women pose by a white cube, one in pink trousers and the other in a long checked jacket.",
+          "src": "/work-images/gallery/amrest-studio-colleagues-035.webp",
+          "srcSet": "/work-images/gallery/amrest-studio-colleagues-035-720.webp 720w, /work-images/gallery/amrest-studio-colleagues-035.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "A woman with an open laptop sits cross-legged on a black stool against a pink and peach background.",
+          "src": "/work-images/gallery/amrest-laptop-on-stool-036.webp",
+          "srcSet": "/work-images/gallery/amrest-laptop-on-stool-036-720.webp 720w, /work-images/gallery/amrest-laptop-on-stool-036.webp 1920w",
+          "ratio": "1920/1280"
+        },
+        {
+          "label": "Project image",
+          "alt": "Red and yellow colour samples appear below “Success is in your hands. Fire it up” beside a seated woman.",
+          "src": "/work-images/gallery/amrest-campaign-colour-samples-037.webp",
+          "srcSet": "/work-images/gallery/amrest-campaign-colour-samples-037-720.webp 720w, /work-images/gallery/amrest-campaign-colour-samples-037.webp 1920w",
+          "ratio": "1920/1280"
+        }
+      ],
+      "film": "/video/projects/amrest-house-of-iconic-brands.mp4",
+      "pl": {
+        "title": "House of Iconic Brands",
+        "context": "Kampania rekrutacyjna dla firmy, która łączy pod jednym dachem kilka marek restauracyjnych, w tym Starbucks, Burger King, Pizza Hut i KFC.",
+        "meta": "Film i zdjęcia",
+        "challenge": "Goście dobrze znają marki poszczególnych restauracji. Naszym zadaniem było pokazać kandydatom, że za nimi wszystkimi stoi jeden pracodawca, AmRest. ",
+        "made": "Zrealizowaliśmy wideo „House of Iconic Brands”, a także sesję zdjęciową z udziałem pracowników i modeli. Odpowiadaliśmy również za produkcję gotowych materiałów wizualnych do komunikacji marki pracodawcy AmRest.",
+        "cover": {
+          "alt": "Kobieta z włosami upiętymi w kok śmieje się, siedząc bokiem na białej kostce.",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Kobieta rozkłada ramiona obok hasła AmRest „Spread your wings with our iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Uśmiechnięty mężczyzna trzyma klapy marynarki obok napisu „This is your sign to join AmRest”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Troje współpracowników spogląda w górę. Jedna z osób wskazuje przestrzeń nad hasłem AmRest „Spice up your career with iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Różowa mgła otacza kobietę w ciemnym garniturze w reklamie AmRest „Success is in your hands. Fire it up”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w brzoskwiniowej bluzce podpiera brodę dłonią i trzyma filiżankę obok napisu „Spread your wings with our iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w białej koszuli krzyżuje ramiona na czerwono-pomarańczowym tle reklamy „Spread your wings with our iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Pięcioro współpracowników pozuje wokół napisu „Spice up your career with iconic brands” na czerwono-pomarańczowym tle.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w czerwonym garniturze pozuje na tle turkusowej mgły obok hasła „Spread your wings with our iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w białej marynarce i wzorzystej niebieskiej bluzce uśmiecha się obok napisu „Spread your wings with our iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Mężczyzna zerka na zegarek w reklamie z hasłem „Time to join the iconic brands at AmRest”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwie kobiety stoją po bokach siedzącego mężczyzny w reklamie AmRest „Spice up your career with iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Pięć osób pozuje przy białym podeście pod hasłem AmRest „Success is in your hands. Fire it up”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w marynarce w czerwono-niebieską kratę stoi pomiędzy częściami hasła „Spread your wings with our iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwoje współpracowników pozuje na białych stopniach obok hasła „Spice up your career with iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w ciemnym garniturze stoi na tle niebieskiej mgły obok hasła „Success is in your hands. Fire it up”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "W zielonej wersji reklamy „Success is in your hands. Fire it up” kobieta trzyma klapy marynarki.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwie kobiety stoją przy mężczyźnie z filiżanką w zielonej reklamie AmRest „Success is in your hands. Fire it up”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w jasnoszarej marynarce stoi obok białych figur geometrycznych i hasła „Spice up your career with iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w szarym garniturze siada z podwiniętą nogą na białej kostce w czerwonej wersji reklamy „Success is in your hands. Fire it up”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Za siedzącą kobietą czerwień przechodzi w pomarańcz w reklamie AmRest „Success is in your hands. Fire it up”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w ciemnym garniturze siedzi na białych stopniach obok hasła „Success is in your hands. Fire it up”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwie kobiety uśmiechają się do siebie nad otwartym laptopem w reklamie AmRest „Spread your wings with our iconic brands”.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Mężczyzna z kręconymi włosami, w pasiastej koszulce i granatowej marynarce, pochyla się na stołku.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Mężczyzna w granatowej koszuli spogląda w górę na różowo-brzoskwiniowym tle.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Mężczyzna w ciemnym garniturze i biało-niebieskich butach sportowych krzyżuje nogi w kostkach.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Mężczyzna w granatowym garniturze patrzy w dół i dotyka ekranu telefonu.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Blondynka w czarnej kurtce opiera łokieć na ramieniu mężczyzny siedzącego na wysokim stołku.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w marynarce w kratę spogląda w obiektyw, trzymając telefon obiema rękami.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwoje współpracowników w granatowych marynarkach stoi ramię w ramię na pomarańczowym tle.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Uśmiechnięty mężczyzna w szarej marynarce o wyraźnym splocie patrzy w obiektyw na pomarańczowym tle.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta ze skrzyżowanymi ramionami uśmiecha się do obiektywu na ciemnoczerwonym tle.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta z włosami związanymi w kucyk siedzi na wysokim stołku, opiera laptop na kolanie i spogląda w górę.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w białej koszuli i różowych spodniach siedzi na kostce z jednym kolanem przyciągniętym do siebie.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta w intensywnie różowych spodniach stoi przy białym podeście z laptopem pod pachą.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Dwie kobiety pozują przy białej kostce, jedna w różowych spodniach, druga w długiej marynarce w kratę.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Kobieta z otwartym laptopem siedzi z nogą założoną na nogę na czarnym stołku na różowo-brzoskwiniowym tle.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          },
+          {
+            "alt": "Pod napisem „Success is in your hands. Fire it up”, obok siedzącej kobiety, widać czerwoną i żółtą próbkę koloru.",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1280"
+          }
+        ]
+      }
+    },
+    {
+      "filmRatio": "16 / 9",
+      "slug": "lincoln-electric-product-films",
+      "client": "Lincoln Electric",
+      "title": "Product Films",
+      "category": "Video",
+      "context": "Three product films for Lincoln Electric combine camera footage with AI-generated scenes.",
+      "meta": "Live action and AI",
+      "challenge": "A welding system has details that matter up close, from the layout of its controls to the information on its display. How do you show them in a film built around industrial scale?",
+      "made": "For the Speedtec film, a wide view of an aircraft hangar gives way to close-ups of the machine. Graphics beside the welding footage pick out individual features.",
+      "cover": {
+        "src": "/work-images/lincoln-electric-speedtec.webp",
+        "srcSet": "/work-images/lincoln-electric-speedtec-720.webp 720w, /work-images/lincoln-electric-speedtec.webp 1920w",
+        "alt": "Close-up of the Lincoln Electric casing and display",
+        "label": "Project image"
+      },
+      "gallery": [
+        {
+          "label": "Project image",
+          "alt": "Lincoln Electric title over a mountain landscape",
+          "src": "/work-images/lincoln-electric-mountain-landscape.webp",
+          "srcSet": "/work-images/lincoln-electric-mountain-landscape-720.webp 720w, /work-images/lincoln-electric-mountain-landscape.webp 1920w",
+          "ratio": "1920/1080"
+        },
+        {
+          "label": "Project image",
+          "alt": "Overhead view of the hangar in the Speedtec film",
+          "src": "/work-images/lincoln-electric-hangar.webp",
+          "srcSet": "/work-images/lincoln-electric-hangar-720.webp 720w, /work-images/lincoln-electric-hangar.webp 1920w",
+          "ratio": "1920/1080"
+        },
+        {
+          "label": "Project image",
+          "alt": "Welding footage alongside product features",
+          "src": "/work-images/lincoln-electric-product-features.webp",
+          "srcSet": "/work-images/lincoln-electric-product-features-720.webp 720w, /work-images/lincoln-electric-product-features.webp 1920w",
+          "ratio": "1920/1080"
+        }
+      ],
+      "film": "/video/projects/lincoln-electric-product-films.mp4",
+      "pl": {
+        "title": "Filmy produktowe",
+        "context": "W trzech filmach produktowych dla Lincoln Electric połączyliśmy materiał z planu ze scenami wygenerowanymi przez AI.",
+        "meta": "Zdjęcia filmowe i AI",
+        "challenge": "Przy wyborze sprzętu spawalniczego liczą się detale, takie jak układ przycisków i informacje na wyświetlaczu. Jak pokazać je z bliska, zachowując w filmie skalę przemysłowej hali?",
+        "made": "W filmie o Speedtec od szerokiego planu hangaru lotniczego przechodzimy do zbliżeń na urządzenie. Obok ujęć ze spawania pojawiają się grafiki objaśniające poszczególne funkcje.",
+        "cover": {
+          "alt": "Zbliżenie na obudowę i wyświetlacz urządzenia Lincoln Electric",
+          "label": "Zdjęcie z projektu"
+        },
+        "gallery": [
+          {
+            "alt": "Napis Lincoln Electric na tle gór",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          },
+          {
+            "alt": "Hangar widziany z góry w filmie o Speedtec",
+            "label": "Zdjęcie z projektu",
+            "ratio": "1920/1080"
+          },
+          {
+            "alt": "Ujęcie spawania obok opisu funkcji urządzenia",
             "label": "Zdjęcie z projektu",
             "ratio": "1920/1080"
           }
