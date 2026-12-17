@@ -5193,10 +5193,9 @@
       "challenge": "A welding system has details that matter up close, from the layout of its controls to the information on its display. How do you show them in a film built around industrial scale?",
       "made": "For the Speedtec film, a wide view of an aircraft hangar gives way to close-ups of the machine. Graphics beside the welding footage pick out individual features.",
       "cover": {
-        "src": "/work-images/lincoln-electric-speedtec.webp",
-        "srcSet": "/work-images/lincoln-electric-speedtec-720.webp 720w, /work-images/lincoln-electric-speedtec.webp 1920w",
-        "alt": "Close-up of the Lincoln Electric casing and display",
-        "label": "Project image"
+        "src": "/work-images/lincoln-electric-mountain-landscape.webp",
+        "label": "Project image",
+        "alt": "Close-up of the Lincoln Electric casing and display"
       },
       "gallery": [
         {
