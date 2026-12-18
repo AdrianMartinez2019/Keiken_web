@@ -4723,6 +4723,12 @@
       },
       "gallery": [
         {
+          "src": "/uploads/img-7503-2-3e4bcfc4df69b9190ad7ab44.webp",
+          "alt": "Main cover for the campaign",
+          "label": "Project image",
+          "ratio": "3/2"
+        },
+        {
           "label": "Project image",
           "alt": "A woman stretches out her arms beside the AmRest line “Spread your wings with our iconic brands.”",
           "src": "/work-images/amrest-recruitment-spread-your-wings.webp",
@@ -4889,12 +4895,6 @@
           "src": "/work-images/gallery/amrest-campaign-colour-samples-037.webp",
           "srcSet": "/work-images/gallery/amrest-campaign-colour-samples-037-720.webp 720w, /work-images/gallery/amrest-campaign-colour-samples-037.webp 1920w",
           "ratio": "1920/1280"
-        },
-        {
-          "src": "/uploads/img-7503-2-3e4bcfc4df69b9190ad7ab44.webp",
-          "alt": "Main cover for the campaign",
-          "label": "Project image",
-          "ratio": "3/2"
         }
       ],
       "film": "/video/projects/amrest-house-of-iconic-brands.mp4",
@@ -4909,6 +4909,11 @@
           "label": "Zdjęcie z projektu"
         },
         "gallery": [
+          {
+            "label": "Zdjęcie z projektu",
+            "alt": "",
+            "ratio": "3/2"
+          },
           {
             "alt": "Kobieta rozkłada ramiona obok hasła AmRest „Spread your wings with our iconic brands”.",
             "label": "Zdjęcie z projektu",
@@ -5028,11 +5033,6 @@
             "alt": "Pod napisem „Success is in your hands. Fire it up”, obok siedzącej kobiety, widać czerwoną i żółtą próbkę koloru.",
             "label": "Zdjęcie z projektu",
             "ratio": "1920/1280"
-          },
-          {
-            "label": "Zdjęcie z projektu",
-            "alt": "",
-            "ratio": "3/2"
           }
         ]
       }
