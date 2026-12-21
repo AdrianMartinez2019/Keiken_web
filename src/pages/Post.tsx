@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Media } from '../components/Media';
 import { formatPostDate, getPost, type Block } from '../content/posts';
 import { useI18n } from '../i18n/I18nProvider';
+import { localizedPath } from '../i18n/paths';
 import { canonicalUrl } from '../seo/meta';
 import ui from '../styles/ui.module.css';
 import s from './Pages.module.css';
@@ -45,7 +46,7 @@ export default function Post() {
   if (!post) return <NotFound />;
 
   // Canonical URL: same on server and client (hydration-safe) and what we want shared.
-  const url = canonicalUrl(`/blog/${post.slug}`);
+  const url = canonicalUrl(localizedPath(`/blog/${post.slug}`, lang));
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);

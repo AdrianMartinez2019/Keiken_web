@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../i18n/Links';
 import { useT } from '../i18n/I18nProvider';
 import ui from '../styles/ui.module.css';
 import s from './Pages.module.css';

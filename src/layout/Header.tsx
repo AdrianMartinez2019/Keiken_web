@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link, NavLink } from '../i18n/Links';
+import { stripLanguage } from '../i18n/paths';
 import { Brandmark } from '../components/Brandmark';
 import { hasBlog } from '../content/posts';
 import { useI18n, type Lang } from '../i18n/I18nProvider';
@@ -34,7 +36,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const { pathname } = useLocation();
+  const pathname = stripLanguage(useLocation().pathname);
   const hydrated = useHydrated();
 
   // Publish the real header height so the hero, rail and sticky offsets line up.

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../i18n/Links';
 import { Brandmark } from '../../components/Brandmark';
 import { Media } from '../../components/Media';
 import { SplitText } from '../../components/SplitText';

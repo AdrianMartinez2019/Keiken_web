@@ -9,6 +9,7 @@ import '@fontsource/jetbrains-mono/latin-ext-500.css';
 import './styles/tokens.css';
 import './styles/global.css';
 import { I18nProvider } from './i18n/I18nProvider';
+import { languageFor } from './i18n/paths';
 import { App } from './App';
 
 if (import.meta.hot) {
@@ -33,5 +34,9 @@ const app = (
 if (new URLSearchParams(location.search).get('keikenPreview') === '1') {
   document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow');
   createRoot(container).render(app);
-} else if (container.firstElementChild) hydrateRoot(container, app);
-else createRoot(container).render(app);
+} else if (container.firstElementChild && document.documentElement.lang === languageFor(location.pathname).toLowerCase()) {
+  hydrateRoot(container, app);
+} else {
+  // A single Polish 404 document also serves unknown English routes.
+  createRoot(container).render(app);
+}

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../i18n/Links';
 import { Media } from '../components/Media';
 import { formatPostDate, posts } from '../content/posts';
 import { useI18n } from '../i18n/I18nProvider';

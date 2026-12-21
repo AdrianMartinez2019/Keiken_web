@@ -15,7 +15,7 @@ import { renderToPipeableStream } from 'react-dom/server';
 
 const DIST = 'dist';
 const SSR = 'dist-ssr';
-const { createApp, getRouteMeta, indexablePaths, canonicalUrl, en, SITE_URL, heroReel } = await import(
+const { createApp, getRouteMeta, indexablePaths, canonicalUrl, languageFor, stripLanguage, en, pl, SITE_URL, heroReel } = await import(
   pathToFileURL(resolve(SSR, 'entry-server.js')).href
 );
 
@@ -108,13 +108,20 @@ for (const marker of ['<!--seo:start-->', '<!--app-->']) {
   if (!template.includes(marker)) throw new Error(`index.html is missing the ${marker} marker`);
 }
 
+function alternateTags(m, tag = 'link') {
+  return Object.entries(m.alternates).map(([lang, href]) =>
+    `<${tag} rel="alternate" hreflang="${lang}" href="${esc(href)}" />`,
+  );
+}
+
 async function render(route, m, page) {
   const url = canonicalUrl(m.path);
   const tags = [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
     `<meta name="robots" content="${m.noindex ? 'noindex, follow' : 'index, follow'}" />`,
-    ...(m.noindex ? [] : [`<link rel="canonical" href="${esc(url)}" />`]),
+    ...(m.noindex ? [] : [`<link rel="canonical" href="${esc(url)}" />`, ...alternateTags(m)]),
+    `<meta property="og:locale" content="${m.locale}" />`,
     `<meta property="og:type" content="${m.type}" />`,
     ...(m.noindex ? [] : [`<meta property="og:url" content="${esc(url)}" />`]),
     `<meta property="og:title" content="${esc(m.title)}" />`,
@@ -138,7 +145,7 @@ async function render(route, m, page) {
     .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => tags.join('\n    '))
     .replace('</head>', () => `  ${preloads(page).join('\n    ')}\n  </head>`)
     .replace('<!--app-->', () => body)
-    .replace('<html lang="en">', () => (m.theme === 'dark' ? '<html lang="en" data-theme="dark">' : '<html lang="en">'));
+    .replace('<html lang="pl">', () => `<html lang="${m.language}"${m.theme === 'dark' ? ' data-theme="dark"' : ''}>`);
 }
 
 const fileFor = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`);
@@ -148,26 +155,28 @@ const write = (rel, html) => {
   writeFileSync(out, html);
 };
 
+const dicts = { PL: pl, EN: en };
 const paths = indexablePaths();
 const seen = new Map();
+const entries = [];
 for (const path of paths) {
-  const m = getRouteMeta(path, en);
-  if (m.noindex) throw new Error(`Indexable path resolved to noindex metadata: ${path}`);
-  if (seen.has(m.title)) throw new Error(`Duplicate title "${m.title}" on ${path} and ${seen.get(m.title)}`);
-  seen.set(m.title, path);
-  write(fileFor(path), await render(path, m, pageFor(path)));
+  const lang = languageFor(path);
+  const m = getRouteMeta(path, dicts[lang], lang);
+  if (m.noindex || m.path !== path) throw new Error(`Missing or mismatched metadata for ${path}`);
+  // Campaign names may be identical in Polish and English.
+  const key = `${lang}:${m.title}`;
+  if (seen.has(key)) throw new Error(`Duplicate title "${m.title}" on ${path} and ${seen.get(key)}`);
+  seen.set(key, path);
+  write(fileFor(path), await render(path, m, pageFor(stripLanguage(path))));
+  const lastmod = m.lastmod ? `<lastmod>${m.lastmod}</lastmod>` : '';
+  entries.push(`  <url><loc>${esc(canonicalUrl(path))}</loc>${lastmod}${alternateTags(m, 'xhtml:link').join('')}</url>`);
 }
 const NOT_FOUND = '/__not-found__';
-write('404.html', await render(NOT_FOUND, getRouteMeta(NOT_FOUND, en), 'NotFound'));
+write('404.html', await render(NOT_FOUND, getRouteMeta(NOT_FOUND, pl, 'PL'), 'NotFound'));
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths
-  .map((p) => {
-    const lastmod = getRouteMeta(p, en).lastmod; // only real dates; build dates would be noise
-    return `  <url><loc>${esc(canonicalUrl(p))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
-  })
-  .join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
 </urlset>
 `;
 write('sitemap.xml', sitemap);

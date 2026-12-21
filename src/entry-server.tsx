@@ -8,6 +8,8 @@ import { App } from './App';
 export { canonicalUrl, getRouteMeta, indexablePaths } from './seo/meta';
 export { SITE_URL } from './seo/config';
 export { en } from './i18n/en';
+export { pl } from './i18n/pl';
+export { languageFor, stripLanguage } from './i18n/paths';
 export { heroReel } from './content/hero';
 
 export function createApp(url: string) {

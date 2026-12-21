@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../i18n/Links';
 import { track } from '../analytics';
 import { submitContact, type ContactFields as Fields } from '../content/contact';
 import { categories } from '../content/projects';

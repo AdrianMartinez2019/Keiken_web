@@ -20,7 +20,7 @@ npm run serve     # Inspect dist/ at http://localhost:4174
 
 ## Portfolio and languages
 
-[Work](https://www.keiken.pl/work) lists **15 bilingual projects**. Use the editor at `/admin` to update the English and Polish content together. English is prerendered. Switching to Polish keeps the same URL and saves the choice in browser storage under `keiken.lang`.
+[Work](https://www.keiken.pl/work) lists **15 bilingual projects**. Use the editor at `/admin` to update the English and Polish content together. Both languages are prerendered. Unprefixed URLs serve Polish. The [English homepage](https://www.keiken.pl/en) and every English inner page use the `/en` prefix. Switching languages keeps the same page, query and fragment. Browser preferences do not override these URLs.
 
 The Featured work screen selects six projects. The launch selection is below. The public gallery initially shows nine images for sets with more than twelve. The viewer opens the full set with swipe, arrow keys and bilingual captions.
 

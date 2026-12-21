@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
 import type { Website } from '../editorial';
+import { localizedPath } from '../i18n/paths';
 import { api, Dialog, FilmActivity, Library, Source, type Language } from './Fields';
 import { HomeEditor, ServicesEditor, ContactEditor, PrivacyEditor, CopyPanel } from './Pages';
 import { Featured, Projects } from './Projects';
@@ -267,7 +268,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
       tab.sessionStorage.setItem('keiken.editor.preview', serialized);
       previewTabs.current.add(tab);
       tab.opener = null;
-      tab.location.replace(path + '?keikenPreview=1&lang=' + lang.toLowerCase());
+      tab.location.replace(localizedPath(path, lang) + '?keikenPreview=1&lang=' + lang.toLowerCase());
     } catch {
       tab.close();
       setError('Preview needs browser storage. Enable it and try again.');
@@ -378,7 +379,7 @@ function Studio({ initial, exit }: { initial: Loaded; exit: () => void }) {
               ))}
             </nav>
             <div className="ed-side-end">
-              <a href="/" target="_blank" rel="noreferrer">
+              <a href={localizedPath('/', lang)} target="_blank" rel="noreferrer">
                 View website {icon('M6 18 18 6M7 6h11v11')}
               </a>
               {mode === 'github' && (

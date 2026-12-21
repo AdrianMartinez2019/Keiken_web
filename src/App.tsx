@@ -7,6 +7,7 @@ import { TimelineDock } from './layout/TimelineDock';
 import { ScrollProgress } from './layout/ScrollProgress';
 import { CustomCursor } from './layout/CustomCursor';
 import { ShutterBackdrop } from './layout/ShutterBackdrop';
+import { stripLanguage } from './i18n/paths';
 import { useT } from './i18n/I18nProvider';
 import { useSmoothScroll, scrollToY } from './motion/smoothScroll';
 import { ScrollTrigger } from './motion/gsap';
@@ -44,6 +45,7 @@ export function App() {
   const t = useT();
   const location = useLocation();
   const [shown, setShown] = useState(location);
+  const shownPage = stripLanguage(shown.pathname);
   const latest = useRef(location);
   latest.current = location;
   const mainRef = useRef<HTMLElement>(null);
@@ -78,12 +80,12 @@ export function App() {
       alive = false;
       el.removeEventListener('animationend', done);
     };
-  }, [shown.pathname]);
+  }, [shownPage]);
 
   // Route change: aperture closes, the route swaps underneath at 300ms, then it opens.
-  // Query-only changes (e.g. ?type= on /work) swap immediately.
+  // Filters and language switches keep the page mounted, including unfinished enquiries.
   useEffect(() => {
-    if (location.pathname === shown.pathname) {
+    if (stripLanguage(location.pathname) === shownPage) {
       setShown(location);
       if (location.hash && location.hash !== shown.hash) scrollToHash(location.hash);
       return;
@@ -106,20 +108,22 @@ export function App() {
       <RouteHead pathname={shown.pathname} />
       <ScrollProgress />
       {/* Inner pages only; outside <main>, whose enter animation would trap a fixed element. */}
-      {shown.pathname !== '/' && <ShutterBackdrop key={shown.pathname} />}
+      {shownPage !== '/' && <ShutterBackdrop key={shownPage} />}
       <Header />
       <main id="main" ref={mainRef} tabIndex={-1}>
         <Suspense fallback={null}>
-          <Routes location={shown} key={shown.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/work/:slug" element={<Project />} />
-            <Route path="/team" element={<Team />} />
-            {hasBlog && <Route path="/blog" element={<Blog />} />}
-            {hasBlog && <Route path="/blog/:slug" element={<Post />} />}
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="*" element={<NotFound />} />
+          <Routes location={shown} key={shownPage}>
+            <Route path="en?" caseSensitive>
+              <Route index element={<Home />} />
+              <Route path="work" element={<Work />} />
+              <Route path="work/:slug" element={<Project />} />
+              <Route path="team" element={<Team />} />
+              {hasBlog && <Route path="blog" element={<Blog />} />}
+              {hasBlog && <Route path="blog/:slug" element={<Post />} />}
+              <Route path="contact" element={<Contact />} />
+              <Route path="privacy" element={<Privacy />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
           </Routes>
         </Suspense>
       </main>

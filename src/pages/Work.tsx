@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../i18n/Links';
 import { Media } from '../components/Media';
 import { categories, categoryBySlug, categoryColor, projects, projectsForClient } from '../content/projects';
 import { localizedProject } from '../content/projects.pl';

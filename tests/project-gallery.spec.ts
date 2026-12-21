@@ -9,7 +9,7 @@ test('a collapsed gallery opens the entire collection and returns focus on close
   const photos = draft.projects.flatMap(item => item.gallery).slice(0, 14);
   project.gallery = photos;
   await page.addInitScript(data => sessionStorage.setItem('keiken.editor.preview', JSON.stringify(data)), draft);
-  await page.goto(`/work/${project.slug}?keikenPreview=1&lang=en`);
+  await page.goto(`/en/work/${project.slug}?keikenPreview=1&lang=en`);
 
   const thumbnails = page.locator('main button[aria-haspopup="dialog"]');
   const showAll = page.getByRole('button', { name: 'Show all 14 photos' });
@@ -49,7 +49,6 @@ test.describe('mobile gallery', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
 
   test('Polish captions follow the photo on swipe and controls fit the screen', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('keiken.lang', 'PL'));
     await page.goto('/work/stock-spirits-portraits');
     const photos = page.getByRole('button', { name: /^Powiększ zdjęcie/ });
     const secondCaption = await photos.nth(1).locator('img').getAttribute('alt');

@@ -38,7 +38,6 @@ export interface Website {
 
 const query = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search);
 export const isPreview = query?.get('keikenPreview') === '1';
-export const previewLang = isPreview ? (query?.get('lang') === 'pl' ? 'PL' : 'EN') : null;
 
 // A draft exists only in this tab's origin-scoped session. Ordinary visits and
 // build-time rendering never read it, even after an editor previews the site.

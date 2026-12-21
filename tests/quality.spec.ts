@@ -9,10 +9,11 @@ const axe = (page: Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).exclude('[class*="_num_"]');
 
 const firstPost = sitemapPaths().find((path) => path.startsWith('/blog/'));
-const KEY_PAGES = [
+const PUBLIC_PAGES = [
   '/', '/work', '/work/porsche-creative-talks', '/work/burger-king-real-fame', '/team', '/privacy',
-  ...(firstPost ? ['/blog', firstPost] : []), '/contact', '/nope',
+  ...(firstPost ? ['/blog', firstPost] : []), '/contact',
 ];
+const KEY_PAGES = [...PUBLIC_PAGES, ...PUBLIC_PAGES.map(path => path === '/' ? '/en' : '/en' + path), '/nope'];
 
 test('axe: no WCAG 2.2 AA violations', async ({ page }) => {
   test.setTimeout(120_000); // loops over many pages
@@ -48,7 +49,7 @@ test('landscape phone: hero headline and CTAs fit above the fold', async ({ page
 const WIDTHS = [320, 360, 375, 390, 414, 480, 540, 640, 768, 820, 912, 1024, 1280, 1366, 1440, 1536, 1600, 1920, 2560, 3440];
 
 test('no horizontal overflow from 320px to 3440px', async ({ page }) => {
-  test.setTimeout(120_000); // loops over many pages
+  test.setTimeout(240_000); // Exercise each width with Polish and English text.
   const problems: string[] = [];
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: width < 800 ? 812 : 900 });
@@ -63,7 +64,7 @@ test('no horizontal overflow from 320px to 3440px', async ({ page }) => {
 
 test('landscape phone gets the native-scroll rail, not the pinned one', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
-  await page.goto('/');
+  await page.goto('/en');
   const rail = page.getByRole('region', { name: 'More projects' });
   await expect(rail).toHaveCSS('height', /px/);
   const sticky = await rail.locator('> div').evaluate((el) => getComputedStyle(el).position);
@@ -120,7 +121,7 @@ test.describe('motion', () => {
   });
 
   test('smooth scroll: wheel input glides over many frames (Lenis)', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('/en', { waitUntil: 'load' });
     await page.waitForTimeout(2800); // intro
     await expect(page.locator('html')).toHaveClass(/lenis/);
     await page.mouse.move(700, 400);
@@ -142,7 +143,7 @@ test.describe('motion', () => {
   });
 
   test('smooth scroll: timeline-dock jumps glide; open mobile menu locks the page', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('/en', { waitUntil: 'load' });
     await page.waitForTimeout(2800);
     const lanes = page.getByRole('button', { name: /^Jump to:/ });
     await lanes.nth(4).click();
@@ -209,7 +210,7 @@ test('cinematic hero: effects wait for the aperture; nothing animates under redu
 });
 
 test('client logos: mono + colour versions all load; names for screen readers only once', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'load' });
+  await page.goto('/en', { waitUntil: 'load' });
   const strip = page.getByRole('region', { name: 'Clients' });
   const read = (sel: string) =>
     strip.locator(sel).evaluateAll((imgs) =>
@@ -217,35 +218,40 @@ test('client logos: mono + colour versions all load; names for screen readers on
     );
   const mono = await read('img[class*="clientMono"]');
   const color = await read('img[class*="clientColor"]');
-  expect(mono).toHaveLength(42); // 6 sets of 7 (seamless loop on any screen width)
-  expect(color).toHaveLength(42);
+  const names = published.clients.map(client => client.name);
+  const sets = 6; // Repeated copies keep the loop seamless.
+  expect(mono).toHaveLength(sets * names.length);
+  expect(color).toHaveLength(sets * names.length);
   expect([...mono, ...color].every((l) => l.ok), 'every logo decoded').toBe(true);
-  expect(mono.slice(0, 7).map((l) => l.alt)).toEqual(['Burger King', 'Starbucks', 'KFC', 'AmRest', 'Porsche', 'Lincoln Electric', 'Pizza Hut']);
-  expect(mono.slice(7).every((l) => l.alt === ''), 'loop duplicates are decorative').toBe(true);
+  expect(mono.slice(0, names.length).map((l) => l.alt)).toEqual(names);
+  expect(mono.slice(names.length).every((l) => l.alt === ''), 'loop duplicates are decorative').toBe(true);
   expect(color.every((l) => l.alt === ''), 'colour layers are decorative').toBe(true);
-  // Screen readers see each of the seven logos only once.
-  await expect(strip.getByRole('img')).toHaveCount(7);
-  // Pizza Hut has no published case study, so it appears without a link.
-  await expect(strip.locator('li').nth(6).locator('a')).toHaveCount(0);
-  const links = await strip.locator('a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('tabindex')]));
-  expect(links).toHaveLength(36);
-  expect(links.slice(0, 6)).toEqual([
-    ['/work/burger-king-real-fame', null],
-    ['/work/starbucks-baristas', null],
-    ['/work/kfc-crew-reels', null],
-    ['/work/amrest-house-of-iconic-brands', null],
-    ['/work/porsche-creative-talks', null],
-    ['/work/lincoln-electric-product-films', null],
-  ]);
-  expect(links.slice(6).every(([, tab]) => tab === '-1')).toBe(true);
+  await expect(strip.getByRole('img')).toHaveCount(names.length);
+
+  // Studio can add and reorder logos without changing the list of case studies.
+  let linked = 0;
+  for (const [i, name] of names.entries()) {
+    const matches = published.projects.filter(p => p.client === name);
+    const link = strip.locator('li').nth(i).locator('a');
+    if (!matches.length) {
+      await expect(link).toHaveCount(0);
+      continue;
+    }
+    linked++;
+    await expect(link).toHaveAttribute('href', matches.length === 1 ? '/en/work/' + matches[0].slug : /^\/en\/work\?client=.+/);
+    expect(await link.getAttribute('tabindex')).toBeNull();
+  }
+  const links = strip.locator('a');
+  await expect(links).toHaveCount(sets * linked);
+  expect(await links.evaluateAll((items, count) => items.slice(count).every(a => a.getAttribute('tabindex') === '-1'), linked)).toBe(true);
 });
 
 test('client logos: hover crossfades to the original colours', async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'no-preference' });
   await offlineFilms(page);
-  await page.goto('/', { waitUntil: 'load' });
+  await page.goto('/en', { waitUntil: 'load' });
   const strip = page.locator('section[aria-label="Clients"]');
-  const item = strip.locator('li').nth(2); // KFC
+  const item = strip.locator('li').nth(2);
   await expect(item.locator('img[class*="clientColor"]')).toHaveCSS('opacity', '0');
   // Like a user: pointer onto the strip first (which pauses the loop), then onto the logo.
   await strip.scrollIntoViewIfNeeded();
@@ -261,22 +267,22 @@ test('client logos: hover crossfades to the original colours', async ({ browser 
 });
 
 test('a client with a single project links directly to its case study', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('region', { name: 'Clients' }).getByRole('link', { name: 'AmRest' }).click();
-  await expect(page).toHaveURL('/work/amrest-house-of-iconic-brands');
+  await expect(page).toHaveURL('/en/work/amrest-house-of-iconic-brands');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('AmRest');
 });
 
 test('direct client filter shows only matching projects and can be cleared', async ({ page }) => {
-  await page.goto('/work?client=amrest');
-  await expect(page).toHaveURL(/\/work\?client=amrest$/);
+  await page.goto('/en/work?client=amrest');
+  await expect(page).toHaveURL('/en/work?client=amrest');
   await expect(page.locator('main ul[class*=workGrid] > li')).toHaveCount(1);
   await expect(page.locator('main ul[class*=workGrid] > li h2')).toHaveText(['AmRest']);
   const chip = page.getByRole('button', { name: /remove filter: AmRest/ });
   await expect(chip).toHaveAttribute('aria-pressed', 'true');
   await chip.click();
-  await expect(page).toHaveURL(/\/work$/);
-  await expect(page.locator('main ul[class*=workGrid] > li')).toHaveCount(15);
+  await expect(page).toHaveURL('/en/work');
+  await expect(page.locator('main ul[class*=workGrid] > li')).toHaveCount(published.projects.length);
 });
 
 test.describe('hero showreel', () => {
@@ -340,7 +346,7 @@ test.describe('client logo loop', () => {
   for (const width of [1440, 2560, 3440]) {
     test(`has no gap at ${width}px: each half of the track is wider than the screen`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/', { waitUntil: 'load' });
+      await page.goto('/en', { waitUntil: 'load' });
       const { half, vw } = await page.locator('section[aria-label="Clients"] ul').evaluate((ul) => ({
         half: ul.scrollWidth / 2,
         vw: window.innerWidth,
@@ -350,7 +356,7 @@ test.describe('client logo loop', () => {
   }
 
   test('speed eases back to full after the pointer leaves', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('/en', { waitUntil: 'load' });
     const strip = page.locator('section[aria-label="Clients"]');
     await strip.scrollIntoViewIfNeeded();
     const box = (await strip.boundingBox())!;
@@ -366,7 +372,7 @@ test.describe('client logo loop', () => {
 
 test.describe('team aperture portraits', () => {
   test('both layers load and the aperture clip has the six blades', async ({ page }) => {
-    await page.goto('/team');
+    await page.goto('/en/team');
     const cards = page.locator('main li [data-cursor="media"]');
     await expect(cards).toHaveCount(4);
     for (const layer of ['[data-inner]', '[data-cut]']) {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../i18n/Links';
 import { clients } from '../../content/clients';
 import { clientHref } from '../../content/projects';
 import { useT } from '../../i18n/I18nProvider';

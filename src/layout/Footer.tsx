@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../i18n/Links';
 import { Brandmark } from '../components/Brandmark';
 import { useT } from '../i18n/I18nProvider';
 import { site } from '../content/site';

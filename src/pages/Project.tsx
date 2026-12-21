@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../i18n/Links';
 import { categoryColor, getProject, projects, type Project as ProjectData } from '../content/projects';
 import { localizedProject } from '../content/projects.pl';
 import { testimonialsFor } from '../content/testimonials';

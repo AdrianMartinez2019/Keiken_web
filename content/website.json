@@ -6713,7 +6713,7 @@
         "title": "Cookies",
         "blocks": [
           "This website does not use cookies for analytics or advertising, and it does not track you across sites.",
-          "We save your language choice (EN or PL) in your browser’s local storage. This preference stays on your device until you change it or clear the site data in your browser."
+          "The page address determines the language. English pages start with /en. We do not store a language preference in your browser."
         ]
       },
       {
@@ -6780,7 +6780,7 @@
         "title": "Pliki cookies",
         "blocks": [
           "Nie używamy plików cookies do celów analitycznych ani reklamowych. Nie śledzimy Twojej aktywności na innych stronach.",
-          "Wybór języka (EN lub PL) zapisujemy w pamięci lokalnej przeglądarki. To ustawienie pozostaje na Twoim urządzeniu, dopóki nie zmienisz języka lub nie usuniesz danych tej strony w przeglądarce."
+          "Język strony zależy od jej adresu. Adresy stron w języku angielskim zaczynają się od /en. Nie zapisujemy wyboru języka w przeglądarce."
         ]
       },
       {

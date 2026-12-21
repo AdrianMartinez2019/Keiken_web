@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { isPreview } from '../editorial';
 import { useI18n } from '../i18n/I18nProvider';
 import { canonicalUrl, getRouteMeta } from './meta';
 
@@ -38,15 +39,24 @@ export function RouteHead({ pathname }: { pathname: string }) {
     if (m.theme === 'dark') document.documentElement.dataset.theme = 'dark';
     else delete document.documentElement.dataset.theme;
     meta('name', 'description', m.description);
-    meta('name', 'robots', m.noindex ? 'noindex, follow' : 'index, follow');
-    if (m.noindex) {
+    meta('name', 'robots', isPreview ? 'noindex, nofollow' : m.noindex ? 'noindex, follow' : 'index, follow');
+    if (m.noindex || isPreview) {
       document.head.querySelector('link[rel="canonical"]')?.remove();
+      document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
       document.head.querySelector('meta[property="og:url"]')?.remove();
     } else {
       upsert('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', url);
+      for (const [hreflang, href] of Object.entries(m.alternates)) {
+        upsert(
+          `link[rel="alternate"][hreflang="${hreflang}"]`,
+          () => Object.assign(document.createElement('link'), { rel: 'alternate', hreflang }),
+          'href',
+          href,
+        );
+      }
       meta('property', 'og:url', url);
     }
-    meta('property', 'og:locale', lang === 'PL' ? 'pl_PL' : 'en_US');
+    meta('property', 'og:locale', m.locale);
     meta('property', 'og:type', m.type);
     meta('property', 'og:title', m.title);
     meta('property', 'og:description', m.description);

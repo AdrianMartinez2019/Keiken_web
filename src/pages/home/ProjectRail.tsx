@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../i18n/Links';
 import { Media } from '../../components/Media';
 import { categoryColor, featured } from '../../content/projects';
 import { localizedProject } from '../../content/projects.pl';

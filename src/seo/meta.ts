@@ -2,6 +2,7 @@
 // route's HTML) and at runtime (RouteHead keeps <head> in sync on client navigation).
 import type { Dict } from '../i18n/en';
 import type { Lang } from '../i18n/I18nProvider';
+import { localizedPath, stripLanguage } from '../i18n/paths';
 import { getProject, projects } from '../content/projects';
 import { localizedProject } from '../content/projects.pl';
 import { getPost, hasBlog, posts } from '../content/posts';
@@ -10,6 +11,9 @@ import { DEFAULT_OG_IMAGE, SITE_URL } from './config';
 
 export interface RouteMeta {
   path: string;
+  language: string;
+  locale: string;
+  alternates: Record<'pl' | 'en' | 'x-default', string>;
   title: string;
   description: string;
   type: 'website' | 'article';
@@ -62,7 +66,7 @@ const imageUrl = (src?: string) => (src ? (src.startsWith('http') ? src : abs(sr
 
 /** Every public, indexable path — the sitemap and the prerenderer both use this. */
 export function indexablePaths(): string[] {
-  return [
+  const routes = [
     '/',
     '/work',
     '/team',
@@ -72,20 +76,32 @@ export function indexablePaths(): string[] {
     ...projects.map((p) => `/work/${p.slug}`),
     ...posts.map((p) => `/blog/${p.slug}`),
   ];
+  return routes.flatMap((route) => [route, localizedPath(route, 'EN')]);
 }
 
 /** Pages rendered fully dark (client feedback: e.g. the contact page). */
 const DARK_PAGES = new Set(['/contact']);
 
-export function getRouteMeta(pathname: string, t: Dict, lang: Lang = 'EN'): RouteMeta {
-  const path = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+export function getRouteMeta(pathname: string, t: Dict, lang: Lang): RouteMeta {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const route = stripLanguage(clean);
+  const path = localizedPath(clean, lang);
   const inLanguage = lang.toLowerCase();
   const name = t.meta.siteName;
   const titled = (page: string) => `${page} — ${name}`;
-  const theme: RouteMeta['theme'] = DARK_PAGES.has(path) ? 'dark' : 'light';
-  const base = { path, type: 'website' as const, image: abs(DEFAULT_OG_IMAGE), noindex: false, theme };
+  const theme: RouteMeta['theme'] = DARK_PAGES.has(route) ? 'dark' : 'light';
+  const base = {
+    path,
+    language: inLanguage,
+    locale: lang === 'PL' ? 'pl_PL' : 'en_GB',
+    alternates: { pl: abs(route), en: abs(localizedPath(clean, 'EN')), 'x-default': abs(route) },
+    type: 'website' as const,
+    image: abs(DEFAULT_OG_IMAGE),
+    noindex: false,
+    theme,
+  };
 
-  if (path === '/') {
+  if (route === '/') {
     const description = t.services.lead;
     return {
       ...base,
@@ -94,7 +110,7 @@ export function getRouteMeta(pathname: string, t: Dict, lang: Lang = 'EN'): Rout
       jsonLd: graph(
         organization(t),
         { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: abs('/'), name, publisher: { '@id': ORG_ID }, inLanguage },
-        webPage('/', t.meta.home, description, inLanguage),
+        webPage(path, t.meta.home, description, inLanguage),
       ),
     };
   }
@@ -106,8 +122,8 @@ export function getRouteMeta(pathname: string, t: Dict, lang: Lang = 'EN'): Rout
     '/privacy': [t.meta.privacy, t.seo.privacy],
   };
   if (hasBlog) simple['/blog'] = [t.meta.blog, t.seo.blog];
-  if (simple[path]) {
-    const [page, description] = simple[path];
+  if (simple[route]) {
+    const [page, description] = simple[route];
     return {
       ...base,
       title: titled(page),
@@ -116,7 +132,7 @@ export function getRouteMeta(pathname: string, t: Dict, lang: Lang = 'EN'): Rout
     };
   }
 
-  const work = path.match(/^\/work\/([^/]+)$/);
+  const work = route.match(/^\/work\/([^/]+)$/);
   const source = work && getProject(work[1]);
   if (source) {
     const project = localizedProject(source, lang);
@@ -147,7 +163,7 @@ export function getRouteMeta(pathname: string, t: Dict, lang: Lang = 'EN'): Rout
     };
   }
 
-  const blog = path.match(/^\/blog\/([^/]+)$/);
+  const blog = route.match(/^\/blog\/([^/]+)$/);
   const post = blog && getPost(blog[1]);
   if (post) {
     return {

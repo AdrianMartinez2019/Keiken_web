@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../i18n/Links';
 import { Media } from '../../components/Media';
 import { SplitText } from '../../components/SplitText';
 import { categoryColor, featured, projects } from '../../content/projects';

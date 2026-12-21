@@ -1,5 +1,5 @@
 import { useId, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../i18n/Links';
 import { accent } from '../../styles/palette';
 import { SplitText } from '../../components/SplitText';
 import { services } from '../../content/services';
