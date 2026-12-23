@@ -6,7 +6,11 @@ test('project pages use the selected film and poster or show a photo cover', asy
   expect(paths.sort()).toEqual(published.projects.map(p => '/work/' + p.slug).sort());
   for (const project of published.projects) {
     const html = await (await request.get('/work/' + project.slug)).text();
-    expect(html).not.toMatch(/<iframe|drive\.google\.com|vimeo\.com/);
+    // A profile in the footer or organization metadata isn't a project player.
+    expect(html).not.toMatch(/<iframe\b|drive\.google\.com|player\.vimeo\.com/i);
+    const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
+    expect(main, project.slug).toBeTruthy();
+    expect(main).not.toMatch(/vimeo\.com/i);
     const file = project.film;
     if (!file) {
       expect(html).not.toContain('<video');

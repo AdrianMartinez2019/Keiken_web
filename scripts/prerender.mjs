@@ -22,19 +22,23 @@ const { createApp, getRouteMeta, indexablePaths, canonicalUrl, languageFor, stri
 /** Render the app at `url` to HTML, waiting for every lazy route chunk to resolve. */
 function renderApp(url) {
   return new Promise((done, fail) => {
-    let html = '';
+    const chunks = [];
     let error;
     const stream = renderToPipeableStream(createApp(url), {
       onAllReady() {
         stream.pipe(
           new Writable({
             write(chunk, _enc, cb) {
-              html += chunk;
+              // React 18 can flush a zero-padded buffer when a multibyte
+              // character won't fit. Drop only padding and decode once at EOF.
+              let end = chunk.length;
+              while (end > 0 && chunk[end - 1] === 0) end--;
+              chunks.push(chunk.subarray(0, end));
               cb();
             },
             final(cb) {
               if (error) fail(error);
-              else done(html);
+              else done(Buffer.concat(chunks).toString('utf8'));
               cb();
             },
           }),

@@ -78,6 +78,7 @@ test('every route ships its own head in the initial HTML (no JS needed)', async 
     const res = await request.get(path);
     expect(res.status(), path).toBe(200);
     const html = await res.text();
+    expect(html.includes('\0') || html.includes('\uFFFD'), path + ' contains damaged text').toBe(false);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     expect(title, path).toBeTruthy();
