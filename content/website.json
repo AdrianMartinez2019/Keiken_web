@@ -120,12 +120,12 @@
       },
       "stats": [
         {
-          "value": 120,
+          "value": 100,
           "suffix": "+",
           "label": "Productions delivered"
         },
         {
-          "value": 8,
+          "value": 10,
           "suffix": "",
           "label": "Day average turnaround"
         },
@@ -135,9 +135,9 @@
           "label": "Brands worked with"
         },
         {
-          "value": 2,
+          "value": 1,
           "suffix": "",
-          "label": "People on set"
+          "label": "Comprehensive team"
         }
       ],
       "band": {
