@@ -377,12 +377,12 @@
       },
       "stats": [
         {
-          "value": 120,
+          "value": 100,
           "suffix": "+",
           "label": "Zrealizowanych produkcji"
         },
         {
-          "value": 8,
+          "value": 10,
           "suffix": "",
           "label": "Dni średnio na realizację"
         },
@@ -392,9 +392,9 @@
           "label": "Marek, z którymi pracowaliśmy"
         },
         {
-          "value": 2,
+          "value": 1,
           "suffix": "",
-          "label": "Osoby na planie"
+          "label": "Kompleksowy zespół"
         }
       ],
       "band": {
