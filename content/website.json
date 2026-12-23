@@ -6612,26 +6612,31 @@
     "EN": [
       {
         "index": "01",
+        "title": "New service",
+        "body": ""
+      },
+      {
+        "index": "02",
         "title": "Video/film production",
         "body": "Brand films, commercials, employer branding and social cuts, from the idea and script to the final grade. One small crew runs the whole shoot."
       },
       {
-        "index": "02",
+        "index": "03",
         "title": "Company photo shoots",
         "body": "Portraits, team and office photos, products and behind the scenes. Consistent, on-brand images ready for your website, LinkedIn and press."
       },
       {
-        "index": "03",
+        "index": "04",
         "title": "Event photography",
         "body": "Conferences, launches, galas and internal events. Discreet coverage and a quick turnaround, so you can post while the event is still news."
       },
       {
-        "index": "04",
+        "index": "05",
         "title": "Full postproduction",
         "body": "Editing, colour grading, sound, motion graphics and retouching, for footage we shoot or material you already have."
       },
       {
-        "index": "05",
+        "index": "06",
         "title": "AI video production",
         "body": "AI-assisted video: generated scenes, effects and versions for different markets and formats, made faster and for less."
       }
@@ -6639,26 +6644,31 @@
     "PL": [
       {
         "index": "01",
+        "title": "Strategia i plan treści",
+        "body": "Pomagamy zdecydować, co nakręcić, dla kogo i gdzie to pokazać. Na podstawie Twojego EVP i celów rekrutacyjnych układamy plan działania: tematy, formaty, kanały i terminy publikacji. Możemy też przejrzeć materiały, które już masz, i podpowiedzieć, jak lepiej je wykorzystać."
+      },
+      {
+        "index": "02",
         "title": "Produkcja filmowa",
         "body": "Tworzymy filmy wizerunkowe i rekrutacyjne, reklamy oraz krótkie wersje do mediów społecznościowych. Jedna ekipa prowadzi projekt od pomysłu i scenariusza po końcową korekcję barwną."
       },
       {
-        "index": "02",
+        "index": "03",
         "title": "Sesje firmowe",
         "body": "Robimy portrety, zdjęcia zespołu, biura i produktów. Pokazujemy też kulisy pracy. Dostajesz spójną serię zdjęć na stronę, na LinkedIn i do publikacji prasowych."
       },
       {
-        "index": "03",
+        "index": "04",
         "title": "Zdjęcia z wydarzeń",
         "body": "Fotografujemy konferencje, premiery, gale i spotkania firmowe. Pracujemy dyskretnie i szybko oddajemy zdjęcia, żeby relację można było opublikować na gorąco."
       },
       {
-        "index": "04",
+        "index": "05",
         "title": "Postprodukcja",
-        "body": "Zajmujemy się montażem, korekcją barwną, dźwiękiem, animacją i retuszem. Możemy pracować na własnych zdjęciach i nagraniach albo na materiałach od Ciebie."
+        "body": "Zajmujemy się montażem, korekcją barwną, dźwiękiem, animacją i retuszem. Możemy pracować na własnych zdjęciach i nagraniach albo na materiałach od Ciebie. Z jednego materiału przygotujemy formaty do każdego kanału: poziome, pionowe i kwadratowe."
       },
       {
-        "index": "05",
+        "index": "06",
         "title": "Filmy z użyciem AI",
         "body": "Wykorzystujemy AI do tworzenia scen i efektów oraz przygotowywania różnych wersji filmu. Dzięki temu szybciej i taniej dopasujesz materiały do kolejnych rynków i formatów."
       }
