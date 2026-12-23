@@ -5122,6 +5122,12 @@
       },
       "gallery": [
         {
+          "src": "/uploads/2-1-f2e5ed352983ad20600b59fe.webp",
+          "alt": "Cover photo for LinkedIn",
+          "label": "Project image",
+          "ratio": "3/2"
+        },
+        {
           "label": "Project image",
           "alt": "A smiling woman in a pale blue shirt points straight at the camera in a green corridor.",
           "src": "/work-images/stock-spirits-camera.webp",
@@ -5427,6 +5433,11 @@
           "label": "Zdjęcie z projektu"
         },
         "gallery": [
+          {
+            "label": "Zdjęcie z projektu",
+            "alt": "",
+            "ratio": "3/2"
+          },
           {
             "alt": "Uśmiechnięta kobieta w błękitnej koszuli wskazuje palcem prosto w obiektyw na zielonym korytarzu.",
             "label": "Zdjęcie z projektu",
