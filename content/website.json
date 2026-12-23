@@ -25,7 +25,7 @@
         "language": "Language"
       },
       "hero": {
-        "reel": "Showreel 2026",
+        "reel": "Showreel 2027",
         "strip": "CONTENT STRATEGY · VIDEO · PHOTO · Poland / Europe",
         "title": [
           "Video and photo",
@@ -282,7 +282,7 @@
         "language": "Język"
       },
       "hero": {
-        "reel": "Showreel 2026",
+        "reel": "Showreel 2027",
         "strip": "STRATEGIA· FILM · FOTOGRAFIA · Polska / Europa",
         "title": [
           "Filmy i zdjęcia",
@@ -6363,19 +6363,19 @@
   "hero": {
     "kind": "video",
     "label": "Showreel frame / muted autoplay reel",
-    "alt": "Keiken showreel 2026",
+    "alt": "Keiken showreel 2027",
     "videoSources": [
       {
-        "src": "https://rf2elumnijeswkbe.public.blob.vercel-storage.com/films/mobile/reel-keiken-2027-v03-f4b55e1fcd994028863ca418fea506e7.mp4",
+        "src": "https://rf2elumnijeswkbe.public.blob.vercel-storage.com/films/mobile/keiken-showreel-2027-clean-mobile-ffcdb9e2346c45ee918d85569c41488c.mp4",
         "media": "(max-width: 767px)",
         "type": "video/mp4"
       }
     ],
-    "src": "https://rf2elumnijeswkbe.public.blob.vercel-storage.com/films/desktop/reel-keiken-2027-v03-68bf2287ce3345ef8926499aa34ce320.mp4",
-    "poster": "/uploads/zrzut-ekranu-2026-12-23-o-14-42-48-253315051ee7a74fb75c6953.webp",
+    "src": "https://rf2elumnijeswkbe.public.blob.vercel-storage.com/films/desktop/keiken-showreel-2027-clean-desktop-fd18974b202f44d5a12252e910745b33.mp4",
+    "poster": "/uploads/keiken-showreel-2027-clean-desktop-4103335ff13f964174a15a5c.webp",
     "posterSources": [
       {
-        "srcSet": "/uploads/zrzut-ekranu-2026-12-23-o-14-42-48-253315051ee7a74fb75c6953.webp",
+        "srcSet": "/uploads/keiken-showreel-2027-clean-mobile-f0eac72d40dce7a99d2b5983.webp",
         "type": "image/webp",
         "media": "(max-width: 767px)"
       }
