@@ -351,27 +351,27 @@
           "Od rozmowy",
           "do publikacji"
         ],
-        "line": "Termin zdjęć dopasowujemy do Twojego kalendarza. Dostajesz pliki, gdy temat kampanii jest jeszcze aktualny.",
+        "line": "Każdy projekt prowadzimy w czterech krokach. Termin zdjęć dopasowujemy do Twojego kalendarza, a materiały dostajesz, gdy temat jest jeszcze aktualny.",
         "steps": [
           {
-            "day": "Dzień 0",
-            "title": "Rozmowa",
-            "body": "W pół godziny ustalamy cel, miejsca zdjęć i listę materiałów, których potrzebujesz."
+            "day": "Rozmowa",
+            "title": "Strategia / Rozmowa",
+            "body": "Poznajemy Twoją strategię. Ustalamy cel, odbiorców i kanały, w których materiały mają działać. Na tej podstawie proponujemy, co warto nakręcić."
           },
           {
-            "day": "Dni 1–3",
-            "title": "Przygotowania",
-            "body": "Układamy listę ujęć i harmonogram, zbieramy potrzebne zgody. Wszystko ustalasz bezpośrednio z ekipą."
+            "day": "Przygotowania",
+            "title": "Plan / Przygotowania",
+            "body": "Piszemy koncepcję i scenariusz, układamy listę ujęć i harmonogram, zbieramy zgody. Wszystko ustalasz bezpośrednio z nami."
           },
           {
-            "day": "Dzień 4",
-            "title": "Na planie",
-            "body": "Przyjeżdżamy we dwoje. Podczas jednej sesji nagrywamy film i robimy zdjęcia."
+            "day": "Na planie",
+            "title": "Produkcja / Na planie",
+            "body": "Podczas jednej sesji nagrywamy film i robimy zdjęcia, żeby z jednego dnia mieć jak najwięcej materiału."
           },
           {
-            "day": "Dni 5–8",
-            "title": "Oddajemy materiały",
-            "body": "Na dysku czekają film po korekcji barwnej, pionowe klipy i zdjęcia po retuszu. Możesz od razu je opublikować."
+            "day": "Gotowe materiały",
+            "title": "Dystrybucja / Gotowe materiały",
+            "body": "Dostajesz film po korekcji barwnej, pionowe klipy i zdjęcia po retuszu, opisane pod konkretne kanały. Podpowiadamy, gdzie i kiedy je publikować."
           }
         ]
       },
