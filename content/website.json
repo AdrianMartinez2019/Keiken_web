@@ -97,24 +97,24 @@
         "line": "A shoot day is planned around your schedule, not ours. Files land while the campaign is still relevant.",
         "steps": [
           {
-            "day": "Day 0",
-            "title": "One call",
-            "body": "Thirty minutes to agree the goal, the locations and the deliverables list."
+            "day": "Briefing",
+            "title": "Strategy / Briefing",
+            "body": "We make sure what you want is aligned with your strategy. We agree on the goal, the audience and the channels. Then we suggest what’s worth making."
           },
           {
-            "day": "Day 1–3",
-            "title": "Pre-production",
-            "body": "Shot list, schedule and permissions. No agency layer, no deck theatre."
+            "day": "Pre-production",
+            "title": "Plan / Pre-production",
+            "body": "We write the concept, detailed script, build the shot list and schedule, and sort out releases. You deal with us directly."
           },
           {
-            "day": "Day 4",
-            "title": "The shoot",
-            "body": "Two of us on site. Photo and video captured in the same pass."
+            "day": "On set",
+            "title": "Production / On set",
+            "body": "We shoot video and photos in the same session, so one day gives you as much content as possible."
           },
           {
-            "day": "Day 5–8",
-            "title": "Delivery",
-            "body": "Graded film, verticals and retouched stills in your drive, ready to publish."
+            "day": "Delivery",
+            "title": "DISTRIBUTION / Delivery",
+            "body": "You get the graded film, vertical clips and retouched photos, labelled by channel. We tell you where and when to post them."
           }
         ]
       },
