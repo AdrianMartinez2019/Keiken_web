@@ -6366,20 +6366,16 @@
     "alt": "Keiken showreel 2026",
     "videoSources": [
       {
-        "src": "/video/reel-2026-mobile.mp4",
-        "type": "video/mp4; codecs=\"avc1.4d401f\"",
-        "media": "(max-width: 767px)"
-      },
-      {
-        "src": "/video/reel-2026.av1.mp4",
-        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+        "src": "https://rf2elumnijeswkbe.public.blob.vercel-storage.com/films/mobile/reel-keiken-2027-v03-f4b55e1fcd994028863ca418fea506e7.mp4",
+        "media": "(max-width: 767px)",
+        "type": "video/mp4"
       }
     ],
-    "src": "/video/reel-2026.h264.mp4",
-    "poster": "/video/keiken-showreel-2026-poster.webp",
+    "src": "https://rf2elumnijeswkbe.public.blob.vercel-storage.com/films/desktop/reel-keiken-2027-v03-68bf2287ce3345ef8926499aa34ce320.mp4",
+    "poster": "/uploads/zrzut-ekranu-2026-12-23-o-14-42-48-253315051ee7a74fb75c6953.webp",
     "posterSources": [
       {
-        "srcSet": "/video/keiken-showreel-2026-poster-mobile.webp",
+        "srcSet": "/uploads/zrzut-ekranu-2026-12-23-o-14-42-48-253315051ee7a74fb75c6953.webp",
         "type": "image/webp",
         "media": "(max-width: 767px)"
       }
