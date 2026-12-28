@@ -527,10 +527,9 @@
       "challenge": "What does a first job at Burger King feel like? For a campaign aimed at Gen Z, the people on the other side of the counter had the best answer.",
       "made": "We rolled out a red carpet across the restaurant floor. The crew took it from there, playing to a wide-angle lens in the film and in a series of close-up portraits.",
       "cover": {
-        "src": "/work-images/burger-king-crew-friends.webp",
-        "srcSet": "/work-images/burger-king-crew-friends-720.webp 720w, /work-images/burger-king-crew-friends.webp 1920w",
-        "alt": "A woman in a green beanie winks as she holds up a Burger King cup.",
-        "label": "Project image"
+        "src": "/work-images/gallery/burger-king-group-cheer-036.webp",
+        "label": "Project image",
+        "alt": "A woman in a green beanie winks as she holds up a Burger King cup."
       },
       "gallery": [
         {
